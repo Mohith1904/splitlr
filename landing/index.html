@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Splitlr, signed out</title>
+<meta name="claude:search" content="The page people see before they sign in to Splitlr, an app for splitting bills with friends. Wooden toys travel round a giant coin while bills are added and split, on its own and in a loop. Nine full-screen pages follow the coin: type a bill, cut it into shares, read a receipt, undo a knot of debts, pay, keep a debt to yourself, small features as coins, and the logo.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#EFE3D6">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/wide-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<header>
+  <a class="brand" href="#trip" data-go="0" aria-label="Splitlr">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.966 1.322A8.04 8.04 0 0 0 9.452 15.953Z"/><path d="M14.548 8.047A8.04 8.04 0 0 1 8.034 22.678Z"/></svg><b>Splitlr</b>
+  </a>
+  <a class="btn main" href="https://claude.ai/artifact/UG3CtJNfji4TCzzvwxArxr">Start</a>
+</header>
+
+<main id="pages" tabindex="-1">
+
+  <section class="page first" id="trip" data-name="The trip">
+    <div class="say">
+      <h1><span>Share everything.</span> <span>Owe nothing.</span></h1>
+      <p>For trips, flats and dinners. Splitlr does the sums.</p>
+      <div class="go"><a class="btn main" href="https://claude.ai/artifact/UG3CtJNfji4TCzzvwxArxr">Start, it’s free</a><button class="btn soft" data-go="1">See how <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></div>
+    </div>
+    <aside class="card" id="live" aria-label="Example: a trip to Goa in Splitlr">
+      <div class="head"><b id="live-title">Goa trip</b><strong id="live-sum">₹0</strong></div>
+      <ul id="live-rows"></ul>
+      <div class="nets" id="live-nets"></div>
+    </aside>
+  </section>
+
+  <section class="page" id="type" data-name="Add a bill">
+    <div class="say">
+      <h2><span>Type it</span> <span>like a text.</span></h2>
+      <form id="bill-form" autocomplete="off">
+        <input id="bill" type="text" aria-label="Type a bill" enterkeyhint="done" maxlength="60" spellcheck="false">
+        <button class="round" aria-label="Add the bill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+      </form>
+      <div class="row" id="bill-out"></div>
+      <p class="hint" id="bill-hint" role="status"></p>
+      <div class="tries" id="bill-tries"><button>pizza 900 with Dev</button><button>hotel 8000 without Ravi</button><button>birthday cake 650</button></div>
+    </div>
+  </section>
+
+  <section class="page" id="cut" data-name="Split it">
+    <div class="say">
+      <h2><span>Cut it</span> <span>your way.</span></h2>
+      <div class="ways" id="ways" role="group" aria-label="How to split"><button data-way="equal" aria-pressed="true">Equally</button><button data-way="shares" aria-pressed="false">Shares</button><button data-way="percent" aria-pressed="false">Percent</button><button data-way="exact" aria-pressed="false">Exact</button></div>
+      <p class="hint">Pull at a cut. Tap a friend to leave them out.</p>
+    </div>
+    <div id="knobs"></div>
+  </section>
+
+  <section class="page" id="scan" data-name="Read a bill">
+    <div class="say">
+      <h2><span>The bill</span> <span>reads itself.</span></h2>
+      <p>The Android app reads it. Tap who had what.</p>
+    </div>
+    <div id="receipt"><h3>Beach Shack</h3><ul id="receipt-rows"></ul><i class="beam"></i></div>
+  </section>
+
+  <section class="page" id="debts" data-name="Settle up">
+    <div class="say">
+      <h2><span><b id="knot-n">10</b> debts.</span> <span><b id="knot-m">3</b> payments.</span></h2>
+      <div><button class="btn soft" id="untangle">Untangle</button></div>
+      <ul id="knot-pays"></ul>
+    </div>
+  </section>
+
+  <section class="page" id="pay" data-name="Pay">
+    <div class="say">
+      <h2><span>Pay in your</span> <span>own app.</span></h2>
+      <p>It opens on your phone. Tap “paid”. Done.</p>
+    </div>
+    <div class="phone" id="phone" data-step="sheet" aria-label="Example: paying Meena">
+      <div class="glass">
+        <div class="screen" data-s="sheet"><h3>Pay Meena</h3><div class="who"><img src="img/a-Meena.webp" alt=""><span><b>₹1,620</b><small>meena@upi</small></span><u>Copy</u></div><div class="apps"><button data-to="app"><i class="a1"></i>Your app</button><button data-to="app"><i class="a2"></i>Bank</button><button data-to="app"><i class="a3"></i>Another</button></div><small>Opens with the UPI ID copied</small></div>
+        <div class="screen app" data-s="app"><small>Your payment app</small><b>₹1,620</b><span>to Meena</span><button data-to="back"><i class="tick"></i></button></div>
+        <div class="screen" data-s="back"><h3>Paid Meena?</h3><div class="who"><img src="img/a-Meena.webp" alt=""><span><b>₹1,620</b><small>meena@upi</small></span></div><div class="two"><button class="btn line" data-to="sheet">Not yet</button><button class="btn main" data-to="done">Yes, paid</button></div></div>
+        <div class="screen" data-s="done"><i class="tick big"></i><h3>You’re even.</h3><small>Meena and you, ₹0</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="yours" data-name="Only you">
+    <div class="say">
+      <h2><span>Some things</span> <span>stay yours.</span></h2>
+      <div class="entry"><div class="who"><img src="img/a-Dev.webp" alt=""><span><b>Dev owes you</b><small>Cash by the fire</small></span><strong>₹500</strong></div><div class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path class="bow" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="yours-who">Only you see this</span></div>
+        <button id="show"><span>Let Dev see it</span></button></div>
+    </div>
+    <button id="moon" aria-label="Let the sun come up"></button>
+  </section>
+
+  <section class="page" id="small" data-name="Small change">
+    <div class="say"><h2><span>And some</span> <span>small change.</span></h2><p id="coin-note" role="status">Turn a coin.</p></div>
+    <ul id="coins"></ul>
+  </section>
+
+  <section class="page" id="end" data-name="Start">
+    <div class="finish"><p>Free, all of it.</p><div class="go"><a class="btn main" href="https://claude.ai/artifact/UG3CtJNfji4TCzzvwxArxr">Start</a><button class="btn line" data-go="0">Once more</button></div></div>
+  </section>
+</main>
+
+<nav id="rail" aria-label="Pages"></nav>
+<button id="pause" aria-label="Pause the trip" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M9 6v12M15 6v12"/><path class="play" d="M8 5l11 7-11 7z"/></svg></button>
+
+<script src="js/pictures.js"></script>
+<script src="js/logo.js"></script>
+<script src="js/kit.js"></script>
+<script src="js/sums.js"></script>
+<script src="js/world.js"></script>
+<script src="js/table.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

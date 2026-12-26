@@ -1,0 +1,276 @@
+rules_version = '2';
+
+// Who can see and change what. The app checks these things as well, but this
+// file is what protects people's data: every read and write passes through it.
+//
+// Test it with: tool/test-rules.sh
+
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function me() {
+      return request.auth.uid;
+    }
+
+    // Every record says when it last changed, by the server's clock. Phones use
+    // that to download only what is new, so a wrong time would hide a change.
+    function stamped() {
+      return request.resource.data.updatedAt == request.time;
+    }
+
+    function group(gid) {
+      return get(/databases/$(db)/documents/groups/$(gid)).data;
+    }
+
+    function inGroup(gid) {
+      return signedIn() && me() in group(gid).uids;
+    }
+
+    // The second half covers a group's very first save, and joining one, where
+    // you only become a member as part of the same save.
+    function canWriteIn(gid) {
+      return inGroup(gid)
+        || (signedIn() && me() in getAfter(/databases/$(db)/documents/groups/$(gid)).data.uids);
+    }
+
+    // ---- Yours alone -------------------------------------------------------
+    // Profile, private debts, contacts, personal spending and their photos.
+    // There is no way for anyone else to read these, not even friends you share
+    // a group with.
+
+    match /users/{uid} {
+      function mine() {
+        return signedIn() && me() == uid;
+      }
+
+      allow read, delete: if mine();
+      allow create, update: if mine() && stamped();
+
+      match /{list}/{id} {
+        allow read, delete: if mine();
+        allow create, update: if mine() && stamped();
+      }
+
+      // Someone signed in with a number this person waits at, and asks to be
+      // recognised. They can ask once and learn nothing, not even the answer.
+      match /hellos/{from} {
+        function number() {
+          return request.resource.data.phoneKey;
+        }
+
+        allow create: if signedIn() && me() == from && stamped()
+          && request.resource.data.keys().hasOnly(['name', 'photoUrl', 'phoneKey', 'updatedAt'])
+          && card()
+          && number() is string && number().matches('^[0-9a-f]{64}$')
+          && exists(/databases/$(db)/documents/numbers/$(number())/owners/$(me()))
+          && exists(/databases/$(db)/documents/numbers/$(number())/waiting/$(uid));
+      }
+    }
+
+    // ---- Finding friends by number -----------------------------------------
+    // A number is turned into a code before it gets here, so none can be read.
+    // You have to have someone's number to look them up, and nobody can list all.
+
+    // A name and a picture. Only Google's, so that nobody can find out who looks.
+    function card() {
+      let d = request.resource.data;
+      return d.name is string && d.name.size() <= 100
+        && (d.get('photoUrl', null) == null
+          || d.photoUrl.matches('^https://[a-z0-9.-]+[.]googleusercontent[.]com/.{1,1000}$'));
+    }
+
+    match /numbers/{code} {
+      function hasIt() {
+        return signedIn() && exists(/databases/$(db)/documents/numbers/$(code)/owners/$(me()));
+      }
+
+      // Whose number it is, by their own word. Nothing here proves it, which is why
+      // whoever has someone with this number in their list is asked first.
+      match /owners/{uid} {
+        allow read: if signedIn();
+        allow create, update: if signedIn() && me() == uid && stamped()
+          && request.resource.data.keys().hasOnly(['name', 'photoUrl', 'updatedAt'])
+          && card()
+          // One number at a time.
+          && getAfter(/databases/$(db)/documents/users/$(me())).data.phoneKey == code;
+        allow delete: if signedIn() && me() == uid;
+      }
+
+      // Who has bills with someone of this number and waits for them to join. The
+      // owner of the number learns how many there are, but not who.
+      match /waiting/{uid} {
+        allow read: if signedIn() && (me() == uid || hasIt());
+        allow create, update: if signedIn() && me() == uid && stamped()
+          && request.resource.data.keys().hasOnly(['updatedAt']);
+        allow delete: if signedIn() && me() == uid;
+      }
+    }
+
+    // ---- Shared groups -----------------------------------------------------
+
+    match /groups/{gid} {
+      function member() {
+        return signedIn() && me() in resource.data.uids;
+      }
+
+      function linkToken() {
+        return get(/databases/$(db)/documents/groups/$(gid)/secrets/invite).data.token;
+      }
+
+      // Opened the invite link and hasn't joined yet: may look at the group to
+      // pick their name.
+      function hasLink() {
+        return signedIn()
+          && get(/databases/$(db)/documents/groups/$(gid)/joins/$(me())).data.token == linkToken();
+      }
+
+      // At most 5% a month, the same as in the app.
+      function fairRate(t) {
+        return t.rate is number && t.rate > 0
+          && ((t.per == 'month' && t.rate <= 5) || (t.per == 'year' && t.rate <= 60));
+      }
+
+      // What new bills start with: some free days, or free until one day.
+      function fairUsual(t) {
+        return t == null
+          || (t is map && fairRate(t)
+            && ((t.freeDays is int && t.freeDays >= 0 && t.freeDays <= 366)
+              || (t.freeUntil is string && t.freeUntil.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'))));
+      }
+
+      function wellFormed() {
+        let g = request.resource.data;
+        return g.name is string && g.name.size() <= 200
+          && g.members is map && g.members.size() <= 200
+          && g.uids is list && g.uids.size() <= 200
+          && g.deleted is bool
+          && fairUsual(g.get('interest', null));
+      }
+
+      // Only you can say where to pay you. Otherwise anyone in the group could
+      // put their own UPI ID under a friend's name and collect the money.
+      function onlyMyUpi(before) {
+        return request.resource.data.get('upi', {}).diff(before).affectedKeys().hasOnly([me()]);
+      }
+
+      // Someone with the link adds themselves, or takes over a name nobody has
+      // claimed. They can't change anything else on the way in.
+      function takingASeat() {
+        let seat = getAfter(/databases/$(db)/documents/groups/$(gid)/joins/$(me())).data;
+        let was = resource.data;
+        let now = request.resource.data;
+        let open = seat.memberId in was.members && was.members[seat.memberId].get('uid', null) == null;
+        let fresh = !(seat.memberId in was.members) && was.kind != 'direct';
+        return seat.token == linkToken()
+          && (open || fresh)
+          && !was.deleted
+          && now.diff(was).affectedKeys().hasOnly(['members', 'uids', 'updatedAt'])
+          && now.uids.toSet() == was.uids.toSet().union([me()].toSet())
+          && now.members.diff(was.members).affectedKeys().hasOnly([seat.memberId])
+          && now.members[seat.memberId].uid == me();
+      }
+
+      allow get: if member() || hasLink();
+      allow list: if member();
+      allow create: if signedIn() && wellFormed() && stamped()
+        && me() in request.resource.data.uids
+        && onlyMyUpi({})
+        && request.resource.data.createdBy == me();
+      allow update: if signedIn() && wellFormed() && stamped()
+        && request.resource.data.createdBy == resource.data.createdBy
+        && onlyMyUpi(resource.data.get('upi', {}))
+        && (member() || takingASeat());
+      // Never erased, only marked as deleted, so it can be brought back.
+
+      // Every phone works out interest by itself from these numbers, so they have
+      // to make sense. Taking it off is always fine, and so is any change that
+      // leaves it alone.
+      function fairInterest() {
+        let t = request.resource.data.get('interest', null);
+        return t == null
+          || (resource != null && t == resource.data.get('interest', null))
+          || (t is map && fairRate(t) && t.freeUntil is string
+            && t.freeUntil.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'));
+      }
+
+      match /entries/{id} {
+        allow read: if inGroup(gid);
+        allow create, update: if stamped() && canWriteIn(gid) && fairInterest();
+      }
+
+      match /recurring/{id} {
+        allow read: if inGroup(gid);
+        allow create, update: if stamped() && canWriteIn(gid);
+      }
+
+      match /photos/{id} {
+        allow read: if inGroup(gid);
+        allow create, update: if stamped() && canWriteIn(gid);
+      }
+
+      // The history can be added to but not rewritten, and nobody can write it
+      // in someone else's name. The exception is a group with only you in it,
+      // so that moving in from guest mode or restoring a backup works.
+      function honest() {
+        return stamped()
+          && request.resource.data.at <= request.time
+          && request.resource.data.byUid == me();
+      }
+
+      function onlyMe() {
+        return signedIn() && group(gid).uids == [me()];
+      }
+
+      match /activity/{id} {
+        allow read: if inGroup(gid);
+        allow create: if canWriteIn(gid) && honest();
+        allow create, update: if stamped() && onlyMe();
+      }
+
+      match /comments/{id} {
+        allow read: if inGroup(gid);
+        allow create: if canWriteIn(gid) && honest();
+        allow create, update: if stamped() && onlyMe();
+      }
+
+      // The invite link's secret. Changing it stops the old link from working.
+      match /secrets/invite {
+        allow read: if inGroup(gid);
+        allow create, update: if stamped() && inGroup(gid)
+          && request.resource.data.token is string
+          && request.resource.data.token.size() >= 20;
+      }
+
+      // Showing the secret from an invite link. Only the right one is accepted.
+      match /joins/{uid} {
+        allow read: if signedIn() && me() == uid;
+        allow create, update: if signedIn() && me() == uid && stamped()
+          && request.resource.data.token == linkToken();
+      }
+
+      // Asking to be let in, after finding the group by its ID.
+      match /requests/{uid} {
+        allow read, delete: if signedIn() && (me() == uid || inGroup(gid));
+        allow create, update: if signedIn() && me() == uid && stamped()
+          && request.resource.data.keys().hasOnly(['name', 'photoUrl', 'updatedAt'])
+          && request.resource.data.name is string
+          && request.resource.data.name.size() <= 100
+          && !(me() in group(gid).uids);
+      }
+    }
+
+    // ---- Group IDs ---------------------------------------------------------
+    // Anyone signed in can look one up if they know it. Nobody can list them.
+
+    match /codes/{code} {
+      allow get: if signedIn();
+      allow create: if stamped() && inGroup(request.resource.data.gid);
+      allow update: if stamped() && inGroup(resource.data.gid)
+        && request.resource.data.gid == resource.data.gid;
+    }
+  }
+}

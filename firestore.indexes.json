@@ -1,0 +1,18 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    {
+      "collectionGroup": "devices",
+      "fieldPath": "uid",
+      "indexes": [
+        { "order": "ASCENDING", "queryScope": "COLLECTION" },
+        { "order": "ASCENDING", "queryScope": "COLLECTION_GROUP" }
+      ]
+    },
+    { "collectionGroup": "photos", "fieldPath": "bytes", "indexes": [] },
+    { "collectionGroup": "recurring", "fieldPath": "template", "indexes": [] },
+    { "collectionGroup": "entries", "fieldPath": "split", "indexes": [] },
+    { "collectionGroup": "entries", "fieldPath": "note", "indexes": [] },
+    { "collectionGroup": "comments", "fieldPath": "text", "indexes": [] }
+  ]
+}

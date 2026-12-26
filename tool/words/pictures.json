@@ -1,0 +1,817 @@
+{
+ "categories": {
+  "food": {
+   "label": "Food and drink",
+   "pictures": [
+    {"id": "dinner", "emoji": "🍽️", "name": "Fork and knife with plate", "shows": "plate with fork and knife"},
+    {"id": "curry", "emoji": "🍛", "name": "Curry rice", "shows": "bowl of curry and rice, biryani, thali"},
+    {"id": "noodles", "emoji": "🍜", "name": "Steaming bowl", "shows": "steaming bowl of noodles, ramen, maggi"},
+    {"id": "pot", "emoji": "🍲", "name": "Pot of food", "shows": "pot of hot food, soup, dal"},
+    {"id": "paella", "emoji": "🥘", "name": "Shallow pan of food", "shows": "pan of rice, fried rice, kadhai dish"},
+    {"id": "rice", "emoji": "🍚", "name": "Cooked rice", "shows": "bowl of rice"},
+    {"id": "takeout", "emoji": "🥡", "name": "Takeout box", "shows": "takeaway box, delivery"},
+    {"id": "bento", "emoji": "🍱", "name": "Bento box", "shows": "lunch box, tiffin, mess"},
+    {"id": "pizza", "emoji": "🍕", "name": "Pizza", "shows": "pizza"},
+    {"id": "burger", "emoji": "🍔", "name": "Hamburger", "shows": "burger"},
+    {"id": "fries", "emoji": "🍟", "name": "French fries", "shows": "french fries"},
+    {"id": "sandwich", "emoji": "🥪", "name": "Sandwich", "shows": "sandwich"},
+    {"id": "roll", "emoji": "🌯", "name": "Burrito", "shows": "kathi roll, frankie, burrito"},
+    {"id": "taco", "emoji": "🌮", "name": "Taco", "shows": "taco, nachos"},
+    {"id": "wrap", "emoji": "🥙", "name": "Stuffed flatbread", "shows": "shawarma, stuffed pita"},
+    {"id": "hotdog", "emoji": "🌭", "name": "Hot dog", "shows": "hot dog"},
+    {"id": "spaghetti", "emoji": "🍝", "name": "Spaghetti", "shows": "pasta"},
+    {"id": "sushi", "emoji": "🍣", "name": "Sushi", "shows": "sushi"},
+    {"id": "dumpling", "emoji": "🥟", "name": "Dumpling", "shows": "momos, samosa, puff"},
+    {"id": "falafel", "emoji": "🧆", "name": "Falafel", "shows": "vada, bonda, falafel, pakora, laddu-like balls"},
+    {"id": "salad", "emoji": "🥗", "name": "Green salad", "shows": "salad"},
+    {"id": "drumstick", "emoji": "🍗", "name": "Poultry leg", "shows": "fried or tandoori chicken leg"},
+    {"id": "steak", "emoji": "🥩", "name": "Cut of meat", "shows": "steak, mutton"},
+    {"id": "prawns", "emoji": "🍤", "name": "Fried shrimp", "shows": "fried prawns, seafood"},
+    {"id": "crab", "emoji": "🦀", "name": "Crab", "shows": "crab, seafood"},
+    {"id": "skewers", "emoji": "🍢", "name": "Oden", "shows": "kebabs, skewers, barbecue"},
+    {"id": "breakfast", "emoji": "🥞", "name": "Pancakes", "shows": "pancakes, breakfast"},
+    {"id": "eggs", "emoji": "🍳", "name": "Cooking", "shows": "fried egg in a pan, omelette"},
+    {"id": "waffle", "emoji": "🧇", "name": "Waffle", "shows": "waffle"},
+    {"id": "croissant", "emoji": "🥐", "name": "Croissant", "shows": "croissant, bakery"},
+    {"id": "flatbread", "emoji": "🫓", "name": "Flatbread", "shows": "roti, naan, paratha, dosa"},
+    {"id": "pretzel", "emoji": "🥨", "name": "Pretzel", "shows": "pretzel, namkeen"},
+    {"id": "bagel", "emoji": "🥯", "name": "Bagel", "shows": "bagel"},
+    {"id": "tea", "emoji": "🍵", "name": "Teacup without handle", "shows": "cup of tea, chai"},
+    {"id": "teapot", "emoji": "🫖", "name": "Teapot", "shows": "teapot"},
+    {"id": "coffee", "emoji": "☕", "name": "Hot beverage", "shows": "cup of coffee"},
+    {"id": "boba", "emoji": "🧋", "name": "Bubble tea", "shows": "bubble tea, iced coffee, shake"},
+    {"id": "juice", "emoji": "🧃", "name": "Beverage box", "shows": "juice box"},
+    {"id": "soda", "emoji": "🥤", "name": "Cup with straw", "shows": "soft drink with a straw, cola"},
+    {"id": "coconutwater", "emoji": "🧉", "name": "Mate", "shows": "coconut water, drink with straw"},
+    {"id": "drinks", "emoji": "🍹", "name": "Tropical drink", "shows": "tropical drink, mocktail"},
+    {"id": "beer", "emoji": "🍺", "name": "Beer mug", "shows": "mug of beer"},
+    {"id": "cheers", "emoji": "🍻", "name": "Clinking beer mugs", "shows": "two beers, drinks with friends"},
+    {"id": "wine", "emoji": "🍷", "name": "Wine glass", "shows": "glass of wine"},
+    {"id": "cocktail", "emoji": "🍸", "name": "Cocktail glass", "shows": "cocktail"},
+    {"id": "whisky", "emoji": "🥃", "name": "Tumbler glass", "shows": "whisky, rum"},
+    {"id": "champagne", "emoji": "🍾", "name": "Bottle with popping cork", "shows": "champagne"},
+    {"id": "icecream", "emoji": "🍨", "name": "Ice cream", "shows": "bowl of ice cream, sundae"},
+    {"id": "softice", "emoji": "🍦", "name": "Soft ice cream", "shows": "ice cream cone, softy"},
+    {"id": "gola", "emoji": "🍧", "name": "Shaved ice", "shows": "shaved ice, gola, kulfi"},
+    {"id": "cakeslice", "emoji": "🍰", "name": "Shortcake", "shows": "slice of cake, pastry"},
+    {"id": "cupcake", "emoji": "🧁", "name": "Cupcake", "shows": "cupcake, muffin"},
+    {"id": "pie", "emoji": "🥧", "name": "Pie", "shows": "pie, kachori"},
+    {"id": "donut", "emoji": "🍩", "name": "Doughnut", "shows": "doughnut"},
+    {"id": "cookie", "emoji": "🍪", "name": "Cookie", "shows": "cookie, biscuits"},
+    {"id": "chocolate", "emoji": "🍫", "name": "Chocolate bar", "shows": "chocolate"},
+    {"id": "candy", "emoji": "🍬", "name": "Candy", "shows": "sweets, mithai, candy"},
+    {"id": "lollipop", "emoji": "🍭", "name": "Lollipop", "shows": "lollipop"},
+    {"id": "custard", "emoji": "🍮", "name": "Custard", "shows": "pudding, custard, gulab jamun, dessert"}
+   ]
+  },
+  "groceries": {
+   "label": "Groceries",
+   "pictures": [
+    {"id": "groceries", "emoji": "🛒", "name": "Shopping cart", "shows": "shopping trolley"},
+    {"id": "basket", "emoji": "🧺", "name": "Basket", "shows": "shopping basket"},
+    {"id": "greens", "emoji": "🥬", "name": "Leafy green", "shows": "leafy greens, spinach, sabzi"},
+    {"id": "broccoli", "emoji": "🥦", "name": "Broccoli", "shows": "broccoli"},
+    {"id": "carrot", "emoji": "🥕", "name": "Carrot", "shows": "carrot"},
+    {"id": "tomato", "emoji": "🍅", "name": "Tomato", "shows": "tomato"},
+    {"id": "onion", "emoji": "🧅", "name": "Onion", "shows": "onion"},
+    {"id": "potato", "emoji": "🥔", "name": "Potato", "shows": "potato"},
+    {"id": "garlic", "emoji": "🧄", "name": "Garlic", "shows": "garlic"},
+    {"id": "eggplant", "emoji": "🍆", "name": "Eggplant", "shows": "brinjal"},
+    {"id": "corn", "emoji": "🌽", "name": "Ear of corn", "shows": "corn"},
+    {"id": "chilli", "emoji": "🌶️", "name": "Hot pepper", "shows": "chilli, masala, spices"},
+    {"id": "capsicum", "emoji": "🫑", "name": "Bell pepper", "shows": "capsicum"},
+    {"id": "cucumber", "emoji": "🥒", "name": "Cucumber", "shows": "cucumber"},
+    {"id": "mushroom", "emoji": "🍄", "name": "Mushroom", "shows": "mushroom"},
+    {"id": "beans", "emoji": "🫘", "name": "Beans", "shows": "beans, dal, rajma"},
+    {"id": "nuts", "emoji": "🥜", "name": "Peanuts", "shows": "peanuts, dry fruits, nuts"},
+    {"id": "coconut", "emoji": "🥥", "name": "Coconut", "shows": "coconut"},
+    {"id": "banana", "emoji": "🍌", "name": "Banana", "shows": "banana"},
+    {"id": "apple", "emoji": "🍎", "name": "Red apple", "shows": "apple"},
+    {"id": "mango", "emoji": "🥭", "name": "Mango", "shows": "mango"},
+    {"id": "grapes", "emoji": "🍇", "name": "Grapes", "shows": "grapes"},
+    {"id": "watermelon", "emoji": "🍉", "name": "Watermelon", "shows": "watermelon"},
+    {"id": "orange", "emoji": "🍊", "name": "Tangerine", "shows": "orange"},
+    {"id": "lemon", "emoji": "🍋", "name": "Lemon", "shows": "lemon"},
+    {"id": "pineapple", "emoji": "🍍", "name": "Pineapple", "shows": "pineapple"},
+    {"id": "strawberry", "emoji": "🍓", "name": "Strawberry", "shows": "strawberry"},
+    {"id": "avocado", "emoji": "🥑", "name": "Avocado", "shows": "avocado"},
+    {"id": "milk", "emoji": "🥛", "name": "Glass of milk", "shows": "glass of milk, curd, dairy"},
+    {"id": "egg", "emoji": "🥚", "name": "Egg", "shows": "egg"},
+    {"id": "bread", "emoji": "🍞", "name": "Bread", "shows": "loaf of bread"},
+    {"id": "cheese", "emoji": "🧀", "name": "Cheese wedge", "shows": "cheese, paneer"},
+    {"id": "butter", "emoji": "🧈", "name": "Butter", "shows": "butter, ghee"},
+    {"id": "honey", "emoji": "🍯", "name": "Honey pot", "shows": "honey, jam"},
+    {"id": "salt", "emoji": "🧂", "name": "Salt", "shows": "salt, sugar, masala"},
+    {"id": "jar", "emoji": "🫙", "name": "Jar", "shows": "jar, pickle, oil, store cupboard"},
+    {"id": "grain", "emoji": "🌾", "name": "Sheaf of rice", "shows": "wheat, atta, rice bag"},
+    {"id": "meat", "emoji": "🍖", "name": "Meat on bone", "shows": "raw meat, mutton, chicken"},
+    {"id": "fish", "emoji": "🐟", "name": "Fish", "shows": "fish"},
+    {"id": "shrimp", "emoji": "🦐", "name": "Shrimp", "shows": "raw prawns"},
+    {"id": "soap", "emoji": "🧼", "name": "Soap", "shows": "soap, detergent, shampoo"},
+    {"id": "sponge", "emoji": "🧽", "name": "Sponge", "shows": "scrubber, kitchen cleaning"},
+    {"id": "tissue", "emoji": "🧻", "name": "Roll of paper", "shows": "tissues, toilet paper"},
+    {"id": "lotion", "emoji": "🧴", "name": "Lotion bottle", "shows": "shampoo, handwash, lotion bottle"},
+    {"id": "store", "emoji": "🏪", "name": "Convenience store", "shows": "corner shop, kirana, supermarket"},
+    {"id": "canned", "emoji": "🥫", "name": "Canned food", "shows": "tins, packed food"}
+   ]
+  },
+  "transport": {
+   "label": "Transport",
+   "pictures": [
+    {"id": "cab", "emoji": "🚖", "name": "Oncoming taxi", "shows": "taxi, uber, ola"},
+    {"id": "auto", "emoji": "🛺", "name": "Auto rickshaw", "shows": "auto rickshaw"},
+    {"id": "car", "emoji": "🚗", "name": "Automobile", "shows": "car, car rental"},
+    {"id": "suv", "emoji": "🚙", "name": "Sport utility vehicle", "shows": "jeep, SUV, safari car"},
+    {"id": "bus", "emoji": "🚌", "name": "Bus", "shows": "bus"},
+    {"id": "minibus", "emoji": "🚐", "name": "Minibus", "shows": "van, tempo traveller"},
+    {"id": "busstop", "emoji": "🚏", "name": "Bus stop", "shows": "bus stop"},
+    {"id": "train", "emoji": "🚄", "name": "High-speed train", "shows": "train"},
+    {"id": "metro", "emoji": "🚇", "name": "Metro", "shows": "metro, subway"},
+    {"id": "tram", "emoji": "🚊", "name": "Tram", "shows": "tram, local train"},
+    {"id": "locomotive", "emoji": "🚂", "name": "Locomotive", "shows": "steam engine, toy train"},
+    {"id": "flight", "emoji": "✈️", "name": "Airplane", "shows": "aeroplane"},
+    {"id": "takeoff", "emoji": "🛫", "name": "Airplane departure", "shows": "flight taking off, airport"},
+    {"id": "helicopter", "emoji": "🚁", "name": "Helicopter", "shows": "helicopter"},
+    {"id": "bike", "emoji": "🛵", "name": "Motor scooter", "shows": "scooter, bike rental"},
+    {"id": "motorbike", "emoji": "🏍️", "name": "Motorcycle", "shows": "motorcycle"},
+    {"id": "bicycle", "emoji": "🚲", "name": "Bicycle", "shows": "bicycle"},
+    {"id": "kick", "emoji": "🛴", "name": "Kick scooter", "shows": "electric kick scooter"},
+    {"id": "petrol", "emoji": "⛽", "name": "Fuel pump", "shows": "petrol, diesel"},
+    {"id": "charging", "emoji": "🔌", "name": "Electric plug", "shows": "EV charging"},
+    {"id": "road", "emoji": "🛣️", "name": "Motorway", "shows": "highway, toll, fastag"},
+    {"id": "parking", "emoji": "🅿️", "name": "P button", "shows": "parking"},
+    {"id": "ferry", "emoji": "⛴️", "name": "Ferry", "shows": "ferry"},
+    {"id": "speedboat", "emoji": "🚤", "name": "Speedboat", "shows": "speedboat, boat ride"},
+    {"id": "sailboat", "emoji": "⛵", "name": "Sailboat", "shows": "sailing"},
+    {"id": "ship", "emoji": "🛳️", "name": "Passenger ship", "shows": "cruise ship"},
+    {"id": "canoe", "emoji": "🛶", "name": "Canoe", "shows": "canoe, kayak, shikara"},
+    {"id": "truck", "emoji": "🚚", "name": "Delivery truck", "shows": "delivery van, packers and movers, porter"},
+    {"id": "wheel", "emoji": "🛞", "name": "Wheel", "shows": "tyre, puncture, car service"},
+    {"id": "boarding", "emoji": "🎫", "name": "Ticket", "shows": "travel ticket"}
+   ]
+  },
+  "stay": {
+   "label": "Hotels and stays",
+   "pictures": [
+    {"id": "hotel", "emoji": "🏨", "name": "Hotel", "shows": "hotel"},
+    {"id": "stay", "emoji": "🛏️", "name": "Bed", "shows": "bed, room"},
+    {"id": "bell", "emoji": "🛎️", "name": "Bellhop bell", "shows": "reception bell, resort"},
+    {"id": "key", "emoji": "🔑", "name": "Key", "shows": "room key, villa"},
+    {"id": "trip", "emoji": "🧳", "name": "Luggage", "shows": "suitcase, travel"},
+    {"id": "cottage", "emoji": "🏡", "name": "House with garden", "shows": "cottage, homestay, farmhouse"},
+    {"id": "hut", "emoji": "🛖", "name": "Hut", "shows": "beach hut, treehouse"},
+    {"id": "tent", "emoji": "⛺", "name": "Tent", "shows": "tent"},
+    {"id": "camp", "emoji": "🏕️", "name": "Camping", "shows": "campsite"},
+    {"id": "beach", "emoji": "🏖️", "name": "Beach with umbrella", "shows": "beach"},
+    {"id": "island", "emoji": "🏝️", "name": "Desert island", "shows": "island"},
+    {"id": "mountain", "emoji": "🏔️", "name": "Snow-capped mountain", "shows": "mountain, hill station"},
+    {"id": "castle", "emoji": "🏰", "name": "Castle", "shows": "palace, fort"},
+    {"id": "sunrise", "emoji": "🌄", "name": "Sunrise over mountains", "shows": "sunrise, nature"}
+   ]
+  },
+  "home": {
+   "label": "Rent and home",
+   "pictures": [
+    {"id": "rent", "emoji": "🏠", "name": "House", "shows": "house, rent, home loan"},
+    {"id": "flat", "emoji": "🏘️", "name": "Houses", "shows": "houses, society, apartment"},
+    {"id": "sofa", "emoji": "🛋️", "name": "Couch and lamp", "shows": "sofa, furniture"},
+    {"id": "chair", "emoji": "🪑", "name": "Chair", "shows": "chair, table"},
+    {"id": "plant", "emoji": "🪴", "name": "Potted plant", "shows": "plants, gardener"},
+    {"id": "clean", "emoji": "🧹", "name": "Broom", "shows": "broom, maid, cleaning"},
+    {"id": "bucket", "emoji": "🪣", "name": "Bucket", "shows": "bucket, mop"},
+    {"id": "plunger", "emoji": "🪠", "name": "Plunger", "shows": "plumber, drain"},
+    {"id": "toilet", "emoji": "🚽", "name": "Toilet", "shows": "toilet, bathroom"},
+    {"id": "bath", "emoji": "🛁", "name": "Bathtub", "shows": "bathtub"},
+    {"id": "shower", "emoji": "🚿", "name": "Shower", "shows": "shower, geyser"},
+    {"id": "mirror", "emoji": "🪞", "name": "Mirror", "shows": "mirror"},
+    {"id": "window", "emoji": "🪟", "name": "Window", "shows": "window, curtains"},
+    {"id": "door", "emoji": "🚪", "name": "Door", "shows": "door, lock"},
+    {"id": "repair", "emoji": "🛠️", "name": "Hammer and wrench", "shows": "repair, technician, service"},
+    {"id": "hammer", "emoji": "🔨", "name": "Hammer", "shows": "hammer, carpenter"},
+    {"id": "wrench", "emoji": "🔧", "name": "Wrench", "shows": "wrench, mechanic"},
+    {"id": "screwdriver", "emoji": "🪛", "name": "Screwdriver", "shows": "screwdriver, assembly"},
+    {"id": "toolbox", "emoji": "🧰", "name": "Toolbox", "shows": "toolbox, hardware shop"},
+    {"id": "ladder", "emoji": "🪜", "name": "Ladder", "shows": "ladder"},
+    {"id": "brick", "emoji": "🧱", "name": "Brick", "shows": "construction, renovation"},
+    {"id": "paint", "emoji": "🖌️", "name": "Paintbrush", "shows": "painting the house"},
+    {"id": "bin", "emoji": "🗑️", "name": "Wastebasket", "shows": "rubbish, garbage"},
+    {"id": "frame", "emoji": "🖼️", "name": "Framed picture", "shows": "decor, frame"},
+    {"id": "clock", "emoji": "🕰️", "name": "Mantelpiece clock", "shows": "clock"},
+    {"id": "candle", "emoji": "🕯️", "name": "Candle", "shows": "candle, home fragrance"},
+    {"id": "coldbox", "emoji": "🧊", "name": "Ice", "shows": "fridge, ice, cooling"},
+    {"id": "extinguisher", "emoji": "🧯", "name": "Fire extinguisher", "shows": "safety"}
+   ]
+  },
+  "bills": {
+   "label": "Bills",
+   "pictures": [
+    {"id": "power", "emoji": "💡", "name": "Light bulb", "shows": "light bulb, electricity bill"},
+    {"id": "bolt", "emoji": "⚡", "name": "High voltage", "shows": "lightning bolt, electricity"},
+    {"id": "plug", "emoji": "🔌", "name": "Electric plug", "shows": "plug, appliance"},
+    {"id": "battery", "emoji": "🔋", "name": "Battery", "shows": "battery, inverter"},
+    {"id": "water", "emoji": "💧", "name": "Droplet", "shows": "water bill, water can"},
+    {"id": "tap", "emoji": "🚰", "name": "Potable water", "shows": "drinking water"},
+    {"id": "gas", "emoji": "🔥", "name": "Fire", "shows": "gas, cylinder"},
+    {"id": "wifi", "emoji": "📡", "name": "Satellite antenna", "shows": "broadband, dish"},
+    {"id": "signal", "emoji": "📶", "name": "Antenna bars", "shows": "signal bars, mobile data"},
+    {"id": "internet", "emoji": "🌐", "name": "Globe with meridians", "shows": "internet, domain"},
+    {"id": "phone", "emoji": "📱", "name": "Mobile phone", "shows": "mobile, recharge"},
+    {"id": "telephone", "emoji": "☎️", "name": "Telephone", "shows": "landline"},
+    {"id": "tv", "emoji": "📺", "name": "Television", "shows": "TV, DTH, streaming"},
+    {"id": "calendar", "emoji": "📅", "name": "Calendar", "shows": "subscription, monthly bill"},
+    {"id": "insurance", "emoji": "🛡️", "name": "Shield", "shows": "insurance"},
+    {"id": "cover", "emoji": "☔", "name": "Umbrella with rain drops", "shows": "insurance, policy"},
+    {"id": "ac", "emoji": "❄️", "name": "Snowflake", "shows": "air conditioner, cooling"},
+    {"id": "bill", "emoji": "🧾", "name": "Receipt", "shows": "a printed bill"}
+   ]
+  },
+  "shopping": {
+   "label": "Shopping",
+   "pictures": [
+    {"id": "shopping", "emoji": "🛍️", "name": "Shopping bags", "shows": "shopping bags"},
+    {"id": "package", "emoji": "📦", "name": "Package", "shows": "parcel, online order"},
+    {"id": "mall", "emoji": "🏬", "name": "Department store", "shows": "mall"},
+    {"id": "tag", "emoji": "🏷️", "name": "Label", "shows": "sale, price tag"},
+    {"id": "tshirt", "emoji": "👕", "name": "T-shirt", "shows": "t-shirt"},
+    {"id": "shirt", "emoji": "👔", "name": "Necktie", "shows": "formal shirt, tie"},
+    {"id": "dress", "emoji": "👗", "name": "Dress", "shows": "dress"},
+    {"id": "kurta", "emoji": "👚", "name": "Womans clothes", "shows": "top, kurta"},
+    {"id": "sari", "emoji": "🥻", "name": "Sari", "shows": "sari, ethnic wear"},
+    {"id": "jeans", "emoji": "👖", "name": "Jeans", "shows": "jeans, trousers"},
+    {"id": "shorts", "emoji": "🩳", "name": "Shorts", "shows": "shorts"},
+    {"id": "coat", "emoji": "🧥", "name": "Coat", "shows": "jacket, sweater"},
+    {"id": "shoes", "emoji": "👟", "name": "Running shoe", "shows": "sports shoes"},
+    {"id": "boots", "emoji": "👞", "name": "Mans shoe", "shows": "formal shoes"},
+    {"id": "sandals", "emoji": "👡", "name": "Womans sandal", "shows": "sandals"},
+    {"id": "heels", "emoji": "👠", "name": "High-heeled shoe", "shows": "heels"},
+    {"id": "slippers", "emoji": "🩴", "name": "Thong sandal", "shows": "slippers, chappal"},
+    {"id": "socks", "emoji": "🧦", "name": "Socks", "shows": "socks, innerwear"},
+    {"id": "cap", "emoji": "🧢", "name": "Billed cap", "shows": "cap"},
+    {"id": "hat", "emoji": "👒", "name": "Womans hat", "shows": "hat"},
+    {"id": "scarf", "emoji": "🧣", "name": "Scarf", "shows": "scarf, dupatta"},
+    {"id": "handbag", "emoji": "👜", "name": "Handbag", "shows": "handbag"},
+    {"id": "purse", "emoji": "👛", "name": "Purse", "shows": "purse, wallet"},
+    {"id": "backpack", "emoji": "🎒", "name": "Backpack", "shows": "backpack"},
+    {"id": "laptop", "emoji": "💻", "name": "Laptop", "shows": "laptop"},
+    {"id": "desktop", "emoji": "🖥️", "name": "Desktop computer", "shows": "computer, monitor"},
+    {"id": "keyboard", "emoji": "⌨️", "name": "Keyboard", "shows": "keyboard"},
+    {"id": "mouse", "emoji": "🖱️", "name": "Computer mouse", "shows": "computer mouse"},
+    {"id": "headphones", "emoji": "🎧", "name": "Headphone", "shows": "headphones, earbuds"},
+    {"id": "watch", "emoji": "⌚", "name": "Watch", "shows": "watch"},
+    {"id": "camera", "emoji": "📷", "name": "Camera", "shows": "camera, photo shoot"},
+    {"id": "glasses", "emoji": "👓", "name": "Glasses", "shows": "spectacles"},
+    {"id": "sunglasses", "emoji": "🕶️", "name": "Sunglasses", "shows": "sunglasses"},
+    {"id": "lipstick", "emoji": "💄", "name": "Lipstick", "shows": "make-up, cosmetics"},
+    {"id": "ring", "emoji": "💍", "name": "Ring", "shows": "ring, jewellery"},
+    {"id": "gem", "emoji": "💎", "name": "Gem stone", "shows": "jewellery, gold"},
+    {"id": "umbrella", "emoji": "🌂", "name": "Closed umbrella", "shows": "umbrella, raincoat"},
+    {"id": "torch", "emoji": "🔦", "name": "Flashlight", "shows": "torch"},
+    {"id": "thread", "emoji": "🧵", "name": "Thread", "shows": "tailor, stitching"},
+    {"id": "yarn", "emoji": "🧶", "name": "Yarn", "shows": "wool, craft"},
+    {"id": "radio", "emoji": "📻", "name": "Radio", "shows": "speaker, radio"},
+    {"id": "disc", "emoji": "💿", "name": "Optical disk", "shows": "CD, software"}
+   ]
+  },
+  "fun": {
+   "label": "Entertainment",
+   "pictures": [
+    {"id": "ticket", "emoji": "🎟️", "name": "Admission tickets", "shows": "entry tickets"},
+    {"id": "movie", "emoji": "🍿", "name": "Popcorn", "shows": "movie, popcorn"},
+    {"id": "clapper", "emoji": "🎬", "name": "Clapper board", "shows": "film, web series"},
+    {"id": "music", "emoji": "🎶", "name": "Musical notes", "shows": "music, streaming"},
+    {"id": "mic", "emoji": "🎤", "name": "Microphone", "shows": "karaoke, stand-up"},
+    {"id": "guitar", "emoji": "🎸", "name": "Guitar", "shows": "concert, guitar"},
+    {"id": "drum", "emoji": "🥁", "name": "Drum", "shows": "drums, dhol, band"},
+    {"id": "piano", "emoji": "🎹", "name": "Musical keyboard", "shows": "piano, music class"},
+    {"id": "videogame", "emoji": "🎮", "name": "Video game", "shows": "video game, playstation"},
+    {"id": "joystick", "emoji": "🕹️", "name": "Joystick", "shows": "arcade"},
+    {"id": "bowling", "emoji": "🎳", "name": "Bowling", "shows": "bowling"},
+    {"id": "cricket", "emoji": "🏏", "name": "Cricket game", "shows": "cricket"},
+    {"id": "game", "emoji": "⚽", "name": "Soccer ball", "shows": "football, turf"},
+    {"id": "badminton", "emoji": "🏸", "name": "Badminton", "shows": "badminton"},
+    {"id": "tennis", "emoji": "🎾", "name": "Tennis", "shows": "tennis"},
+    {"id": "basketball", "emoji": "🏀", "name": "Basketball", "shows": "basketball"},
+    {"id": "volleyball", "emoji": "🏐", "name": "Volleyball", "shows": "volleyball"},
+    {"id": "pingpong", "emoji": "🏓", "name": "Ping pong", "shows": "table tennis"},
+    {"id": "pool", "emoji": "🎱", "name": "Pool 8 ball", "shows": "pool, snooker"},
+    {"id": "darts", "emoji": "🎯", "name": "Bullseye", "shows": "darts, archery, shooting"},
+    {"id": "golf", "emoji": "⛳", "name": "Flag in hole", "shows": "golf"},
+    {"id": "boxing", "emoji": "🥊", "name": "Boxing glove", "shows": "boxing, martial arts"},
+    {"id": "skates", "emoji": "⛸️", "name": "Ice skate", "shows": "skating"},
+    {"id": "skis", "emoji": "🎿", "name": "Skis", "shows": "skiing"},
+    {"id": "skateboard", "emoji": "🛹", "name": "Skateboard", "shows": "skateboard"},
+    {"id": "kite", "emoji": "🪁", "name": "Kite", "shows": "kites"},
+    {"id": "trek", "emoji": "🥾", "name": "Hiking boot", "shows": "trek, hike"},
+    {"id": "ferris", "emoji": "🎡", "name": "Ferris wheel", "shows": "amusement park, fair"},
+    {"id": "coaster", "emoji": "🎢", "name": "Roller coaster", "shows": "theme park, water park"},
+    {"id": "circus", "emoji": "🎪", "name": "Circus tent", "shows": "circus, exhibition"},
+    {"id": "museum", "emoji": "🏛️", "name": "Classical building", "shows": "museum, monument"},
+    {"id": "stadium", "emoji": "🏟️", "name": "Stadium", "shows": "stadium, match"},
+    {"id": "fishing", "emoji": "🎣", "name": "Fishing pole", "shows": "fishing"},
+    {"id": "diving", "emoji": "🤿", "name": "Diving mask", "shows": "scuba, snorkelling"},
+    {"id": "swim", "emoji": "🥽", "name": "Goggles", "shows": "swimming"},
+    {"id": "surf", "emoji": "🌊", "name": "Water wave", "shows": "surfing, sea"},
+    {"id": "cards", "emoji": "🃏", "name": "Joker", "shows": "playing cards"},
+    {"id": "dice", "emoji": "🎲", "name": "Game die", "shows": "board games"},
+    {"id": "chess", "emoji": "♟️", "name": "Chess pawn", "shows": "chess"},
+    {"id": "casino", "emoji": "🎰", "name": "Slot machine", "shows": "casino"},
+    {"id": "club", "emoji": "🪩", "name": "Mirror ball", "shows": "club, disco"},
+    {"id": "party", "emoji": "🎉", "name": "Party popper", "shows": "party"},
+    {"id": "confetti", "emoji": "🎊", "name": "Confetti ball", "shows": "celebration"},
+    {"id": "fireworks", "emoji": "🎆", "name": "Fireworks", "shows": "fireworks, new year"},
+    {"id": "trophy", "emoji": "🏆", "name": "Trophy", "shows": "tournament"},
+    {"id": "art", "emoji": "🎨", "name": "Artist palette", "shows": "painting class, art"},
+    {"id": "theatre", "emoji": "🎭", "name": "Performing arts", "shows": "theatre, play"},
+    {"id": "puzzle", "emoji": "🧩", "name": "Puzzle piece", "shows": "escape room, puzzle"},
+    {"id": "map", "emoji": "🗺️", "name": "World map", "shows": "tour, sightseeing"},
+    {"id": "elephant", "emoji": "🐘", "name": "Elephant", "shows": "zoo, elephant"},
+    {"id": "tiger", "emoji": "🐅", "name": "Tiger", "shows": "safari"},
+    {"id": "camel", "emoji": "🐫", "name": "Two-hump camel", "shows": "camel ride, desert"},
+    {"id": "horse", "emoji": "🐎", "name": "Horse", "shows": "horse ride"},
+    {"id": "paraglide", "emoji": "🪂", "name": "Parachute", "shows": "paragliding"},
+    {"id": "cablecar", "emoji": "🚡", "name": "Aerial tramway", "shows": "cable car, ropeway"},
+    {"id": "snowman", "emoji": "☃️", "name": "Snowman", "shows": "snow park"}
+   ]
+  },
+  "health": {
+   "label": "Health and care",
+   "pictures": [
+    {"id": "health", "emoji": "💊", "name": "Pill", "shows": "medicine"},
+    {"id": "doctor", "emoji": "🩺", "name": "Stethoscope", "shows": "doctor"},
+    {"id": "hospital", "emoji": "🏥", "name": "Hospital", "shows": "hospital"},
+    {"id": "ambulance", "emoji": "🚑", "name": "Ambulance", "shows": "ambulance"},
+    {"id": "dentist", "emoji": "🦷", "name": "Tooth", "shows": "dentist"},
+    {"id": "injection", "emoji": "💉", "name": "Syringe", "shows": "injection, vaccine"},
+    {"id": "bandage", "emoji": "🩹", "name": "Adhesive bandage", "shows": "first aid"},
+    {"id": "thermometer", "emoji": "🌡️", "name": "Thermometer", "shows": "fever"},
+    {"id": "blood", "emoji": "🩸", "name": "Drop of blood", "shows": "blood test"},
+    {"id": "eye", "emoji": "👁️", "name": "Eye", "shows": "eye test, lenses"},
+    {"id": "xray", "emoji": "🩻", "name": "X-ray", "shows": "x-ray, scan"},
+    {"id": "lab", "emoji": "🧪", "name": "Test tube", "shows": "lab test"},
+    {"id": "heart", "emoji": "❤️", "name": "Red heart", "shows": "heart, wellness"},
+    {"id": "crutch", "emoji": "🩼", "name": "Crutch", "shows": "physiotherapy, injury"},
+    {"id": "gym", "emoji": "🏋️", "name": "Person lifting weights", "shows": "gym"},
+    {"id": "yoga", "emoji": "🪷", "name": "Lotus", "shows": "yoga, spa, massage"},
+    {"id": "haircut", "emoji": "💈", "name": "Barber pole", "shows": "barber, haircut"},
+    {"id": "scissors", "emoji": "✂️", "name": "Scissors", "shows": "salon, haircut"},
+    {"id": "razor", "emoji": "🪒", "name": "Razor", "shows": "shaving, trimming, waxing"},
+    {"id": "comb", "emoji": "🪮", "name": "Hair pick", "shows": "hair care"},
+    {"id": "toothbrush", "emoji": "🪥", "name": "Toothbrush", "shows": "toothbrush, toiletries"},
+    {"id": "herb", "emoji": "🌿", "name": "Herb", "shows": "ayurveda, herbal"}
+   ]
+  },
+  "gifts": {
+   "label": "Gifts and festivals",
+   "pictures": [
+    {"id": "gift", "emoji": "🎁", "name": "Wrapped gift", "shows": "gift"},
+    {"id": "cake", "emoji": "🎂", "name": "Birthday cake", "shows": "birthday cake"},
+    {"id": "balloon", "emoji": "🎈", "name": "Balloon", "shows": "balloons, birthday"},
+    {"id": "bouquet", "emoji": "💐", "name": "Bouquet", "shows": "flowers, bouquet"},
+    {"id": "rose", "emoji": "🌹", "name": "Rose", "shows": "rose, valentine"},
+    {"id": "flowers", "emoji": "🌻", "name": "Sunflower", "shows": "flowers, garland"},
+    {"id": "ribbon", "emoji": "🎀", "name": "Ribbon", "shows": "gift wrap, rakhi"},
+    {"id": "shagun", "emoji": "🧧", "name": "Red envelope", "shows": "money envelope, shagun"},
+    {"id": "card", "emoji": "💌", "name": "Love letter", "shows": "greeting card, invitation"},
+    {"id": "chocolates", "emoji": "💝", "name": "Heart with ribbon", "shows": "box of chocolates"},
+    {"id": "diya", "emoji": "🪔", "name": "Diya lamp", "shows": "diya, diwali, puja"},
+    {"id": "temple", "emoji": "🛕", "name": "Hindu temple", "shows": "temple, puja, prasad"},
+    {"id": "mosque", "emoji": "🕌", "name": "Mosque", "shows": "mosque, eid"},
+    {"id": "church", "emoji": "⛪", "name": "Church", "shows": "church"},
+    {"id": "wedding", "emoji": "💒", "name": "Wedding", "shows": "wedding"},
+    {"id": "pray", "emoji": "🙏", "name": "Folded hands", "shows": "prayer, thanks"},
+    {"id": "beads", "emoji": "📿", "name": "Prayer beads", "shows": "mala, religious"},
+    {"id": "xmas", "emoji": "🎄", "name": "Christmas tree", "shows": "christmas"},
+    {"id": "lantern", "emoji": "🏮", "name": "Red paper lantern", "shows": "festival, decorations"},
+    {"id": "donation", "emoji": "🎗️", "name": "Reminder ribbon", "shows": "charity, donation"}
+   ]
+  },
+  "education": {
+   "label": "Study and work",
+   "pictures": [
+    {"id": "books", "emoji": "📚", "name": "Books", "shows": "books"},
+    {"id": "book", "emoji": "📖", "name": "Open book", "shows": "reading, novel"},
+    {"id": "notebook", "emoji": "📔", "name": "Notebook with decorative cover", "shows": "notebook"},
+    {"id": "pencil", "emoji": "✏️", "name": "Pencil", "shows": "stationery"},
+    {"id": "pen", "emoji": "🖊️", "name": "Pen", "shows": "pen"},
+    {"id": "school", "emoji": "🏫", "name": "School", "shows": "school, college"},
+    {"id": "degree", "emoji": "🎓", "name": "Graduation cap", "shows": "course, degree, convocation"},
+    {"id": "abacus", "emoji": "🧮", "name": "Abacus", "shows": "tuition, classes"},
+    {"id": "folder", "emoji": "📁", "name": "File folder", "shows": "documents, files"},
+    {"id": "clipboard", "emoji": "📋", "name": "Clipboard", "shows": "exam, project"},
+    {"id": "print", "emoji": "🖨️", "name": "Printer", "shows": "printing, xerox"},
+    {"id": "office", "emoji": "🏢", "name": "Office building", "shows": "office, coworking"},
+    {"id": "briefcase", "emoji": "💼", "name": "Briefcase", "shows": "work, business"},
+    {"id": "news", "emoji": "📰", "name": "Newspaper", "shows": "newspaper, magazine"},
+    {"id": "science", "emoji": "🔬", "name": "Microscope", "shows": "lab, science"},
+    {"id": "globe", "emoji": "🌏", "name": "Globe showing asia-australia", "shows": "language class, study abroad"},
+    {"id": "chart", "emoji": "📈", "name": "Chart increasing", "shows": "business, software"}
+   ]
+  },
+  "family": {
+   "label": "Kids and pets",
+   "pictures": [
+    {"id": "pet", "emoji": "🐾", "name": "Paw prints", "shows": "pet, vet"},
+    {"id": "dog", "emoji": "🐶", "name": "Dog face", "shows": "dog"},
+    {"id": "cat", "emoji": "🐱", "name": "Cat face", "shows": "cat"},
+    {"id": "rabbit", "emoji": "🐰", "name": "Rabbit face", "shows": "rabbit"},
+    {"id": "aquarium", "emoji": "🐠", "name": "Tropical fish", "shows": "fish tank"},
+    {"id": "bird", "emoji": "🦜", "name": "Parrot", "shows": "bird"},
+    {"id": "baby", "emoji": "👶", "name": "Baby", "shows": "baby, day care"},
+    {"id": "babybottle", "emoji": "🍼", "name": "Baby bottle", "shows": "baby food, diapers"},
+    {"id": "pram", "emoji": "🚼", "name": "Baby symbol", "shows": "baby things"},
+    {"id": "teddy", "emoji": "🧸", "name": "Teddy bear", "shows": "toys"},
+    {"id": "carousel", "emoji": "🎠", "name": "Carousel horse", "shows": "play area, kids"},
+    {"id": "crayon", "emoji": "🖍️", "name": "Crayon", "shows": "kids craft"}
+   ]
+  },
+  "money": {
+   "label": "Fees and taxes",
+   "pictures": [
+    {"id": "fees", "emoji": "💰", "name": "Money bag", "shows": "fees, chit fund, collection"},
+    {"id": "cash", "emoji": "💵", "name": "Dollar banknote", "shows": "cash, ATM withdrawal"},
+    {"id": "spent", "emoji": "💸", "name": "Money with wings", "shows": "fine, extra charge"},
+    {"id": "coin", "emoji": "🪙", "name": "Coin", "shows": "small money, savings, investment"},
+    {"id": "bank", "emoji": "🏦", "name": "Bank", "shows": "bank, loan, EMI"},
+    {"id": "creditcard", "emoji": "💳", "name": "Credit card", "shows": "credit card bill"},
+    {"id": "law", "emoji": "⚖️", "name": "Balance scale", "shows": "lawyer, legal, notary"},
+    {"id": "idcard", "emoji": "🪪", "name": "Identification card", "shows": "ID, licence, registration"},
+    {"id": "passport", "emoji": "🛂", "name": "Passport control", "shows": "passport, visa"},
+    {"id": "exchange", "emoji": "💱", "name": "Currency exchange", "shows": "currency exchange"},
+    {"id": "post", "emoji": "📮", "name": "Postbox", "shows": "post, courier, stamps"}
+   ]
+  },
+  "other": {
+   "label": "Other",
+   "pictures": [
+    {"id": "other", "emoji": "🧾", "name": "Receipt", "shows": "receipt, unknown"},
+    {"id": "memo", "emoji": "📝", "name": "Memo", "shows": "note, list"},
+    {"id": "pin", "emoji": "📌", "name": "Pushpin", "shows": "something to remember"},
+    {"id": "star", "emoji": "⭐", "name": "Star", "shows": "special"},
+    {"id": "sparkles", "emoji": "✨", "name": "Sparkles", "shows": "something nice"},
+    {"id": "smoke", "emoji": "🚬", "name": "Cigarette", "shows": "cigarettes"},
+    {"id": "alarm", "emoji": "⏰", "name": "Alarm clock", "shows": "late, reminder"},
+    {"id": "paid", "emoji": "🤝", "name": "Handshake", "shows": "payment between people"},
+    {"id": "lock", "emoji": "🔒", "name": "Locked", "shows": "private"}
+   ]
+  }
+ },
+ "mixes": {
+  "meal": {
+   "category": "food",
+   "for": "a meal without saying what: dinner, lunch, food, restaurant, swiggy",
+   "pictures": [
+    "dinner",
+    "curry",
+    "noodles",
+    "pot",
+    "paella",
+    "bento",
+    "takeout",
+    "rice",
+    "salad"
+   ]
+  },
+  "snack": {
+   "category": "food",
+   "for": "a bite: snacks, evening snacks, chaat",
+   "pictures": [
+    "fries",
+    "dumpling",
+    "sandwich",
+    "roll",
+    "burger",
+    "pizza",
+    "taco",
+    "pretzel",
+    "falafel"
+   ]
+  },
+  "morning": {
+   "category": "food",
+   "for": "breakfast without saying what",
+   "pictures": [
+    "breakfast",
+    "eggs",
+    "croissant",
+    "waffle",
+    "flatbread"
+   ]
+  },
+  "sweet": {
+   "category": "food",
+   "for": "dessert, sweets, bakery",
+   "pictures": [
+    "icecream",
+    "donut",
+    "cakeslice",
+    "cupcake",
+    "custard",
+    "softice",
+    "cookie",
+    "candy"
+   ]
+  },
+  "sip": {
+   "category": "food",
+   "for": "a drink without alcohol: juice, cool drinks, mocktail",
+   "pictures": [
+    "drinks",
+    "soda",
+    "juice",
+    "boba",
+    "coconutwater"
+   ]
+  },
+  "hot": {
+   "category": "food",
+   "for": "a hot drink: tea or coffee break",
+   "pictures": [
+    "tea",
+    "coffee",
+    "teapot"
+   ]
+  },
+  "booze": {
+   "category": "food",
+   "for": "drinks with alcohol: bar, pub, booze",
+   "pictures": [
+    "cheers",
+    "beer",
+    "cocktail",
+    "wine",
+    "whisky"
+   ]
+  },
+  "groceries": {
+   "category": "groceries",
+   "for": "groceries, supermarket, household things",
+   "pictures": [
+    "groceries",
+    "basket",
+    "store",
+    "greens",
+    "tomato",
+    "milk",
+    "bread",
+    "carrot"
+   ]
+  },
+  "veg": {
+   "category": "groceries",
+   "for": "vegetables, sabzi",
+   "pictures": [
+    "greens",
+    "carrot",
+    "tomato",
+    "broccoli",
+    "onion",
+    "potato",
+    "capsicum",
+    "eggplant"
+   ]
+  },
+  "fruit": {
+   "category": "groceries",
+   "for": "fruit",
+   "pictures": [
+    "apple",
+    "banana",
+    "mango",
+    "grapes",
+    "watermelon",
+    "orange",
+    "pineapple"
+   ]
+  },
+  "ride": {
+   "category": "transport",
+   "for": "a ride without saying which",
+   "pictures": [
+    "cab",
+    "auto",
+    "car",
+    "bike"
+   ]
+  },
+  "travel": {
+   "category": "stay",
+   "for": "a trip, travel, tour package",
+   "pictures": [
+    "trip",
+    "map",
+    "beach",
+    "mountain",
+    "takeoff",
+    "sunrise"
+   ]
+  },
+  "stay": {
+   "category": "stay",
+   "for": "a place to sleep without saying which",
+   "pictures": [
+    "stay",
+    "hotel",
+    "key",
+    "bell",
+    "cottage"
+   ]
+  },
+  "house": {
+   "category": "home",
+   "for": "house things, household",
+   "pictures": [
+    "rent",
+    "flat",
+    "sofa",
+    "plant",
+    "key",
+    "door"
+   ]
+  },
+  "fix": {
+   "category": "home",
+   "for": "repairs without saying which",
+   "pictures": [
+    "repair",
+    "toolbox",
+    "wrench",
+    "screwdriver",
+    "hammer"
+   ]
+  },
+  "utility": {
+   "category": "bills",
+   "for": "a bill or subscription without saying which",
+   "pictures": [
+    "calendar",
+    "power",
+    "bill"
+   ]
+  },
+  "clothes": {
+   "category": "shopping",
+   "for": "clothes, fashion",
+   "pictures": [
+    "tshirt",
+    "dress",
+    "shirt",
+    "jeans",
+    "kurta",
+    "coat"
+   ]
+  },
+  "shop": {
+   "category": "shopping",
+   "for": "shopping, an online shop",
+   "pictures": [
+    "shopping",
+    "package",
+    "tag",
+    "mall"
+   ]
+  },
+  "gadget": {
+   "category": "shopping",
+   "for": "electronics, accessories",
+   "pictures": [
+    "laptop",
+    "headphones",
+    "keyboard",
+    "camera",
+    "watch"
+   ]
+  },
+  "fun": {
+   "category": "fun",
+   "for": "an outing or show without saying which",
+   "pictures": [
+    "ticket",
+    "ferris",
+    "confetti",
+    "map",
+    "clapper"
+   ]
+  },
+  "sport": {
+   "category": "fun",
+   "for": "sports without saying which",
+   "pictures": [
+    "game",
+    "cricket",
+    "badminton",
+    "basketball",
+    "tennis",
+    "trophy"
+   ]
+  },
+  "party": {
+   "category": "fun",
+   "for": "a party, get-together, celebration",
+   "pictures": [
+    "party",
+    "confetti",
+    "club",
+    "balloon",
+    "cheers"
+   ]
+  },
+  "medical": {
+   "category": "health",
+   "for": "health without saying what",
+   "pictures": [
+    "health",
+    "doctor",
+    "thermometer",
+    "bandage"
+   ]
+  },
+  "beauty": {
+   "category": "health",
+   "for": "salon, parlour, grooming",
+   "pictures": [
+    "scissors",
+    "haircut",
+    "comb",
+    "razor"
+   ]
+  },
+  "gift": {
+   "category": "gifts",
+   "for": "a present, contribution, farewell",
+   "pictures": [
+    "gift",
+    "ribbon",
+    "bouquet",
+    "chocolates",
+    "balloon"
+   ]
+  },
+  "festival": {
+   "category": "gifts",
+   "for": "a festival, puja, decorations",
+   "pictures": [
+    "diya",
+    "lantern",
+    "flowers",
+    "temple"
+   ]
+  },
+  "study": {
+   "category": "education",
+   "for": "study, class, exam",
+   "pictures": [
+    "books",
+    "notebook",
+    "pencil",
+    "school",
+    "abacus"
+   ]
+  },
+  "work": {
+   "category": "education",
+   "for": "work, office, team",
+   "pictures": [
+    "briefcase",
+    "office",
+    "folder",
+    "chart"
+   ]
+  },
+  "kids": {
+   "category": "family",
+   "for": "children",
+   "pictures": [
+    "teddy",
+    "carousel",
+    "crayon",
+    "babybottle"
+   ]
+  },
+  "pets": {
+   "category": "family",
+   "for": "pets",
+   "pictures": [
+    "pet",
+    "dog",
+    "cat"
+   ]
+  },
+  "fee": {
+   "category": "money",
+   "for": "fees, taxes, money matters",
+   "pictures": [
+    "fees",
+    "bank",
+    "coin",
+    "creditcard"
+   ]
+  },
+  "any": {
+   "category": "other",
+   "for": "nothing recognisable",
+   "pictures": [
+    "other"
+   ]
+  }
+ }
+}

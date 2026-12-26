@@ -1,0 +1,90 @@
+import 'package:flutter/widgets.dart' show IconData;
+
+/// The icons in use, from Lucide (lucide.dev). For another one, add its number. The
+/// font is the one of lucide_icons_flutter 4.0.5, whose codepoints.json lists them.
+///
+/// That package itself isn't used, because it brings the same icons in six more
+/// weights, and everyone who opens the website would have to download them all.
+abstract final class LucideIcons {
+  static const arrowLeftRight = IconData(0xe24a, fontFamily: 'Lucide');
+  static const handshake = IconData(0xe5c0, fontFamily: 'Lucide');
+  static const landmark = IconData(0xe23a, fontFamily: 'Lucide');
+  static const arrowDownLeft = IconData(0xe043, fontFamily: 'Lucide');
+  static const arrowLeft = IconData(0xe048, fontFamily: 'Lucide');
+  static const arrowRight = IconData(0xe049, fontFamily: 'Lucide');
+  static const arrowUpRight = IconData(0xe04d, fontFamily: 'Lucide');
+  static const banknote = IconData(0xe052, fontFamily: 'Lucide');
+  static const bell = IconData(0xe059, fontFamily: 'Lucide');
+  static const bellRing = IconData(0xe224, fontFamily: 'Lucide');
+  static const calendar = IconData(0xe063, fontFamily: 'Lucide');
+  static const camera = IconData(0xe064, fontFamily: 'Lucide');
+  static const chartPie = IconData(0xe06b, fontFamily: 'Lucide');
+  static const check = IconData(0xe06c, fontFamily: 'Lucide');
+  static const chevronDown = IconData(0xe06d, fontFamily: 'Lucide');
+  static const chevronRight = IconData(0xe06f, fontFamily: 'Lucide');
+  static const circle = IconData(0xe076, fontFamily: 'Lucide');
+  static const circleCheckBig = IconData(0xe07c, fontFamily: 'Lucide');
+  static const cloudOff = IconData(0xe08d, fontFamily: 'Lucide');
+  static const coins = IconData(0xe097, fontFamily: 'Lucide');
+  static const contact = IconData(0xe09c, fontFamily: 'Lucide');
+  static const copy = IconData(0xe09e, fontFamily: 'Lucide');
+  static const delete = IconData(0xe0ae, fontFamily: 'Lucide');
+  static const download = IconData(0xe0b2, fontFamily: 'Lucide');
+  static const eraser = IconData(0xe28f, fontFamily: 'Lucide');
+  static const eye = IconData(0xe0ba, fontFamily: 'Lucide');
+  static const eyeOff = IconData(0xe0bb, fontFamily: 'Lucide');
+  static const fileDown = IconData(0xe318, fontFamily: 'Lucide');
+  static const fileUp = IconData(0xe32a, fontFamily: 'Lucide');
+  static const fingerprint = IconData(0xe2cb, fontFamily: 'Lucide');
+  static const gitMerge = IconData(0xe0e4, fontFamily: 'Lucide');
+  static const heart = IconData(0xe0f2, fontFamily: 'Lucide');
+  static const handHeart = IconData(0xe5b9, fontFamily: 'Lucide');
+  static const history = IconData(0xe1f5, fontFamily: 'Lucide');
+  static const hourglass = IconData(0xe296, fontFamily: 'Lucide');
+  static const house = IconData(0xe0f5, fontFamily: 'Lucide');
+  static const image = IconData(0xe0f6, fontFamily: 'Lucide');
+  static const imageOff = IconData(0xe1c0, fontFamily: 'Lucide');
+  static const info = IconData(0xe0f9, fontFamily: 'Lucide');
+  static const keyRound = IconData(0xe4a3, fontFamily: 'Lucide');
+  static const lock = IconData(0xe10b, fontFamily: 'Lucide');
+  static const logIn = IconData(0xe10d, fontFamily: 'Lucide');
+  static const logOut = IconData(0xe10e, fontFamily: 'Lucide');
+  static const messageCircle = IconData(0xe116, fontFamily: 'Lucide');
+  static const minus = IconData(0xe11c, fontFamily: 'Lucide');
+  static const partyPopper = IconData(0xe343, fontFamily: 'Lucide');
+  static const pencil = IconData(0xe1f9, fontFamily: 'Lucide');
+  static const pencilLine = IconData(0xe4f0, fontFamily: 'Lucide');
+  static const percent = IconData(0xe132, fontFamily: 'Lucide');
+  static const piggyBank = IconData(0xe13a, fontFamily: 'Lucide');
+  static const plane = IconData(0xe1de, fontFamily: 'Lucide');
+  static const play = IconData(0xe13c, fontFamily: 'Lucide');
+  static const plus = IconData(0xe13d, fontFamily: 'Lucide');
+  static const qrCode = IconData(0xe1df, fontFamily: 'Lucide');
+  static const receipt = IconData(0xe3d3, fontFamily: 'Lucide');
+  static const redo2 = IconData(0xe2a0, fontFamily: 'Lucide');
+  static const refreshCw = IconData(0xe145, fontFamily: 'Lucide');
+  static const repeat = IconData(0xe146, fontFamily: 'Lucide');
+  static const scale = IconData(0xe212, fontFamily: 'Lucide');
+  static const scanLine = IconData(0xe258, fontFamily: 'Lucide');
+  static const search = IconData(0xe151, fontFamily: 'Lucide');
+  static const sendHorizontal = IconData(0xe4f2, fontFamily: 'Lucide');
+  static const settings2 = IconData(0xe245, fontFamily: 'Lucide');
+  static const share2 = IconData(0xe156, fontFamily: 'Lucide');
+  static const slidersHorizontal = IconData(0xe29a, fontFamily: 'Lucide');
+  static const smartphone = IconData(0xe163, fontFamily: 'Lucide');
+  static const sparkles = IconData(0xe412, fontFamily: 'Lucide');
+  static const target = IconData(0xe180, fontFamily: 'Lucide');
+  static const trash = IconData(0xe18d, fontFamily: 'Lucide');
+  static const trash2 = IconData(0xe18e, fontFamily: 'Lucide');
+  static const triangleAlert = IconData(0xe193, fontFamily: 'Lucide');
+  static const undo2 = IconData(0xe2a1, fontFamily: 'Lucide');
+  static const upload = IconData(0xe19e, fontFamily: 'Lucide');
+  static const user = IconData(0xe19f, fontFamily: 'Lucide');
+  static const userCheck = IconData(0xe1a0, fontFamily: 'Lucide');
+  static const userMinus = IconData(0xe1a1, fontFamily: 'Lucide');
+  static const userPlus = IconData(0xe1a2, fontFamily: 'Lucide');
+  static const usersRound = IconData(0xe46e, fontFamily: 'Lucide');
+  static const wallet = IconData(0xe204, fontFamily: 'Lucide');
+  static const wifiOff = IconData(0xe1af, fontFamily: 'Lucide');
+  static const x = IconData(0xe1b2, fontFamily: 'Lucide');
+}

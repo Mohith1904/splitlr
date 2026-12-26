@@ -1,0 +1,10 @@
+{
+  "name": "splitlr-push",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  // The key that lets it look up phones and send. Set once with:
+  //   npx wrangler@4.176.2 secret put SERVICE_ACCOUNT < the-key-file.json
+  "secrets": { "required": ["SERVICE_ACCOUNT"] },
+  "observability": { "enabled": true }
+}

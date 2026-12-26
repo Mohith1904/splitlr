@@ -1,0 +1,1215 @@
+{
+"balance": [
+"paid",
+1
+],
+"bhaiya": [
+"~any",
+1
+],
+"booking": [
+"hotel",
+1
+],
+"bottle": [
+"water",
+1,
+"food"
+],
+"case": [
+"phone",
+1,
+"shopping"
+],
+"charge": [
+"spent",
+1
+],
+"charges": [
+"spent",
+1
+],
+"contribution": [
+"~gift",
+1
+],
+"deposit": [
+"bank",
+1
+],
+"extra": [
+"spent",
+1
+],
+"glass": [
+"window",
+1
+],
+"item": [
+"~shop",
+1
+],
+"money": [
+"cash",
+1
+],
+"new": [
+"~shop",
+1
+],
+"order": [
+"package",
+1
+],
+"package": [
+"package",
+1
+],
+"pan": [
+"paella",
+1,
+"home"
+],
+"place": [
+"~any",
+1
+],
+"plan": [
+"calendar",
+1
+],
+"play": [
+"theatre",
+1
+],
+"return": [
+"~ride",
+1
+],
+"stuff": [
+"~shop",
+1
+],
+"thing": [
+"~shop",
+1
+],
+"training": [
+"degree",
+1
+],
+"waiter": [
+"cash",
+1,
+"food"
+],
+"2nd ac": [
+"train",
+2
+],
+"a4 paper": [
+"print",
+3
+],
+"ac 3 tier": [
+"train",
+3
+],
+"airbnb to": [
+"~ride",
+3
+],
+"amazon pay": [
+"paid",
+1
+],
+"amul gold": [
+"milk",
+3
+],
+"app store": [
+"calendar",
+3
+],
+"apple pay": [
+"paid",
+1
+],
+"art gallery": [
+"museum",
+2
+],
+"at home": [
+"~any",
+1
+],
+"at office": [
+"~any",
+1
+],
+"baby delivery": [
+"hospital",
+3
+],
+"baby monitor": [
+"pram",
+3
+],
+"baby shower decoration": [
+"balloon",
+3
+],
+"back to": [
+"~ride",
+3
+],
+"bag of": [
+"package",
+1
+],
+"bag of rice": [
+"grain",
+3
+],
+"bday party": [
+"balloon",
+1,
+"fun"
+],
+"beach drink": [
+"drinks",
+3
+],
+"beach shack": [
+"~meal",
+3
+],
+"beach to": [
+"~ride",
+3
+],
+"bed and breakfast": [
+"~stay",
+3
+],
+"bike race": [
+"motorbike",
+3,
+"fun"
+],
+"birthday decor": [
+"balloon",
+3
+],
+"birthday party": [
+"balloon",
+1,
+"fun"
+],
+"birthday trip": [
+"~travel",
+2
+],
+"book club": [
+"book",
+3
+],
+"book fair": [
+"books",
+2
+],
+"botanical garden": [
+"flowers",
+2,
+"fun"
+],
+"bottle of water": [
+"water",
+3,
+"food"
+],
+"bottle shop": [
+"~booze",
+3
+],
+"box office": [
+"movie",
+3
+],
+"bridal shower": [
+"~party",
+1
+],
+"bus food": [
+"~meal",
+3
+],
+"bus snack": [
+"~snack",
+3
+],
+"bus stand to": [
+"~ride",
+3
+],
+"cable charge": [
+"tv",
+3
+],
+"camera ticket": [
+"camera",
+3,
+"fun"
+],
+"car gas": [
+"petrol",
+3
+],
+"car race": [
+"car",
+3,
+"fun"
+],
+"card holder": [
+"purse",
+3
+],
+"card payment": [
+"creditcard",
+2
+],
+"carry bag": [
+"shopping",
+2
+],
+"cash and carry": [
+"groceries",
+3
+],
+"cash on delivery": [
+"package",
+2
+],
+"cat vaccine": [
+"cat",
+3
+],
+"chat gpt": [
+"calendar",
+3
+],
+"check book": [
+"bank",
+3
+],
+"check out": [
+"hotel",
+1
+],
+"cheese ball": [
+"pretzel",
+3
+],
+"christmas dinner": [
+"~meal",
+2
+],
+"christmas lunch": [
+"~meal",
+2
+],
+"christmas party": [
+"~party",
+1
+],
+"cold play": [
+"guitar",
+3
+],
+"college to": [
+"~ride",
+3
+],
+"college trip": [
+"~travel",
+2
+],
+"computer class": [
+"desktop",
+3,
+"education"
+],
+"conference room": [
+"office",
+3
+],
+"cook book": [
+"book",
+3
+],
+"cook salary": [
+"pot",
+3,
+"home"
+],
+"cooking class": [
+"pot",
+3,
+"education"
+],
+"cooling glass": [
+"sunglasses",
+3
+],
+"costume rent": [
+"dress",
+3
+],
+"court marriage": [
+"law",
+3
+],
+"court rent": [
+"badminton",
+2
+],
+"cyber cafe": [
+"internet",
+2
+],
+"date night": [
+"~meal",
+2
+],
+"delivery charge": [
+"package",
+2
+],
+"delivery fee": [
+"package",
+2
+],
+"delivery tip": [
+"cash",
+3,
+"food"
+],
+"diwali dinner": [
+"~meal",
+2
+],
+"diwali party": [
+"~party",
+1
+],
+"diwali snack": [
+"pretzel",
+3
+],
+"diwali sweet": [
+"candy",
+3
+],
+"dog doctor": [
+"dog",
+3
+],
+"dog vaccination": [
+"dog",
+3
+],
+"dressing table": [
+"mirror",
+3
+],
+"driver bata": [
+"cash",
+3,
+"transport"
+],
+"driver tip": [
+"cash",
+3,
+"transport"
+],
+"driving test": [
+"car",
+3,
+"education"
+],
+"drop home": [
+"cab",
+3
+],
+"dry wash": [
+"shirt",
+3,
+"home"
+],
+"early check in": [
+"hotel",
+3
+],
+"exercise bike": [
+"gym",
+3
+],
+"extra cheese": [
+"pizza",
+2
+],
+"face paint": [
+"art",
+3
+],
+"face painting": [
+"art",
+3
+],
+"family plan": [
+"calendar",
+2
+],
+"fish and chips": [
+"fish",
+3,
+"food"
+],
+"flight meal": [
+"~meal",
+3
+],
+"flight snack": [
+"~snack",
+3
+],
+"food festival": [
+"~meal",
+3
+],
+"food truck": [
+"~snack",
+3
+],
+"foot long": [
+"sandwich",
+3
+],
+"fort entry": [
+"museum",
+3
+],
+"fort ticket": [
+"museum",
+3
+],
+"fruit cake": [
+"cakeslice",
+3
+],
+"frying pan": [
+"paella",
+3,
+"home"
+],
+"game recharge": [
+"videogame",
+3
+],
+"gaming cafe": [
+"videogame",
+2
+],
+"garbage bag": [
+"bin",
+3
+],
+"gas money": [
+"petrol",
+3
+],
+"gas station snack": [
+"~snack",
+3
+],
+"gear rent": [
+"trek",
+3
+],
+"gift wrap": [
+"ribbon",
+3
+],
+"gold class": [
+"movie",
+3
+],
+"google play": [
+"calendar",
+3
+],
+"ground rent": [
+"game",
+2
+],
+"gym wear": [
+"~clothes",
+3
+],
+"hair band": [
+"comb",
+3,
+"shopping"
+],
+"helmet fine": [
+"spent",
+3,
+"transport"
+],
+"holi party": [
+"~party",
+1
+],
+"home chef": [
+"pot",
+3
+],
+"home decoration": [
+"frame",
+3
+],
+"home emi": [
+"rent",
+3
+],
+"home theatre": [
+"tv",
+3,
+"shopping"
+],
+"home to": [
+"~ride",
+3
+],
+"hospital canteen": [
+"~meal",
+3
+],
+"hospital food": [
+"~meal",
+3
+],
+"hospital to": [
+"~ride",
+3
+],
+"hostel to": [
+"~ride",
+3
+],
+"hot water bag": [
+"health",
+3
+],
+"hot wheel": [
+"teddy",
+3
+],
+"hot wing": [
+"drumstick",
+3
+],
+"hotel room": [
+"hotel",
+3
+],
+"hotel to": [
+"~ride",
+3
+],
+"house boat": [
+"ferry",
+2,
+"stay"
+],
+"house party drink": [
+"~booze",
+3
+],
+"house party food": [
+"~meal",
+3
+],
+"house party snack": [
+"~snack",
+3
+],
+"house to": [
+"~ride",
+3
+],
+"house warming": [
+"~party",
+1
+],
+"ice bag": [
+"coldbox",
+3,
+"groceries"
+],
+"ice rink": [
+"skates",
+3
+],
+"innova rent": [
+"suv",
+3
+],
+"it return": [
+"fees",
+3
+],
+"joy ride": [
+"ferris",
+3
+],
+"kitchen item": [
+"pot",
+3,
+"home"
+],
+"kitchen stuff": [
+"pot",
+3,
+"home"
+],
+"late checkout": [
+"hotel",
+3
+],
+"late payment": [
+"spent",
+2
+],
+"lehenga rent": [
+"dress",
+3
+],
+"lemon water": [
+"drinks",
+3
+],
+"life jacket": [
+"swim",
+3
+],
+"light and sound show": [
+"theatre",
+3
+],
+"light house": [
+"map",
+2
+],
+"locker rent": [
+"lock",
+2,
+"money"
+],
+"mall to": [
+"~ride",
+3
+],
+"marriage certificate": [
+"law",
+3
+],
+"memory card": [
+"~gadget",
+3
+],
+"meter recharge": [
+"power",
+3
+],
+"microsoft office": [
+"chart",
+3,
+"bills"
+],
+"mobile case": [
+"phone",
+3,
+"shopping"
+],
+"mobile phone bill": [
+"phone",
+3
+],
+"mobile phone recharge": [
+"phone",
+3
+],
+"mosquito bat": [
+"bolt",
+3,
+"home"
+],
+"movie dinner": [
+"~meal",
+3
+],
+"movie food": [
+"movie",
+3,
+"food"
+],
+"movie rent": [
+"clapper",
+3
+],
+"movie snack": [
+"movie",
+3,
+"food"
+],
+"national park": [
+"tiger",
+2
+],
+"net banking": [
+"bank",
+3
+],
+"net bill": [
+"wifi",
+3
+],
+"net cafe": [
+"internet",
+2
+],
+"new year party": [
+"~party",
+1
+],
+"normal delivery": [
+"hospital",
+3
+],
+"office to": [
+"~ride",
+3
+],
+"oyster top up": [
+"metro",
+3
+],
+"paint brush": [
+"paint",
+3
+],
+"palace entry": [
+"castle",
+3,
+"fun"
+],
+"palace ticket": [
+"castle",
+3,
+"fun"
+],
+"pan shop": [
+"smoke",
+2
+],
+"paper cup": [
+"coffee",
+2,
+"groceries"
+],
+"parcel charge": [
+"takeout",
+2
+],
+"parking fine": [
+"spent",
+3,
+"transport"
+],
+"pass book": [
+"bank",
+3
+],
+"passport cover": [
+"passport",
+3,
+"shopping"
+],
+"pen drive": [
+"disc",
+3
+],
+"pet hospital": [
+"pet",
+3
+],
+"phone pe": [
+"paid",
+1
+],
+"phone stand": [
+"phone",
+3,
+"shopping"
+],
+"platform fee": [
+"spent",
+2
+],
+"play ground": [
+"carousel",
+3
+],
+"play store": [
+"calendar",
+3
+],
+"pool entry": [
+"swim",
+3
+],
+"pool money": [
+"fees",
+3
+],
+"power glass": [
+"glasses",
+3
+],
+"private chef": [
+"pot",
+3
+],
+"punching bag": [
+"boxing",
+3
+],
+"race course": [
+"horse",
+2
+],
+"reading glass": [
+"glasses",
+3
+],
+"resort to": [
+"~ride",
+3
+],
+"rest room": [
+"toilet",
+3
+],
+"ring ceremony": [
+"ring",
+1,
+"gifts"
+],
+"ring light": [
+"camera",
+3
+],
+"road trip": [
+"road",
+1
+],
+"road trip gas": [
+"petrol",
+3
+],
+"rolling paper": [
+"smoke",
+3
+],
+"room advance": [
+"rent",
+2
+],
+"room decoration": [
+"frame",
+3
+],
+"rose garden": [
+"flowers",
+2,
+"fun"
+],
+"rose water": [
+"lotion",
+3
+],
+"school bag": [
+"backpack",
+3
+],
+"school bus": [
+"bus",
+3
+],
+"school to": [
+"~ride",
+3
+],
+"school trip": [
+"~travel",
+2
+],
+"scooter repair": [
+"wheel",
+3
+],
+"second hand": [
+"~shop",
+1
+],
+"second hand mobile": [
+"phone",
+3,
+"shopping"
+],
+"second hand phone": [
+"phone",
+3,
+"shopping"
+],
+"service apartment": [
+"~stay",
+2
+],
+"share market": [
+"chart",
+3,
+"money"
+],
+"shoe repair": [
+"shoes",
+3
+],
+"side dish": [
+"curry",
+2
+],
+"sleeping bag": [
+"camp",
+3
+],
+"smart tv": [
+"tv",
+3,
+"shopping"
+],
+"speeding ticket": [
+"spent",
+3,
+"transport"
+],
+"station to": [
+"~ride",
+3
+],
+"stock market": [
+"chart",
+3,
+"money"
+],
+"string light": [
+"lantern",
+3
+],
+"suit rent": [
+"shirt",
+3
+],
+"summer camp": [
+"crayon",
+3
+],
+"sunset point": [
+"sunrise",
+2
+],
+"sweet corn": [
+"corn",
+3,
+"food"
+],
+"table fan": [
+"ac",
+3,
+"home"
+],
+"table reservation": [
+"~meal",
+2
+],
+"tea garden": [
+"plant",
+2,
+"fun"
+],
+"tea table": [
+"chair",
+3
+],
+"team outing": [
+"~fun",
+2
+],
+"temple to": [
+"~ride",
+3
+],
+"tempo rent": [
+"minibus",
+3
+],
+"third party": [
+"insurance",
+2
+],
+"traffic ticket": [
+"spent",
+3,
+"transport"
+],
+"train breakfast": [
+"~morning",
+3
+],
+"train dinner": [
+"~meal",
+3
+],
+"train lunch": [
+"~meal",
+3
+],
+"train snack": [
+"~snack",
+3
+],
+"trash bag": [
+"bin",
+3
+],
+"travel card": [
+"metro",
+2
+],
+"trek food": [
+"~meal",
+3
+],
+"trek snack": [
+"~snack",
+3
+],
+"trip gas": [
+"petrol",
+3
+],
+"valentine day dinner": [
+"~meal",
+2
+],
+"valentine dinner": [
+"~meal",
+2
+],
+"valentines day dinner": [
+"~meal",
+2
+],
+"valentines dinner": [
+"~meal",
+2
+],
+"vegetable shopping": [
+"~veg",
+3
+],
+"view point": [
+"sunrise",
+2
+],
+"vip table": [
+"club",
+3
+],
+"visiting card": [
+"print",
+3
+],
+"voter card": [
+"idcard",
+3
+],
+"waiter tip": [
+"cash",
+3,
+"food"
+],
+"wall paper": [
+"frame",
+3
+],
+"watch battery": [
+"watch",
+3
+],
+"watch repair": [
+"watch",
+3
+],
+"water colour": [
+"art",
+3
+],
+"water fall": [
+"sunrise",
+2
+],
+"water gun": [
+"teddy",
+3
+],
+"water park food": [
+"~meal",
+3
+],
+"water park lunch": [
+"~meal",
+3
+],
+"water tax": [
+"water",
+3
+],
+"water taxi": [
+"ferry",
+3
+],
+"wedding trip": [
+"~travel",
+2
+],
+"with family": [
+"~any",
+1
+],
+"with kids": [
+"~any",
+1
+]
+}

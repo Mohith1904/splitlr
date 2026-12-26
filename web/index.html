@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Replaced by the --base-href given to `flutter build web`. -->
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <title>Splitlr</title>
+  <meta name="description" content="Split bills with friends and settle up. Free, with no limits.">
+  <meta name="theme-color" content="#EDEDED" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141211" media="(prefers-color-scheme: dark)">
+  <!-- What people see when an invite link is sent in a chat. -->
+  <meta property="og:title" content="Splitlr: split bills with friends">
+  <meta property="og:description" content="Open the link to see the group and what you owe.">
+  <meta property="og:type" content="website">
+  <!-- Invite links hold a secret, so search engines should leave this alone. -->
+  <meta name="robots" content="noindex">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Splitlr">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="icons/mark.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <style>
+    :root { color-scheme: light dark; }
+    html, body { margin: 0; height: 100%; background: #EDEDED; }
+    /* Each half is a picture of its own that only moves, so the graphics card can do
+       that by itself while the page is too busy starting to draw anything. */
+    #start { position: fixed; inset: 0; z-index: 1; display: grid; place-items: center; pointer-events: none; }
+    #start svg { grid-area: 1 / 1; width: 88px; height: 88px; will-change: transform; animation: cut 1s cubic-bezier(.6, 0, .3, 1) infinite alternate; }
+    #start svg + svg { animation-name: cut-back; }
+    #start path { fill: #141213; }
+    @keyframes cut { from { transform: translate(-5.69%, 12.79%); } to { transform: none; } }
+    @keyframes cut-back { from { transform: translate(5.69%, -12.79%); } to { transform: none; } }
+    @media (prefers-reduced-motion: reduce) { #start svg { animation: none; } }
+    @media (prefers-color-scheme: dark) {
+      html, body { background: #141211; }
+      #start path { fill: #F5F1ED; }
+    }
+    /* The film, see film.js. Its measures are in units: the shorter side of the window
+       is 860 of them, and the middle is where the logo and the name are placed from. */
+    [data-film], [data-film] :is(body, #start) { background: #54453A; }
+    [data-film] #start:not(.film) { visibility: hidden; }
+    #start.film { display: block; overflow: hidden; pointer-events: auto; cursor: pointer; }
+    #start.opens { pointer-events: none; }
+    #start[hidden] { display: none; }
+    #start :is(video, .grain, .over, .leaf) { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #start video { object-fit: cover; }
+    #start :is(.over, .leaf, .edge) { background: #54453A; }
+    #start .logo { position: absolute; left: 50%; top: 50%; }
+    #start .logo * { position: absolute; overflow: visible; will-change: auto; animation: none; }
+    #start .letter { left: calc(-150.5 * var(--u)); top: calc(-61.29 * var(--u)); width: calc(430.23 * var(--u)); height: calc(136.79 * var(--u)); }
+    #start .edge { left: calc(-1424 * var(--u)); top: calc(-100 * var(--u)); width: calc(1244.5 * var(--u)); height: calc(200 * var(--u)); clip-path: polygon(0 0, 100% 0, calc(100% - 89 * var(--u)) 100%, 0 100%); }
+    #start .half { left: calc(-308 * var(--u)); top: calc(-75 * var(--u)); width: calc(150 * var(--u)); height: calc(150 * var(--u)); }
+    #start .logo path { fill: #F5F1ED; }
+    #start .waits .half { animation: breathe 1.1s cubic-bezier(.4, 0, .4, 1) infinite alternate; }
+    #start .waits .half + .half { animation-name: breathe-back; }
+    @keyframes breathe { from { transform: none; } to { transform: translate(-1.42%, -.63%); } }
+    @keyframes breathe-back { from { transform: none; } to { transform: translate(1.42%, .63%); } }
+    /* The two sides of the slash. The left one goes a hair over it, so there's no gap
+       to be seen before the cut. */
+    #start .leaf { clip-path: polygon(-1px 0, calc(50% + var(--slash) + 1px) 0, calc(50% - var(--slash) + 1px) 100%, -1px 100%); }
+    #start .leaf + .leaf { clip-path: polygon(calc(50% + var(--slash)) 0, calc(100% + 1px) 0, calc(100% + 1px) 100%, calc(50% - var(--slash)) 100%); }
+    #start .knife { position: absolute; left: calc(50% - 2px); top: calc(50% - 150vmax); width: 4px; height: 300vmax; background: #F5F1ED; }
+    noscript { position: fixed; inset: auto 24px 48px; text-align: center; font: 16px/1.5 system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <script>
+    // Whether the film plays is known before anything shows, so the page is brown from
+    // the start. Links to one place in the app go straight there.
+    {
+      const page = location.pathname.slice(new URL(document.baseURI).pathname.length);
+      let off = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
+      try { off ||= localStorage.getItem('flutter.opening') === 'false'; } catch { off = true; }
+      if (!off && /^(index\.html)?$/.test(page)) document.documentElement.dataset.film = '';
+    }
+  </script>
+  <div id="start" role="status" aria-label="Opening Splitlr">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.966 1.322A8.04 8.04 0 0 0 9.452 15.953Z"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.548 8.047A8.04 8.04 0 0 1 8.034 22.678Z"/></svg>
+  </div>
+  <noscript>Splitlr needs JavaScript. Turn it on in your browser, then reload this page.</noscript>
+  <script src="film.js" onerror="window.addEventListener('flutter-first-frame', () => document.getElementById('start').remove())"></script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

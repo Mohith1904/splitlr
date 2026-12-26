@@ -1,0 +1,18 @@
+name: Flutter
+description: The exact Flutter this app is made with, and its packages.
+runs:
+  using: composite
+  steps:
+    - name: Flutter 3.50.4
+      shell: bash
+      run: |
+        cd "$RUNNER_TEMP"
+        curl -fsSL --retry 3 -o flutter.tar.xz https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.4-stable.tar.xz
+        echo "42e2c5ae1fb14b1653570b17d5f7b30d11cc3fb412d03e695ef8150bb8abf468  flutter.tar.xz" | sha256sum -c -
+        tar -xf flutter.tar.xz && rm flutter.tar.xz
+        git config --global --add safe.directory "$RUNNER_TEMP/flutter"
+        echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+        "$RUNNER_TEMP/flutter/bin/flutter" config --no-analytics >/dev/null
+    - name: Packages, exactly as in pubspec.lock
+      shell: bash
+      run: flutter pub get --enforce-lockfile

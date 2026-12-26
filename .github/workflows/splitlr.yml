@@ -1,0 +1,161 @@
+# Every change is tested. What reaches main then goes live by itself: the website and the
+# security rules of the database to Firebase, and the phone app to this repository's
+# Releases. docs/SETUP.md, part 7, has the two things to set up once.
+name: Splitlr
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: splitlr-${{ github.ref }}
+  # A newer change to a branch makes the tests of the older one pointless. A deploy is
+  # never stopped half way.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/flutter
+      - name: Written tidily, without warnings
+        run: |
+          dart format -l 120 --output=none --set-exit-if-changed lib test
+          dart analyze --fatal-infos lib test
+      - name: Tests
+        run: flutter test --no-pub --reporter=failures-only
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 25
+      - name: Who can see what in the database
+        run: |
+          (cd tool && npm ci --no-audit --no-fund)
+          bash tool/test-rules.sh
+
+  website:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write # Proves to Google that this is your repository. No password is kept here.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/flutter
+      - name: Settings of your Firebase project
+        id: firebase
+        env:
+          KEYS: ${{ secrets.SPLITLR_KEYS }}
+        run: |
+          test -n "$KEYS" || { echo "::error::The secret SPLITLR_KEYS is missing, see docs/SETUP.md, part 7"; exit 1; }
+          base64 -d <<< "$KEYS" | tar -xz splitlr.config.json
+          node -e 'const c = require("./splitlr.config.json"); console.log(`project=${c.FIREBASE_PROJECT_ID}\nnumber=${c.FIREBASE_SENDER_ID}\nurl=${c.WEB_ORIGIN}`)' >> "$GITHUB_OUTPUT"
+      - name: Build
+        run: >-
+          flutter build web --release --wasm --web-content-hash --no-pub
+          --build-number=$((100 + GITHUB_RUN_NUMBER)) --dart-define-from-file=splitlr.config.json
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          workload_identity_provider: projects/${{ steps.firebase.outputs.number }}/locations/global/workloadIdentityPools/github/providers/splitlr
+          service_account: github-deploy@${{ steps.firebase.outputs.project }}.iam.gserviceaccount.com
+      - name: Rules first, then the website that needs them
+        env:
+          PROJECT: ${{ steps.firebase.outputs.project }}
+        run: |
+          npx --yes firebase-tools@16.0.1 deploy --only firestore:rules --project "$PROJECT" --non-interactive
+          npx --yes firebase-tools@16.0.1 deploy --only hosting --project "$PROJECT" --non-interactive
+      - name: Is it really there?
+        env:
+          URL: ${{ steps.firebase.outputs.url }}
+        run: |
+          want=$(cat build/web/version.json)
+          for i in 1 2 3 4 5 6; do
+            [ "$(curl -fsS "$URL/version.json?$RANDOM")" = "$want" ] && { echo "Live: $URL" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+            sleep 10
+          done
+          echo "::error::$URL still shows another version"; exit 1
+
+  app:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write # For the page to download it from.
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/flutter
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('android/**/*.kts', 'android/gradle/wrapper/*.properties', 'pubspec.lock') }}
+          restore-keys: gradle-
+      - name: Settings and signing key
+        id: firebase
+        env:
+          KEYS: ${{ secrets.SPLITLR_KEYS }}
+        run: |
+          test -n "$KEYS" || { echo "::error::The secret SPLITLR_KEYS is missing, see docs/SETUP.md, part 7"; exit 1; }
+          base64 -d <<< "$KEYS" | tar -xz
+          node -e 'const c = require("./splitlr.config.json"); console.log(`project=${c.FIREBASE_PROJECT_ID}\nnumber=${c.FIREBASE_SENDER_ID}\napp=${c.FIREBASE_ANDROID_APP_ID}`)' >> "$GITHUB_OUTPUT"
+          echo "version=$(sed -n 's/^version: \([0-9.]*\).*/\1/p' pubspec.yaml)" >> "$GITHUB_OUTPUT"
+          echo "build=$((100 + GITHUB_RUN_NUMBER))" >> "$GITHUB_OUTPUT"
+      - name: Build
+        env:
+          VERSION: ${{ steps.firebase.outputs.version }}
+          BUILD: ${{ steps.firebase.outputs.build }}
+        run: |
+          flutter build apk --release --split-per-abi --target-platform android-arm64 --no-pub \
+            --build-number="$BUILD" --dart-define-from-file=splitlr.config.json
+          mv build/app/outputs/flutter-apk/app-arm64-v8a-release.apk "Splitlr-$VERSION.apk"
+      - name: Signed with your key? A phone takes no update that isn't
+        env:
+          VERSION: ${{ steps.firebase.outputs.version }}
+        run: |
+          signer=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          is=$("$signer" verify --print-certs "Splitlr-$VERSION.apk" | sed -n 's/.*certificate SHA-256 digest: //p' | head -1)
+          should=$(node -p 'require("./android/fingerprints.json").sha256.replaceAll(":", "").toLowerCase()')
+          [ "$is" = "$should" ] || { echo "::error::Signed with another key"; exit 1; }
+      - name: Put it on the Releases page
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.firebase.outputs.version }}
+          BUILD: ${{ steps.firebase.outputs.build }}
+        run: |
+          git log -1 --pretty=%B > notes.txt
+          gh release create "v$VERSION-$BUILD" "Splitlr-$VERSION.apk" --target "$GITHUB_SHA" \
+            --title "Splitlr $VERSION ($BUILD)" --notes-file notes.txt --latest
+          echo "Phone app: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/latest" >> "$GITHUB_STEP_SUMMARY"
+      # Optional: people in the variable TESTERS get it on their phones, with a message for
+      # each new version.
+      - if: vars.TESTERS != ''
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          workload_identity_provider: projects/${{ steps.firebase.outputs.number }}/locations/global/workloadIdentityPools/github/providers/splitlr
+          service_account: github-deploy@${{ steps.firebase.outputs.project }}.iam.gserviceaccount.com
+      - if: vars.TESTERS != ''
+        name: Send it to the testers' phones
+        env:
+          APP: ${{ steps.firebase.outputs.app }}
+          PROJECT: ${{ steps.firebase.outputs.project }}
+          TESTERS: ${{ vars.TESTERS }}
+          VERSION: ${{ steps.firebase.outputs.version }}
+        run: >-
+          npx --yes firebase-tools@16.0.1 appdistribution:distribute "Splitlr-$VERSION.apk"
+          --app "$APP" --project "$PROJECT" --testers "$TESTERS" --release-notes-file notes.txt --non-interactive

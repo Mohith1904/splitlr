@@ -1,0 +1,16 @@
+Photos from Unsplash, used under the Unsplash License
+(https://unsplash.com/license). Cropped and made smaller.
+
+beach: https://images.unsplash.com/photo-1512343879784-a960bf40e7f2
+hills: https://images.unsplash.com/photo-1506905925346-21bda4d32df4
+lake: https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1
+city: https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b
+canyon: https://images.unsplash.com/photo-1469854523086-cc02fe5d8800
+snow: https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5
+flat: https://images.unsplash.com/photo-1600607687939-ce8a6c25118c
+sofa: https://images.unsplash.com/photo-1502672260266-1c1ef2d93688
+coffee: https://images.unsplash.com/photo-1495474472287-4d71bcdd2085
+balloons: https://images.unsplash.com/photo-1530103862676-de8c9debad1d
+confetti: https://images.unsplash.com/photo-1492684223066-81342ee5ff30
+dinner: https://images.unsplash.com/photo-1414235077428-338989a2e8c0
+turf: https://images.unsplash.com/photo-1459865264687-595d652de67e

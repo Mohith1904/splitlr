@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.splitlr.mobile",
+      "sha256_cert_fingerprints": [
+        "0A:90:F3:67:51:B7:C2:AC:24:98:C0:C6:B6:7A:6B:EB:48:ED:CC:09:4D:8D:4C:29:62:C4:AE:0F:BC:D9:9C:25"
+      ]
+    }
+  }
+]

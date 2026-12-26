@@ -1,0 +1,5392 @@
+[
+ {
+  "t": "Uta",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "~meal",
+   "flatbread",
+   "burger",
+   "pizza",
+   "drumstick",
+   "spaghetti",
+   "skewers",
+   "sandwich",
+   "roll",
+   "steak"
+  ]
+ },
+ {
+  "t": "Food point",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "~meal",
+   "flatbread",
+   "burger",
+   "pizza",
+   "drumstick",
+   "spaghetti",
+   "skewers",
+   "sandwich",
+   "roll",
+   "steak",
+   "~snack",
+   "takeout"
+  ]
+ },
+ {
+  "t": "Ice cream",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "icecream",
+   "softice",
+   "gola"
+  ]
+ },
+ {
+  "t": "Elneer",
+  "c": [
+   "food",
+   "groceries"
+  ],
+  "p": [
+   "coconutwater",
+   "coconut",
+   "~sip"
+  ]
+ },
+ {
+  "t": "Soup",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "pot",
+   "noodles"
+  ]
+ },
+ {
+  "t": "Nasta",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "~morning",
+   "breakfast",
+   "flatbread",
+   "eggs",
+   "tea",
+   "coffee",
+   "~hot",
+   "bagel",
+   "falafel",
+   "bread",
+   "~snack",
+   "sandwich"
+  ]
+ },
+ {
+  "t": "Panipuri",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "~snack",
+   "falafel",
+   "dumpling",
+   "taco",
+   "pie"
+  ]
+ },
+ {
+  "t": "Chats",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "~snack",
+   "falafel",
+   "dumpling",
+   "taco",
+   "pie"
+  ]
+ },
+ {
+  "t": "Snacks",
+  "c": [
+   "food",
+   "groceries"
+  ],
+  "p": [
+   "~snack",
+   "cookie",
+   "hotdog",
+   "skewers",
+   "wrap",
+   "donut",
+   "pie",
+   "tea"
+  ]
+ },
+ {
+  "t": "Majjige",
+  "c": [
+   "food",
+   "groceries"
+  ],
+  "p": [
+   "milk",
+   "drinks",
+   "~sip"
+  ]
+ },
+ {
+  "t": "Chips",
+  "c": [
+   "food",
+   "groceries"
+  ],
+  "p": [
+   "fries",
+   "pretzel",
+   "potato",
+   "~snack"
+  ]
+ },
+ {
+  "t": "Dinner",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "~meal",
+   "flatbread",
+   "burger",
+   "pizza",
+   "drumstick",
+   "spaghetti",
+   "skewers",
+   "sandwich",
+   "roll",
+   "steak"
+  ]
+ },
+ {
+  "t": "Catering Service",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "~meal",
+   "flatbread",
+   "burger",
+   "pizza",
+   "drumstick",
+   "spaghetti",
+   "skewers",
+   "sandwich",
+   "roll",
+   "steak"
+  ]
+ },
+ {
+  "t": "chocobar",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "softice",
+   "icecream",
+   "gola",
+   "chocolate"
+  ]
+ },
+ {
+  "t": "tea",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "tea",
+   "teapot",
+   "~hot",
+   "coffee"
+  ]
+ },
+ {
+  "t": "Swiggy",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "takeout",
+   "~meal",
+   "flatbread",
+   "burger",
+   "pizza",
+   "drumstick",
+   "spaghetti",
+   "skewers",
+   "sandwich",
+   "roll",
+   "steak",
+   "~snack"
+  ]
+ },
+ {
+  "t": "A2B",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "~morning",
+   "breakfast",
+   "flatbread",
+   "eggs",
+   "tea",
+   "coffee",
+   "~hot",
+   "bagel",
+   "falafel",
+   "bread",
+   "~meal",
+   "~snack",
+   "~sweet"
+  ]
+ },
+ {
+  "t": "Samosa",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "dumpling"
+  ]
+ },
+ {
+  "t": "Juice",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "juice",
+   "drinks",
+   "soda",
+   "~sip"
+  ]
+ },
+ {
+  "t": "Egg roll",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "roll",
+   "wrap",
+   "eggs"
+  ]
+ },
+ {
+  "t": "Maggi",
+  "c": [
+   "food",
+   "groceries"
+  ],
+  "p": [
+   "noodles"
+  ]
+ },
+ {
+  "t": "Lunch",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "~meal",
+   "flatbread",
+   "burger",
+   "pizza",
+   "drumstick",
+   "spaghetti",
+   "skewers",
+   "sandwich",
+   "roll",
+   "steak"
+  ]
+ },
+ {
+  "t": "Ccd",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "coffee",
+   "~hot",
+   "croissant",
+   "sandwich",
+   "cakeslice",
+   "cupcake",
+   "donut",
+   "cookie",
+   "boba",
+   "~snack",
+   "~meal"
+  ]
+ },
+ {
+  "t": "Bingo",
+  "c": [
+   "food",
+   "groceries",
+   "fun"
+  ],
+  "p": [
+   "pretzel",
+   "fries",
+   "potato",
+   "~snack",
+   "dice"
+  ]
+ },
+ {
+  "t": "Milk with ravi",
+  "c": [
+   "food",
+   "groceries"
+  ],
+  "p": [
+   "milk"
+  ]
+ },
+ {
+  "t": "Food",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "~meal",
+   "flatbread",
+   "burger",
+   "pizza",
+   "drumstick",
+   "spaghetti",
+   "skewers",
+   "sandwich",
+   "roll",
+   "steak",
+   "~snack"
+  ]
+ },
+ {
+  "t": "Breakfast",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "~morning",
+   "breakfast",
+   "flatbread",
+   "eggs",
+   "tea",
+   "coffee",
+   "~hot",
+   "bagel",
+   "falafel",
+   "bread",
+   "sandwich"
+  ]
+ },
+ {
+  "t": "Zomato",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "takeout",
+   "~meal",
+   "flatbread",
+   "burger",
+   "pizza",
+   "drumstick",
+   "spaghetti",
+   "skewers",
+   "sandwich",
+   "roll",
+   "steak",
+   "~snack"
+  ]
+ },
+ {
+  "t": "Dosa",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "flatbread",
+   "breakfast"
+  ]
+ },
+ {
+  "t": "Pizza",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "pizza"
+  ]
+ },
+ {
+  "t": "Roll",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "roll",
+   "wrap"
+  ]
+ },
+ {
+  "t": "Cake",
+  "c": [
+   "food",
+   "gifts"
+  ],
+  "p": [
+   "cake",
+   "cakeslice",
+   "cupcake"
+  ]
+ },
+ {
+  "t": "Lunch with company",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "~meal",
+   "flatbread",
+   "burger",
+   "pizza",
+   "drumstick",
+   "spaghetti",
+   "skewers",
+   "sandwich",
+   "roll",
+   "steak"
+  ]
+ },
+ {
+  "t": "Roti",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "flatbread"
+  ]
+ },
+ {
+  "t": "Tiffan",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "bento",
+   "breakfast",
+   "flatbread",
+   "~morning",
+   "~snack",
+   "~meal"
+  ]
+ },
+ {
+  "t": "Gobi",
+  "c": [
+   "food",
+   "groceries"
+  ],
+  "p": [
+   "broccoli",
+   "falafel",
+   "noodles",
+   "takeout",
+   "~veg"
+  ]
+ },
+ {
+  "t": "Subway",
+  "c": [
+   "food",
+   "transport"
+  ],
+  "p": [
+   "sandwich",
+   "metro",
+   "roll"
+  ]
+ },
+ {
+  "t": "Bajji",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "falafel"
+  ]
+ },
+ {
+  "t": "T",
+  "c": [
+   "food",
+   "other"
+  ],
+  "p": [
+   "tea",
+   "teapot",
+   "~hot",
+   "tshirt",
+   "other",
+   "~any"
+  ]
+ },
+ {
+  "t": "Home Food Delivery",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "takeout",
+   "~meal",
+   "flatbread",
+   "burger",
+   "pizza",
+   "drumstick",
+   "spaghetti",
+   "skewers",
+   "sandwich",
+   "roll",
+   "steak"
+  ]
+ },
+ {
+  "t": "At restaurant",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "~meal",
+   "flatbread",
+   "burger",
+   "pizza",
+   "drumstick",
+   "spaghetti",
+   "skewers",
+   "sandwich",
+   "roll",
+   "steak",
+   "~snack"
+  ]
+ },
+ {
+  "t": "Golagappa",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "~snack",
+   "falafel",
+   "dumpling",
+   "taco",
+   "pie"
+  ]
+ },
+ {
+  "t": "Puri",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "flatbread",
+   "breakfast",
+   "curry",
+   "~morning",
+   "~snack"
+  ]
+ },
+ {
+  "t": "Kabab",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "skewers",
+   "drumstick"
+  ]
+ },
+ {
+  "t": "Chai",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "tea",
+   "teapot",
+   "~hot",
+   "coffee"
+  ]
+ },
+ {
+  "t": "Raspberry dolly",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "gola",
+   "softice",
+   "icecream",
+   "lollipop"
+  ]
+ },
+ {
+  "t": "naturals",
+  "c": [
+   "food",
+   "health"
+  ],
+  "p": [
+   "icecream",
+   "softice",
+   "gola",
+   "scissors",
+   "haircut",
+   "~beauty"
+  ]
+ },
+ {
+  "t": "8 pcs meduvada + 4 pcs dal vada + sambar + chatni",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "falafel",
+   "pot",
+   "breakfast",
+   "~morning"
+  ]
+ },
+ {
+  "t": "Shawrma",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "wrap",
+   "roll"
+  ]
+ },
+ {
+  "t": "Bonda",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "falafel",
+   "dumpling"
+  ]
+ },
+ {
+  "t": "Bigbyt",
+  "c": [
+   "food",
+   "other"
+  ],
+  "p": [
+   "~snack",
+   "burger",
+   "~meal",
+   "pizza",
+   "sandwich",
+   "other",
+   "~any"
+  ]
+ },
+ {
+  "t": "Cold drink",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "soda",
+   "drinks",
+   "juice",
+   "~sip"
+  ]
+ },
+ {
+  "t": "Creamstone",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "icecream",
+   "softice",
+   "gola",
+   "~sweet"
+  ]
+ },
+ {
+  "t": "Tindi",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "~morning",
+   "breakfast",
+   "flatbread",
+   "eggs",
+   "tea",
+   "coffee",
+   "~hot",
+   "bagel",
+   "falafel",
+   "bread",
+   "~snack",
+   "sandwich"
+  ]
+ },
+ {
+  "t": "Masal puri",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "~snack",
+   "falafel",
+   "dumpling",
+   "taco",
+   "pie"
+  ]
+ },
+ {
+  "t": "Mountain dew",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "soda",
+   "drinks",
+   "~sip"
+  ]
+ },
+ {
+  "t": "Gupta bhel",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "~snack",
+   "falafel",
+   "dumpling",
+   "taco",
+   "pie"
+  ]
+ },
+ {
+  "t": "Gupchup",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "~snack",
+   "falafel",
+   "dumpling",
+   "taco",
+   "pie"
+  ]
+ },
+ {
+  "t": "Soooda",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "soda",
+   "drinks",
+   "~sip"
+  ]
+ },
+ {
+  "t": "KFC",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "drumstick",
+   "burger",
+   "fries",
+   "takeout"
+  ]
+ },
+ {
+  "t": "Chicken roll kasha",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "roll",
+   "wrap"
+  ]
+ },
+ {
+  "t": "bk",
+  "c": [
+   "food",
+   "other"
+  ],
+  "p": [
+   "burger",
+   "fries",
+   "takeout",
+   "soda",
+   "other",
+   "~any"
+  ]
+ },
+ {
+  "t": "Protein bar",
+  "c": [
+   "food",
+   "health",
+   "groceries"
+  ],
+  "p": [
+   "chocolate",
+   "gym",
+   "cookie",
+   "candy",
+   "nuts"
+  ]
+ },
+ {
+  "t": "Beer",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "beer",
+   "cheers",
+   "~booze"
+  ]
+ },
+ {
+  "t": "Khari packet",
+  "c": [
+   "food",
+   "groceries"
+  ],
+  "p": [
+   "croissant",
+   "cookie",
+   "pretzel"
+  ]
+ },
+ {
+  "t": "Dinner (momos)",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "dumpling",
+   "~meal"
+  ]
+ },
+ {
+  "t": "Bakery",
+  "c": [
+   "food",
+   "groceries"
+  ],
+  "p": [
+   "croissant",
+   "bread",
+   "cakeslice",
+   "~sweet",
+   "cupcake",
+   "cookie",
+   "donut",
+   "cake",
+   "pie",
+   "dumpling"
+  ]
+ },
+ {
+  "t": "Girmittt",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "~snack",
+   "falafel",
+   "dumpling",
+   "taco",
+   "pie",
+   "rice"
+  ]
+ },
+ {
+  "t": "Cookies & cream family pack",
+  "c": [
+   "food",
+   "groceries"
+  ],
+  "p": [
+   "icecream",
+   "softice",
+   "cookie"
+  ]
+ },
+ {
+  "t": "Paratha",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "flatbread",
+   "breakfast"
+  ]
+ },
+ {
+  "t": "Pastry 2",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "cakeslice",
+   "cupcake",
+   "cake"
+  ]
+ },
+ {
+  "t": "2 Bhajipav + 2 vadapav",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "burger",
+   "curry",
+   "falafel",
+   "bread",
+   "sandwich",
+   "pot",
+   "~snack"
+  ]
+ },
+ {
+  "t": "Puffs and coffee",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "coffee",
+   "dumpling",
+   "croissant",
+   "~hot"
+  ]
+ },
+ {
+  "t": "Lunch unlimited nv",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "~meal",
+   "flatbread",
+   "burger",
+   "pizza",
+   "drumstick",
+   "spaghetti",
+   "skewers",
+   "sandwich",
+   "roll",
+   "steak"
+  ]
+ },
+ {
+  "t": "Noodles",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "noodles",
+   "takeout"
+  ]
+ },
+ {
+  "t": "sweats",
+  "c": [
+   "food",
+   "gifts"
+  ],
+  "p": [
+   "candy",
+   "~sweet",
+   "custard",
+   "chocolates"
+  ]
+ },
+ {
+  "t": "roof top lounge  (200 french fries + 100 masala tea)+15 GST + 10 Tip",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "fries",
+   "tea",
+   "~snack",
+   "~hot",
+   "teapot",
+   "~meal"
+  ]
+ },
+ {
+  "t": "Jalebi",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "candy",
+   "custard",
+   "~sweet",
+   "pretzel",
+   "donut"
+  ]
+ },
+ {
+  "t": "sugarcane juice",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "juice",
+   "drinks",
+   "~sip"
+  ]
+ },
+ {
+  "t": "4 cups (2 Vanilla 2 tutifruity)",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "icecream",
+   "softice"
+  ]
+ },
+ {
+  "t": "Pista House Biryani",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "curry",
+   "rice",
+   "paella",
+   "pot",
+   "drumstick",
+   "dinner",
+   "takeout"
+  ]
+ },
+ {
+  "t": "Ambur",
+  "c": [
+   "food",
+   "other"
+  ],
+  "p": [
+   "curry",
+   "rice",
+   "~meal",
+   "flatbread",
+   "burger",
+   "pizza",
+   "drumstick",
+   "spaghetti",
+   "skewers",
+   "sandwich",
+   "roll",
+   "steak",
+   "other",
+   "~any"
+  ]
+ },
+ {
+  "t": "Lunch in pheonix mall",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "~meal",
+   "flatbread",
+   "burger",
+   "pizza",
+   "drumstick",
+   "spaghetti",
+   "skewers",
+   "sandwich",
+   "roll",
+   "steak",
+   "mall"
+  ]
+ },
+ {
+  "t": "Taza tindi + bus",
+  "c": [
+   "food",
+   "transport"
+  ],
+  "p": [
+   "~morning",
+   "breakfast",
+   "flatbread",
+   "eggs",
+   "tea",
+   "coffee",
+   "~hot",
+   "bagel",
+   "falafel",
+   "bread",
+   "bus",
+   "~snack"
+  ]
+ },
+ {
+  "t": "Sprite",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "soda",
+   "drinks",
+   "~sip"
+  ]
+ },
+ {
+  "t": "Lunch kanna veg restaurant",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "~meal",
+   "flatbread",
+   "roll",
+   "sandwich",
+   "pizza"
+  ]
+ },
+ {
+  "t": "yevle amrutullya",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "tea",
+   "teapot",
+   "~hot",
+   "coffee"
+  ]
+ },
+ {
+  "t": "Stryker Drinks",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "~booze",
+   "beer",
+   "cheers",
+   "whisky",
+   "wine",
+   "cocktail",
+   "champagne"
+  ]
+ },
+ {
+  "t": "Coffee",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "coffee",
+   "~hot"
+  ]
+ },
+ {
+  "t": "Orio",
+  "c": [
+   "food",
+   "groceries"
+  ],
+  "p": [
+   "cookie"
+  ]
+ },
+ {
+  "t": "Gudbud",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "icecream",
+   "softice",
+   "gola",
+   "custard"
+  ]
+ },
+ {
+  "t": "Lime soda",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "soda",
+   "lemon",
+   "drinks",
+   "juice",
+   "~sip"
+  ]
+ },
+ {
+  "t": "Coffee date",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "coffee",
+   "croissant",
+   "cakeslice",
+   "rose",
+   "~hot"
+  ]
+ },
+ {
+  "t": "5 chapati",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "flatbread"
+  ]
+ },
+ {
+  "t": "Taco bell 7 may",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "taco",
+   "roll"
+  ]
+ },
+ {
+  "t": "Uta(Soft drink)",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "soda",
+   "drinks",
+   "~sip",
+   "juice",
+   "~meal"
+  ]
+ },
+ {
+  "t": "Crispy Corn 1 March",
+  "c": [
+   "food",
+   "groceries"
+  ],
+  "p": [
+   "corn",
+   "~snack"
+  ]
+ },
+ {
+  "t": "5star (2)+munch(2)",
+  "c": [
+   "food",
+   "groceries"
+  ],
+  "p": [
+   "chocolate",
+   "candy",
+   "chocolates"
+  ]
+ },
+ {
+  "t": "Coffee and thattai",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "coffee",
+   "pretzel",
+   "cookie",
+   "~hot",
+   "~snack"
+  ]
+ },
+ {
+  "t": "Lemon tea",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "tea",
+   "lemon",
+   "teapot",
+   "~hot"
+  ]
+ },
+ {
+  "t": "Kfc date with myself",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "drumstick",
+   "burger",
+   "fries",
+   "takeout"
+  ]
+ },
+ {
+  "t": "Firangi bake 28 March",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "spaghetti",
+   "pizza",
+   "~meal",
+   "flatbread",
+   "burger",
+   "drumstick",
+   "skewers",
+   "sandwich",
+   "roll",
+   "steak"
+  ]
+ },
+ {
+  "t": "Good day biscuit",
+  "c": [
+   "food",
+   "groceries"
+  ],
+  "p": [
+   "cookie"
+  ]
+ },
+ {
+  "t": "Madarasi raja",
+  "c": [
+   "food",
+   "other"
+  ],
+  "p": [
+   "flatbread",
+   "breakfast",
+   "~meal",
+   "burger",
+   "pizza",
+   "drumstick",
+   "spaghetti",
+   "skewers",
+   "sandwich",
+   "roll",
+   "steak",
+   "other",
+   "~any"
+  ]
+ },
+ {
+  "t": "Kaju curry and paratha 22 feb",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "curry",
+   "flatbread",
+   "pot",
+   "~meal"
+  ]
+ },
+ {
+  "t": "Burger",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "burger"
+  ]
+ },
+ {
+  "t": "team lunch",
+  "c": [
+   "food",
+   "education"
+  ],
+  "p": [
+   "~meal",
+   "flatbread",
+   "burger",
+   "pizza",
+   "drumstick",
+   "spaghetti",
+   "skewers",
+   "sandwich",
+   "roll",
+   "steak"
+  ]
+ },
+ {
+  "t": "woffel",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "waffle"
+  ]
+ },
+ {
+  "t": "Tangdi Kebab",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "drumstick",
+   "skewers"
+  ]
+ },
+ {
+  "t": "Poha 25+ tea 10",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "breakfast",
+   "tea",
+   "rice",
+   "teapot",
+   "~hot",
+   "~morning"
+  ]
+ },
+ {
+  "t": "Fresh lime without ice",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "lemon",
+   "soda",
+   "drinks",
+   "juice",
+   "~sip"
+  ]
+ },
+ {
+  "t": "Biriyanj",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "curry",
+   "rice",
+   "paella",
+   "pot",
+   "drumstick",
+   "dinner"
+  ]
+ },
+ {
+  "t": "Dinner tandoori",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "drumstick",
+   "skewers",
+   "flatbread",
+   "~meal"
+  ]
+ },
+ {
+  "t": "Brunch",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "breakfast",
+   "eggs",
+   "~morning",
+   "~meal",
+   "sandwich",
+   "bagel",
+   "coffee"
+  ]
+ },
+ {
+  "t": "Dose",
+  "c": [
+   "food",
+   "health"
+  ],
+  "p": [
+   "flatbread",
+   "breakfast",
+   "injection",
+   "health"
+  ]
+ },
+ {
+  "t": "kayani bakery",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "croissant",
+   "bread",
+   "cakeslice",
+   "~sweet",
+   "cupcake",
+   "cookie",
+   "donut",
+   "cake",
+   "pie",
+   "dumpling"
+  ]
+ },
+ {
+  "t": "Sweet bread cake 85 + veg puff 2",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "cake",
+   "dumpling",
+   "cakeslice",
+   "bread",
+   "croissant"
+  ]
+ },
+ {
+  "t": "Tea Snacks",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "tea",
+   "cookie",
+   "teapot",
+   "pretzel",
+   "~snack",
+   "~hot"
+  ]
+ },
+ {
+  "t": "Daal baati",
+  "c": [
+   "food"
+  ],
+  "p": [
+   "pot",
+   "curry",
+   "flatbread",
+   "falafel",
+   "dinner",
+   "~meal"
+  ]
+ },
+ {
+  "t": "Milk",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "milk"
+  ]
+ },
+ {
+  "t": "Sugar",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "salt",
+   "jar"
+  ]
+ },
+ {
+  "t": "Bread",
+  "c": [
+   "groceries",
+   "food"
+  ],
+  "p": [
+   "bread"
+  ]
+ },
+ {
+  "t": "Vegetables",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "~veg",
+   "greens",
+   "broccoli",
+   "carrot",
+   "cucumber",
+   "eggplant",
+   "basket",
+   "groceries",
+   "~groceries",
+   "store",
+   "garlic",
+   "corn",
+   "beans",
+   "mushroom",
+   "chilli"
+  ]
+ },
+ {
+  "t": "6 eggs",
+  "c": [
+   "groceries",
+   "food"
+  ],
+  "p": [
+   "egg",
+   "eggs"
+  ]
+ },
+ {
+  "t": "Supermart",
+  "c": [
+   "groceries",
+   "shopping"
+  ],
+  "p": [
+   "~groceries",
+   "~veg",
+   "~fruit",
+   "egg",
+   "grain",
+   "jar",
+   "canned",
+   "groceries",
+   "basket",
+   "store",
+   "shopping",
+   "soap",
+   "~shop"
+  ]
+ },
+ {
+  "t": "Dahi 2 packets",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "milk"
+  ]
+ },
+ {
+  "t": "flour mill",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "grain",
+   "store",
+   "flatbread"
+  ]
+ },
+ {
+  "t": "Madras Mandi",
+  "c": [
+   "groceries",
+   "food"
+  ],
+  "p": [
+   "~veg",
+   "~groceries",
+   "~fruit",
+   "basket",
+   "store",
+   "curry",
+   "rice"
+  ]
+ },
+ {
+  "t": "Instamart",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "~groceries",
+   "groceries",
+   "basket",
+   "store",
+   "~veg",
+   "~fruit",
+   "egg",
+   "package",
+   "shopping",
+   "grain",
+   "jar",
+   "canned",
+   "soap"
+  ]
+ },
+ {
+  "t": "Soap",
+  "c": [
+   "groceries",
+   "health"
+  ],
+  "p": [
+   "soap",
+   "lotion"
+  ]
+ },
+ {
+  "t": "Egg",
+  "c": [
+   "groceries",
+   "food"
+  ],
+  "p": [
+   "egg",
+   "eggs"
+  ]
+ },
+ {
+  "t": "Grocery",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "~groceries",
+   "~veg",
+   "~fruit",
+   "egg",
+   "grain",
+   "jar",
+   "canned"
+  ]
+ },
+ {
+  "t": "Chicken",
+  "c": [
+   "groceries",
+   "food"
+  ],
+  "p": [
+   "meat",
+   "drumstick",
+   "curry"
+  ]
+ },
+ {
+  "t": "Zepto",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "~groceries",
+   "groceries",
+   "basket",
+   "store",
+   "~veg",
+   "~fruit",
+   "egg",
+   "package",
+   "shopping",
+   "grain",
+   "jar",
+   "canned",
+   "soap"
+  ]
+ },
+ {
+  "t": "Curd",
+  "c": [
+   "groceries",
+   "food"
+  ],
+  "p": [
+   "milk"
+  ]
+ },
+ {
+  "t": "Veggies",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "~veg",
+   "greens",
+   "broccoli",
+   "carrot",
+   "cucumber",
+   "eggplant",
+   "basket",
+   "groceries",
+   "~groceries",
+   "store",
+   "garlic",
+   "corn",
+   "beans",
+   "mushroom",
+   "chilli"
+  ]
+ },
+ {
+  "t": "Banana",
+  "c": [
+   "groceries",
+   "food"
+  ],
+  "p": [
+   "banana"
+  ]
+ },
+ {
+  "t": "Rava",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "grain"
+  ]
+ },
+ {
+  "t": "Rice",
+  "c": [
+   "groceries",
+   "food"
+  ],
+  "p": [
+   "rice",
+   "grain"
+  ]
+ },
+ {
+  "t": "Oil",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "jar",
+   "canned"
+  ]
+ },
+ {
+  "t": "Paneer",
+  "c": [
+   "groceries",
+   "food"
+  ],
+  "p": [
+   "cheese",
+   "milk"
+  ]
+ },
+ {
+  "t": "Fruits",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "~fruit",
+   "strawberry",
+   "basket",
+   "groceries"
+  ]
+ },
+ {
+  "t": "1 lit",
+  "c": [
+   "groceries",
+   "other"
+  ],
+  "p": [
+   "milk",
+   "water",
+   "jar",
+   "petrol",
+   "other",
+   "~any",
+   "memo"
+  ]
+ },
+ {
+  "t": "Half lit  milk",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "milk"
+  ]
+ },
+ {
+  "t": "Nilgiris",
+  "c": [
+   "groceries",
+   "stay",
+   "shopping"
+  ],
+  "p": [
+   "~groceries",
+   "~veg",
+   "~fruit",
+   "egg",
+   "grain",
+   "jar",
+   "canned",
+   "groceries",
+   "basket",
+   "store",
+   "mountain",
+   "soap",
+   "shopping",
+   "~shop"
+  ]
+ },
+ {
+  "t": "Swiggy instamart",
+  "c": [
+   "groceries",
+   "food"
+  ],
+  "p": [
+   "~groceries",
+   "groceries",
+   "basket",
+   "store",
+   "~veg",
+   "~fruit",
+   "egg",
+   "package",
+   "shopping",
+   "takeout",
+   "grain",
+   "jar",
+   "canned",
+   "soap"
+  ]
+ },
+ {
+  "t": "Smart point",
+  "c": [
+   "groceries",
+   "shopping",
+   "other"
+  ],
+  "p": [
+   "~groceries",
+   "~veg",
+   "~fruit",
+   "egg",
+   "grain",
+   "jar",
+   "canned",
+   "groceries",
+   "basket",
+   "store",
+   "shopping",
+   "other",
+   "~any",
+   "soap",
+   "~shop"
+  ]
+ },
+ {
+  "t": "Reliance smart",
+  "c": [
+   "groceries",
+   "shopping"
+  ],
+  "p": [
+   "~groceries",
+   "~veg",
+   "~fruit",
+   "egg",
+   "grain",
+   "jar",
+   "canned",
+   "groceries",
+   "basket",
+   "store",
+   "shopping",
+   "soap",
+   "~shop"
+  ]
+ },
+ {
+  "t": "Grapes",
+  "c": [
+   "groceries",
+   "food"
+  ],
+  "p": [
+   "grapes"
+  ]
+ },
+ {
+  "t": "Sapat Parivar Tea half kg",
+  "c": [
+   "groceries",
+   "food"
+  ],
+  "p": [
+   "tea",
+   "teapot",
+   "jar"
+  ]
+ },
+ {
+  "t": "Peanut butter",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "nuts",
+   "jar",
+   "butter"
+  ]
+ },
+ {
+  "t": "Handwash container2 + window cleaner",
+  "c": [
+   "groceries",
+   "home"
+  ],
+  "p": [
+   "lotion",
+   "soap",
+   "sponge",
+   "window",
+   "bucket",
+   "clean"
+  ]
+ },
+ {
+  "t": "Dettol",
+  "c": [
+   "groceries",
+   "health"
+  ],
+  "p": [
+   "soap",
+   "lotion",
+   "bandage",
+   "sponge",
+   "health"
+  ]
+ },
+ {
+  "t": "Showergel",
+  "c": [
+   "groceries",
+   "health"
+  ],
+  "p": [
+   "lotion",
+   "soap",
+   "shower",
+   "bath"
+  ]
+ },
+ {
+  "t": "Goodnight",
+  "c": [
+   "groceries",
+   "home",
+   "other"
+  ],
+  "p": [
+   "plug",
+   "groceries",
+   "basket",
+   "store",
+   "other",
+   "~any",
+   "~groceries",
+   "~house"
+  ]
+ },
+ {
+  "t": "Reliance smart Ariel matic",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "soap",
+   "store",
+   "groceries",
+   "basket",
+   "~groceries",
+   "bucket"
+  ]
+ },
+ {
+  "t": "Salt",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "salt"
+  ]
+ },
+ {
+  "t": "Himalaya soap(30) + Sofie (59) + kitkat (10)",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "soap",
+   "~groceries",
+   "groceries",
+   "basket",
+   "lotion",
+   "chocolate"
+  ]
+ },
+ {
+  "t": "Mutton",
+  "c": [
+   "groceries",
+   "food"
+  ],
+  "p": [
+   "meat",
+   "steak",
+   "curry",
+   "pot"
+  ]
+ },
+ {
+  "t": "Water melon",
+  "c": [
+   "groceries",
+   "food"
+  ],
+  "p": [
+   "watermelon"
+  ]
+ },
+ {
+  "t": "Kothimbir, matki",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "greens",
+   "beans",
+   "herb",
+   "~veg",
+   "~groceries"
+  ]
+ },
+ {
+  "t": "onion 2 kg",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "onion"
+  ]
+ },
+ {
+  "t": "Washing powder",
+  "c": [
+   "groceries",
+   "home"
+  ],
+  "p": [
+   "soap",
+   "bucket",
+   "sponge",
+   "clean"
+  ]
+ },
+ {
+  "t": "Milk×2 +bhindi",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "milk",
+   "~veg",
+   "greens",
+   "~groceries",
+   "groceries",
+   "basket"
+  ]
+ },
+ {
+  "t": "sunflower Oil",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "jar",
+   "canned"
+  ]
+ },
+ {
+  "t": "Blinkit + groceries + washing gel",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "~groceries",
+   "groceries",
+   "basket",
+   "store",
+   "~veg",
+   "~fruit",
+   "egg",
+   "package",
+   "shopping",
+   "soap",
+   "grain",
+   "jar",
+   "canned"
+  ]
+ },
+ {
+  "t": "Bigbasket material",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "~groceries",
+   "groceries",
+   "basket",
+   "store",
+   "~veg",
+   "~fruit",
+   "egg",
+   "package",
+   "shopping",
+   "grain",
+   "jar",
+   "canned",
+   "soap"
+  ]
+ },
+ {
+  "t": "🐠🐟🐠🐟🐠🐟",
+  "c": [
+   "groceries",
+   "food",
+   "family"
+  ],
+  "p": [
+   "fish",
+   "aquarium"
+  ]
+ },
+ {
+  "t": "Grocery (purani)",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "~groceries",
+   "~veg",
+   "~fruit",
+   "egg",
+   "grain",
+   "jar",
+   "canned",
+   "groceries",
+   "basket"
+  ]
+ },
+ {
+  "t": "Pohe, dudh, wagh bakri, batata, mirchi, hing, paneer, paneer masala",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "~groceries",
+   "groceries",
+   "basket",
+   "store",
+   "potato",
+   "milk",
+   "tea",
+   "cheese",
+   "chilli"
+  ]
+ },
+ {
+  "t": "potato 1kg",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "potato"
+  ]
+ },
+ {
+  "t": "Banana and onion",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "banana",
+   "onion",
+   "~groceries",
+   "groceries",
+   "basket",
+   "~veg",
+   "~fruit"
+  ]
+ },
+ {
+  "t": "mosambi 1kg+ gavar pav kilo+lemon 3 + kothimbir",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "~veg",
+   "~fruit",
+   "lemon",
+   "orange",
+   "greens",
+   "~groceries",
+   "groceries",
+   "basket",
+   "beans"
+  ]
+ },
+ {
+  "t": "Peral hannu",
+  "c": [
+   "groceries",
+   "food"
+  ],
+  "p": [
+   "~fruit",
+   "apple"
+  ]
+ },
+ {
+  "t": "Toast packet",
+  "c": [
+   "groceries",
+   "food"
+  ],
+  "p": [
+   "bread",
+   "cookie"
+  ]
+ },
+ {
+  "t": "Matic liquid zepto 8 March",
+  "c": [
+   "groceries",
+   "home"
+  ],
+  "p": [
+   "soap",
+   "lotion",
+   "bucket",
+   "~groceries"
+  ]
+ },
+ {
+  "t": "ಮೊಟ್ಟೆ",
+  "c": [
+   "groceries",
+   "food"
+  ],
+  "p": [
+   "egg",
+   "eggs"
+  ]
+ },
+ {
+  "t": "Grocieries: namak tamatar etc",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "~groceries",
+   "groceries",
+   "basket",
+   "tomato",
+   "salt",
+   "~veg"
+  ]
+ },
+ {
+  "t": "Mosambi",
+  "c": [
+   "groceries",
+   "food"
+  ],
+  "p": [
+   "orange",
+   "lemon",
+   "juice",
+   "~fruit"
+  ]
+ },
+ {
+  "t": "Blinkit",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "~groceries",
+   "groceries",
+   "basket",
+   "store",
+   "~veg",
+   "~fruit",
+   "egg",
+   "package",
+   "shopping",
+   "grain",
+   "jar",
+   "canned",
+   "soap"
+  ]
+ },
+ {
+  "t": "Bisleri",
+  "c": [
+   "groceries",
+   "bills",
+   "food"
+  ],
+  "p": [
+   "water",
+   "tap"
+  ]
+ },
+ {
+  "t": "Party groceries",
+  "c": [
+   "groceries",
+   "fun",
+   "food"
+  ],
+  "p": [
+   "~groceries",
+   "groceries",
+   "basket",
+   "~party",
+   "~snack",
+   "soda"
+  ]
+ },
+ {
+  "t": "M D sure 3kg atta",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "grain"
+  ]
+ },
+ {
+  "t": "Corn flakes 1kg",
+  "c": [
+   "groceries",
+   "food"
+  ],
+  "p": [
+   "grain",
+   "breakfast",
+   "corn"
+  ]
+ },
+ {
+  "t": "Toor daal + rope",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "beans",
+   "~groceries",
+   "groceries",
+   "basket"
+  ]
+ },
+ {
+  "t": "Muskmelon",
+  "c": [
+   "groceries",
+   "food"
+  ],
+  "p": [
+   "watermelon",
+   "~fruit"
+  ]
+ },
+ {
+  "t": "8th instmart",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "~groceries",
+   "groceries",
+   "basket",
+   "store",
+   "~veg",
+   "~fruit",
+   "egg",
+   "package",
+   "shopping",
+   "grain",
+   "jar",
+   "canned",
+   "soap"
+  ]
+ },
+ {
+  "t": "Surf Excel",
+  "c": [
+   "groceries",
+   "home"
+  ],
+  "p": [
+   "soap",
+   "bucket",
+   "lotion",
+   "sponge",
+   "clean"
+  ]
+ },
+ {
+  "t": "Dairy products 5april",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "milk",
+   "cheese",
+   "butter"
+  ]
+ },
+ {
+  "t": "Angadi",
+  "c": [
+   "groceries",
+   "shopping",
+   "other"
+  ],
+  "p": [
+   "store",
+   "~groceries",
+   "groceries",
+   "basket",
+   "shopping",
+   "~shop",
+   "other",
+   "~any"
+  ]
+ },
+ {
+  "t": "Rice bag and chillies",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "grain",
+   "rice",
+   "chilli",
+   "~groceries",
+   "groceries",
+   "basket"
+  ]
+ },
+ {
+  "t": "Flower ,shimla  ,dodka ,gawari, 1pani barrel",
+  "c": [
+   "groceries",
+   "bills"
+  ],
+  "p": [
+   "~veg",
+   "capsicum",
+   "broccoli",
+   "greens",
+   "~groceries",
+   "groceries",
+   "basket",
+   "beans",
+   "cucumber",
+   "water",
+   "tap"
+  ]
+ },
+ {
+  "t": "rasna orange",
+  "c": [
+   "groceries",
+   "food"
+  ],
+  "p": [
+   "juice",
+   "orange",
+   "drinks",
+   "~sip"
+  ]
+ },
+ {
+  "t": "Oil +milk +onion etc",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "~groceries",
+   "groceries",
+   "basket",
+   "store",
+   "milk",
+   "onion",
+   "jar"
+  ]
+ },
+ {
+  "t": "Milk + veggies 4 may",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "milk",
+   "~veg",
+   "~groceries",
+   "groceries",
+   "basket"
+  ]
+ },
+ {
+  "t": "Shepu and kothimbir",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "greens",
+   "herb",
+   "~veg"
+  ]
+ },
+ {
+  "t": "Grocery fish",
+  "c": [
+   "groceries"
+  ],
+  "p": [
+   "fish",
+   "groceries",
+   "basket",
+   "~groceries"
+  ]
+ },
+ {
+  "t": "Bus ticket",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "bus",
+   "boarding",
+   "busstop",
+   "ticket"
+  ]
+ },
+ {
+  "t": "Auto",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "auto"
+  ]
+ },
+ {
+  "t": "Ticket",
+  "c": [
+   "transport",
+   "fun"
+  ],
+  "p": [
+   "ticket",
+   "boarding",
+   "bus",
+   "train",
+   "movie",
+   "flight"
+  ]
+ },
+ {
+  "t": "Train",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "train",
+   "locomotive",
+   "metro",
+   "tram",
+   "boarding"
+  ]
+ },
+ {
+  "t": "Metro",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "metro",
+   "train",
+   "tram"
+  ]
+ },
+ {
+  "t": "Parking",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "parking",
+   "car"
+  ]
+ },
+ {
+  "t": "Bus",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "bus",
+   "busstop",
+   "minibus"
+  ]
+ },
+ {
+  "t": "Bike",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "bike",
+   "motorbike",
+   "bicycle"
+  ]
+ },
+ {
+  "t": "Cab to airport",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "cab",
+   "takeoff",
+   "flight",
+   "car",
+   "~ride"
+  ]
+ },
+ {
+  "t": "Car wash",
+  "c": [
+   "transport",
+   "home"
+  ],
+  "p": [
+   "car",
+   "bucket",
+   "sponge",
+   "soap",
+   "suv",
+   "clean",
+   "wheel"
+  ]
+ },
+ {
+  "t": "Phoenix parking",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "parking",
+   "mall",
+   "car"
+  ]
+ },
+ {
+  "t": "Petrol",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "petrol"
+  ]
+ },
+ {
+  "t": "Cab",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "cab",
+   "car",
+   "~ride"
+  ]
+ },
+ {
+  "t": "Toll",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "road",
+   "car"
+  ]
+ },
+ {
+  "t": "within city",
+  "c": [
+   "transport",
+   "other"
+  ],
+  "p": [
+   "~ride",
+   "cab",
+   "auto",
+   "car",
+   "bike",
+   "motorbike",
+   "bus",
+   "metro",
+   "other",
+   "~any"
+  ]
+ },
+ {
+  "t": "Flight to Delhi",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "flight",
+   "takeoff",
+   "boarding"
+  ]
+ },
+ {
+  "t": "Petrol + neer dose",
+  "c": [
+   "transport",
+   "food"
+  ],
+  "p": [
+   "petrol",
+   "flatbread"
+  ]
+ },
+ {
+  "t": "Scooty",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "bike",
+   "motorbike"
+  ]
+ },
+ {
+  "t": "Metro card recharge",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "metro",
+   "train",
+   "tram",
+   "boarding"
+  ]
+ },
+ {
+  "t": "Activa Service",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "bike",
+   "motorbike",
+   "wheel",
+   "repair",
+   "wrench",
+   "~fix"
+  ]
+ },
+ {
+  "t": "Bus madgoan to thivim",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "bus",
+   "busstop",
+   "boarding",
+   "minibus"
+  ]
+ },
+ {
+  "t": "Tyre puncture",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "wheel",
+   "car",
+   "repair",
+   "bicycle",
+   "motorbike",
+   "wrench",
+   "bike",
+   "~fix"
+  ]
+ },
+ {
+  "t": "Bus charge petrol etc etc",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "bus",
+   "petrol",
+   "busstop"
+  ]
+ },
+ {
+  "t": "Rapido",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "motorbike",
+   "bike",
+   "auto",
+   "cab",
+   "~ride"
+  ]
+ },
+ {
+  "t": "Aaaaaaaato",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "auto"
+  ]
+ },
+ {
+  "t": "Helmet",
+  "c": [
+   "transport",
+   "shopping"
+  ],
+  "p": [
+   "motorbike",
+   "bike",
+   "cap",
+   "bicycle",
+   "shopping",
+   "hat"
+  ]
+ },
+ {
+  "t": "Ticket to Pune",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "boarding",
+   "flight",
+   "train",
+   "bus",
+   "takeoff",
+   "ticket"
+  ]
+ },
+ {
+  "t": "Bike repair",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "wheel",
+   "motorbike",
+   "bike",
+   "bicycle",
+   "repair",
+   "wrench",
+   "~fix"
+  ]
+ },
+ {
+  "t": "Sinquerim beach parking",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "parking",
+   "beach",
+   "car"
+  ]
+ },
+ {
+  "t": "To ksr station",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "~ride",
+   "cab",
+   "auto",
+   "car",
+   "bike",
+   "motorbike",
+   "train"
+  ]
+ },
+ {
+  "t": "Cab office to station",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "cab",
+   "car",
+   "train",
+   "~ride"
+  ]
+ },
+ {
+  "t": "Auto to Arun's place",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "auto"
+  ]
+ },
+ {
+  "t": "train - ddr to brc cancellation charges",
+  "c": [
+   "transport",
+   "money"
+  ],
+  "p": [
+   "train",
+   "locomotive",
+   "metro",
+   "tram",
+   "boarding",
+   "spent"
+  ]
+ },
+ {
+  "t": "share auto - mumbai University Kalina to Santacruz station",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "auto"
+  ]
+ },
+ {
+  "t": "Ola",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "cab",
+   "auto",
+   "car",
+   "~ride"
+  ]
+ },
+ {
+  "t": "blr to pnq air",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "flight",
+   "takeoff",
+   "boarding"
+  ]
+ },
+ {
+  "t": "cycle air pumping",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "bicycle",
+   "wheel",
+   "repair"
+  ]
+ },
+ {
+  "t": "Vnr to apk",
+  "c": [
+   "transport",
+   "other"
+  ],
+  "p": [
+   "~ride",
+   "cab",
+   "auto",
+   "car",
+   "bike",
+   "motorbike",
+   "bus",
+   "train",
+   "other",
+   "~any"
+  ]
+ },
+ {
+  "t": "Auto +bus",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "auto",
+   "bus",
+   "busstop"
+  ]
+ },
+ {
+  "t": "Car rental",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "car",
+   "suv",
+   "key"
+  ]
+ },
+ {
+  "t": "Lounge",
+  "c": [
+   "transport",
+   "food",
+   "stay"
+  ],
+  "p": [
+   "takeoff",
+   "flight",
+   "boarding",
+   "~meal",
+   "sofa",
+   "coffee",
+   "cocktail",
+   "~booze"
+  ]
+ },
+ {
+  "t": "Fuel top up",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "petrol"
+  ]
+ },
+ {
+  "t": "Bandra to Bandra terminus",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "~ride",
+   "cab",
+   "auto",
+   "car",
+   "bike",
+   "motorbike",
+   "train",
+   "tram",
+   "metro",
+   "bus"
+  ]
+ },
+ {
+  "t": "Train cbe to chn",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "train",
+   "locomotive",
+   "metro",
+   "tram",
+   "boarding"
+  ]
+ },
+ {
+  "t": "Travel",
+  "c": [
+   "transport",
+   "stay"
+  ],
+  "p": [
+   "~travel",
+   "trip",
+   "~ride",
+   "bus",
+   "train",
+   "flight",
+   "cab",
+   "car"
+  ]
+ },
+ {
+  "t": "travels - brc to pune",
+  "c": [
+   "transport",
+   "stay"
+  ],
+  "p": [
+   "bus",
+   "minibus",
+   "boarding",
+   "busstop",
+   "trip",
+   "~travel"
+  ]
+ },
+ {
+  "t": "Airport toll",
+  "c": [
+   "transport"
+  ],
+  "p": [
+   "road",
+   "car",
+   "takeoff",
+   "flight"
+  ]
+ },
+ {
+  "t": "Fuel & Snacks",
+  "c": [
+   "transport",
+   "food"
+  ],
+  "p": [
+   "petrol",
+   "~snack"
+  ]
+ },
+ {
+  "t": "Lent",
+  "c": [
+   "other",
+   "money"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "paid",
+   "cash",
+   "memo",
+   "coin"
+  ]
+ },
+ {
+  "t": "Owes",
+  "c": [
+   "other",
+   "money"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "paid",
+   "cash",
+   "memo",
+   "coin"
+  ]
+ },
+ {
+  "t": "Settle all balances",
+  "c": [
+   "other",
+   "money"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "paid",
+   "cash",
+   "memo",
+   "coin"
+  ]
+ },
+ {
+  "t": "Payment",
+  "c": [
+   "other",
+   "money"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "paid",
+   "cash",
+   "memo",
+   "coin"
+  ]
+ },
+ {
+  "t": "From dad",
+  "c": [
+   "other",
+   "money"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "paid",
+   "cash",
+   "memo",
+   "coin"
+  ]
+ },
+ {
+  "t": "Ravi paid",
+  "c": [
+   "other",
+   "money"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "paid",
+   "cash",
+   "memo",
+   "coin"
+  ]
+ },
+ {
+  "t": "Remaining 568",
+  "c": [
+   "other",
+   "money"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "paid",
+   "cash",
+   "memo",
+   "coin"
+  ]
+ },
+ {
+  "t": "Friday Meena",
+  "c": [
+   "other",
+   "food"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "memo",
+   "~meal",
+   "flatbread",
+   "burger",
+   "pizza",
+   "drumstick",
+   "spaghetti",
+   "skewers",
+   "sandwich",
+   "roll",
+   "steak"
+  ]
+ },
+ {
+  "t": "It better be worth it",
+  "c": [
+   "other"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "memo",
+   "pin"
+  ]
+ },
+ {
+  "t": "Jan 2nd with meena and ravi",
+  "c": [
+   "other"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "memo",
+   "pin"
+  ]
+ },
+ {
+  "t": "Don’t remember",
+  "c": [
+   "other"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "memo",
+   "pin"
+  ]
+ },
+ {
+  "t": "18th feb",
+  "c": [
+   "other"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "memo",
+   "pin",
+   "calendar"
+  ]
+ },
+ {
+  "t": "Misc expense",
+  "c": [
+   "other"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "memo",
+   "pin"
+  ]
+ },
+ {
+  "t": "Stuffs",
+  "c": [
+   "other",
+   "shopping"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "memo",
+   "pin",
+   "shopping"
+  ]
+ },
+ {
+  "t": "Astrologer",
+  "c": [
+   "other",
+   "gifts"
+  ],
+  "p": [
+   "sparkles",
+   "star",
+   "pray",
+   "temple",
+   "other",
+   "~any"
+  ]
+ },
+ {
+  "t": "Today's",
+  "c": [
+   "other"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "memo",
+   "pin"
+  ]
+ },
+ {
+  "t": "General here there",
+  "c": [
+   "other"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "memo",
+   "pin"
+  ]
+ },
+ {
+  "t": "CSB",
+  "c": [
+   "other",
+   "food",
+   "money"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "memo",
+   "pin",
+   "tea",
+   "teapot",
+   "~hot",
+   "bank"
+  ]
+ },
+ {
+  "t": "127.17",
+  "c": [
+   "other",
+   "money"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "paid",
+   "cash",
+   "memo",
+   "coin"
+  ]
+ },
+ {
+  "t": "Random",
+  "c": [
+   "other"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "memo",
+   "pin"
+  ]
+ },
+ {
+  "t": "Rest 5 march",
+  "c": [
+   "other"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "memo",
+   "pin"
+  ]
+ },
+ {
+  "t": "Nadto",
+  "c": [
+   "other"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "memo",
+   "pin",
+   "paid"
+  ]
+ },
+ {
+  "t": "Something during Sri Lanka",
+  "c": [
+   "other",
+   "stay"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "trip",
+   "~travel",
+   "island"
+  ]
+ },
+ {
+  "t": "To ravi",
+  "c": [
+   "other",
+   "money"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "paid",
+   "cash",
+   "memo",
+   "coin"
+  ]
+ },
+ {
+  "t": "Thankyou Meena",
+  "c": [
+   "other",
+   "gifts"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "pray",
+   "paid",
+   "gift",
+   "card",
+   "~gift"
+  ]
+ },
+ {
+  "t": "September expenses till now",
+  "c": [
+   "other",
+   "bills"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "memo",
+   "pin",
+   "bill",
+   "calendar"
+  ]
+ },
+ {
+  "t": "Bhim",
+  "c": [
+   "other",
+   "money"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "paid",
+   "cash",
+   "memo",
+   "phone",
+   "coin"
+  ]
+ },
+ {
+  "t": "receipt",
+  "c": [
+   "other",
+   "bills"
+  ],
+  "p": [
+   "other",
+   "bill",
+   "memo",
+   "~any",
+   "paid"
+  ]
+ },
+ {
+  "t": "splitwise settlement",
+  "c": [
+   "other",
+   "money"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "paid",
+   "cash",
+   "memo",
+   "coin"
+  ]
+ },
+ {
+  "t": "Hehe",
+  "c": [
+   "other"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "memo",
+   "pin",
+   "sparkles"
+  ]
+ },
+ {
+  "t": "Arun",
+  "c": [
+   "other"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "memo",
+   "pin",
+   "paid",
+   "cash"
+  ]
+ },
+ {
+  "t": "Cigs",
+  "c": [
+   "other"
+  ],
+  "p": [
+   "smoke"
+  ]
+ },
+ {
+  "t": "Kiran",
+  "c": [
+   "other"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "memo",
+   "pin"
+  ]
+ },
+ {
+  "t": "Mummy",
+  "c": [
+   "other"
+  ],
+  "p": [
+   "other",
+   "~any",
+   "memo",
+   "pin",
+   "paid",
+   "cash"
+  ]
+ },
+ {
+  "t": "Dhobi",
+  "c": [
+   "home",
+   "shopping"
+  ],
+  "p": [
+   "soap",
+   "shirt",
+   "~clothes",
+   "bucket",
+   "clean",
+   "basket",
+   "socks"
+  ]
+ },
+ {
+  "t": "Ironman",
+  "c": [
+   "home",
+   "shopping",
+   "fun"
+  ],
+  "p": [
+   "shirt",
+   "tshirt",
+   "~clothes",
+   "movie",
+   "clapper",
+   "clean"
+  ]
+ },
+ {
+  "t": "Rent",
+  "c": [
+   "home"
+  ],
+  "p": [
+   "rent",
+   "flat",
+   "key",
+   "door",
+   "~house"
+  ]
+ },
+ {
+  "t": "Maid",
+  "c": [
+   "home",
+   "money"
+  ],
+  "p": [
+   "clean",
+   "bucket",
+   "sponge",
+   "cash",
+   "paid"
+  ]
+ },
+ {
+  "t": "Home essentials",
+  "c": [
+   "home",
+   "groceries",
+   "shopping"
+  ],
+  "p": [
+   "~house",
+   "~groceries",
+   "clean",
+   "bucket",
+   "soap",
+   "~shop",
+   "sponge",
+   "lotion"
+  ]
+ },
+ {
+  "t": "Laundry",
+  "c": [
+   "home",
+   "shopping"
+  ],
+  "p": [
+   "soap",
+   "tshirt",
+   "shirt",
+   "~clothes",
+   "bucket",
+   "basket",
+   "clean",
+   "socks"
+  ]
+ },
+ {
+  "t": "Ironing",
+  "c": [
+   "home",
+   "shopping"
+  ],
+  "p": [
+   "shirt",
+   "tshirt",
+   "~clothes",
+   "clean"
+  ]
+ },
+ {
+  "t": "Maintenance",
+  "c": [
+   "home",
+   "bills",
+   "money"
+  ],
+  "p": [
+   "flat",
+   "rent",
+   "repair",
+   "bill",
+   "fees",
+   "~fix",
+   "calendar",
+   "~house",
+   "~utility"
+  ]
+ },
+ {
+  "t": "garbage collector",
+  "c": [
+   "home"
+  ],
+  "p": [
+   "bin",
+   "clean"
+  ]
+ },
+ {
+  "t": "Lock opening",
+  "c": [
+   "home"
+  ],
+  "p": [
+   "door",
+   "key",
+   "~fix",
+   "lock"
+  ]
+ },
+ {
+  "t": "Chair",
+  "c": [
+   "home",
+   "shopping"
+  ],
+  "p": [
+   "chair",
+   "sofa"
+  ]
+ },
+ {
+  "t": "Screwdriver 2",
+  "c": [
+   "home"
+  ],
+  "p": [
+   "screwdriver",
+   "toolbox",
+   "~fix"
+  ]
+ },
+ {
+  "t": "Cook Maid Maintenance",
+  "c": [
+   "home",
+   "money"
+  ],
+  "p": [
+   "clean",
+   "pot",
+   "bucket",
+   "flat",
+   "sponge",
+   "cash",
+   "paid",
+   "rent",
+   "fees"
+  ]
+ },
+ {
+  "t": "Mirror",
+  "c": [
+   "home",
+   "shopping"
+  ],
+  "p": [
+   "mirror"
+  ]
+ },
+ {
+  "t": "Kitchen items",
+  "c": [
+   "home",
+   "groceries",
+   "shopping"
+  ],
+  "p": [
+   "~groceries",
+   "groceries",
+   "basket",
+   "pot",
+   "jar",
+   "shopping",
+   "~house",
+   "sponge"
+  ]
+ },
+ {
+  "t": "RO water repair",
+  "c": [
+   "home",
+   "bills"
+  ],
+  "p": [
+   "tap",
+   "water",
+   "repair",
+   "~fix"
+  ]
+ },
+ {
+  "t": "Cook",
+  "c": [
+   "home",
+   "food",
+   "money"
+  ],
+  "p": [
+   "pot",
+   "curry",
+   "eggs",
+   "dinner",
+   "clean",
+   "~meal",
+   "cash",
+   "paid"
+  ]
+ },
+ {
+  "t": "3 Wall clock cell",
+  "c": [
+   "home",
+   "bills",
+   "shopping"
+  ],
+  "p": [
+   "battery",
+   "clock"
+  ]
+ },
+ {
+  "t": "Hob service charge",
+  "c": [
+   "home",
+   "bills"
+  ],
+  "p": [
+   "repair",
+   "wrench",
+   "~fix",
+   "gas"
+  ]
+ },
+ {
+  "t": "Tea lights",
+  "c": [
+   "home",
+   "gifts"
+  ],
+  "p": [
+   "candle",
+   "diya",
+   "lantern"
+  ]
+ },
+ {
+  "t": "Capacitor and Tester",
+  "c": [
+   "home",
+   "shopping"
+  ],
+  "p": [
+   "plug",
+   "screwdriver",
+   "bolt",
+   "toolbox",
+   "~fix"
+  ]
+ },
+ {
+  "t": "Furneco furniture top up",
+  "c": [
+   "home",
+   "bills"
+  ],
+  "p": [
+   "sofa",
+   "chair",
+   "stay",
+   "~house",
+   "calendar"
+  ]
+ },
+ {
+  "t": "moscuito racket",
+  "c": [
+   "home",
+   "shopping",
+   "bills"
+  ],
+  "p": [
+   "plug",
+   "bolt",
+   "battery",
+   "shopping",
+   "~house",
+   "~shop",
+   "~gadget"
+  ]
+ },
+ {
+  "t": "Bean bag",
+  "c": [
+   "home",
+   "shopping"
+  ],
+  "p": [
+   "sofa",
+   "chair"
+  ]
+ },
+ {
+  "t": "Balcony pully",
+  "c": [
+   "home"
+  ],
+  "p": [
+   "~fix",
+   "toolbox",
+   "window",
+   "~house"
+  ]
+ },
+ {
+  "t": "House cleaning",
+  "c": [
+   "home"
+  ],
+  "p": [
+   "clean",
+   "bucket",
+   "sponge"
+  ]
+ },
+ {
+  "t": "Electricity bill",
+  "c": [
+   "bills"
+  ],
+  "p": [
+   "power",
+   "bolt",
+   "plug",
+   "bill",
+   "~utility"
+  ]
+ },
+ {
+  "t": "Water can",
+  "c": [
+   "bills",
+   "groceries",
+   "home",
+   "food"
+  ],
+  "p": [
+   "water",
+   "tap"
+  ]
+ },
+ {
+  "t": "Water",
+  "c": [
+   "bills",
+   "groceries",
+   "food",
+   "home"
+  ],
+  "p": [
+   "water",
+   "tap"
+  ]
+ },
+ {
+  "t": "Data booster pack",
+  "c": [
+   "bills"
+  ],
+  "p": [
+   "signal",
+   "phone",
+   "internet",
+   "wifi"
+  ]
+ },
+ {
+  "t": "audible Subscription",
+  "c": [
+   "bills",
+   "education",
+   "fun"
+  ],
+  "p": [
+   "headphones",
+   "book",
+   "books",
+   "calendar",
+   "music"
+  ]
+ },
+ {
+  "t": "Netflix",
+  "c": [
+   "bills",
+   "fun"
+  ],
+  "p": [
+   "tv",
+   "clapper",
+   "movie",
+   "calendar"
+  ]
+ },
+ {
+  "t": "Recharge",
+  "c": [
+   "bills"
+  ],
+  "p": [
+   "phone",
+   "signal",
+   "bill",
+   "internet",
+   "wifi",
+   "calendar"
+  ]
+ },
+ {
+  "t": "Airtel recharge",
+  "c": [
+   "bills"
+  ],
+  "p": [
+   "phone",
+   "signal",
+   "bill",
+   "wifi",
+   "internet",
+   "calendar"
+  ]
+ },
+ {
+  "t": "Cooking gas",
+  "c": [
+   "bills"
+  ],
+  "p": [
+   "gas"
+  ]
+ },
+ {
+  "t": "Current bill",
+  "c": [
+   "bills"
+  ],
+  "p": [
+   "power",
+   "bolt",
+   "plug",
+   "bill",
+   "~utility"
+  ]
+ },
+ {
+  "t": "Wifi june",
+  "c": [
+   "bills"
+  ],
+  "p": [
+   "wifi",
+   "internet",
+   "signal",
+   "bill",
+   "calendar"
+  ]
+ },
+ {
+  "t": "Jio wifi",
+  "c": [
+   "bills"
+  ],
+  "p": [
+   "wifi",
+   "internet",
+   "signal",
+   "bill",
+   "calendar"
+  ]
+ },
+ {
+  "t": "Google cloud",
+  "c": [
+   "bills",
+   "education"
+  ],
+  "p": [
+   "internet",
+   "calendar",
+   "bill",
+   "chart",
+   "desktop"
+  ]
+ },
+ {
+  "t": "Amazonprime",
+  "c": [
+   "bills",
+   "fun",
+   "shopping"
+  ],
+  "p": [
+   "calendar",
+   "tv",
+   "clapper",
+   "package",
+   "shopping",
+   "movie",
+   "~shop"
+  ]
+ },
+ {
+  "t": "Drink prime subscription",
+  "c": [
+   "bills"
+  ],
+  "p": [
+   "water",
+   "tap",
+   "calendar"
+  ]
+ },
+ {
+  "t": "New paper n watercan",
+  "c": [
+   "bills",
+   "education",
+   "groceries"
+  ],
+  "p": [
+   "news",
+   "water",
+   "tap"
+  ]
+ },
+ {
+  "t": "Currency",
+  "c": [
+   "money",
+   "bills"
+  ],
+  "p": [
+   "exchange",
+   "cash",
+   "phone",
+   "signal",
+   "coin"
+  ]
+ },
+ {
+  "t": "Broadband 6 Months Recharge",
+  "c": [
+   "bills"
+  ],
+  "p": [
+   "wifi",
+   "internet",
+   "signal",
+   "bill",
+   "calendar"
+  ]
+ },
+ {
+  "t": "Phone",
+  "c": [
+   "bills",
+   "shopping"
+  ],
+  "p": [
+   "phone",
+   "signal",
+   "telephone",
+   "~gadget"
+  ]
+ },
+ {
+  "t": "exide inverter battery 150amp",
+  "c": [
+   "bills",
+   "home",
+   "shopping"
+  ],
+  "p": [
+   "battery"
+  ]
+ },
+ {
+  "t": "Water bill",
+  "c": [
+   "bills"
+  ],
+  "p": [
+   "water",
+   "tap",
+   "bill",
+   "calendar"
+  ]
+ },
+ {
+  "t": "Amazon",
+  "c": [
+   "shopping"
+  ],
+  "p": [
+   "~shop",
+   "shopping",
+   "package",
+   "tag",
+   "mall"
+  ]
+ },
+ {
+  "t": "decathlon",
+  "c": [
+   "shopping",
+   "fun"
+  ],
+  "p": [
+   "shoes",
+   "tshirt",
+   "backpack",
+   "~sport",
+   "~shop",
+   "~clothes",
+   "shorts",
+   "socks",
+   "bicycle"
+  ]
+ },
+ {
+  "t": "Myntra",
+  "c": [
+   "shopping"
+  ],
+  "p": [
+   "~clothes",
+   "~shop",
+   "shoes",
+   "sandals",
+   "heels",
+   "handbag",
+   "sari"
+  ]
+ },
+ {
+  "t": "Shopping",
+  "c": [
+   "shopping"
+  ],
+  "p": [
+   "~shop",
+   "shopping",
+   "package",
+   "tag",
+   "mall",
+   "~clothes",
+   "shoes",
+   "handbag"
+  ]
+ },
+ {
+  "t": "winter jacket",
+  "c": [
+   "shopping"
+  ],
+  "p": [
+   "coat"
+  ]
+ },
+ {
+  "t": "zudio",
+  "c": [
+   "shopping"
+  ],
+  "p": [
+   "~clothes",
+   "~shop",
+   "shoes",
+   "shorts"
+  ]
+ },
+ {
+  "t": "2 locks for bags",
+  "c": [
+   "shopping",
+   "home",
+   "stay"
+  ],
+  "p": [
+   "door",
+   "key",
+   "trip",
+   "lock",
+   "backpack"
+  ]
+ },
+ {
+  "t": "Hoodie for arun",
+  "c": [
+   "shopping",
+   "gifts"
+  ],
+  "p": [
+   "coat",
+   "tshirt",
+   "gift",
+   "~clothes"
+  ]
+ },
+ {
+  "t": "Amazon rosemary n all",
+  "c": [
+   "shopping",
+   "groceries"
+  ],
+  "p": [
+   "package",
+   "~shop",
+   "herb",
+   "lotion"
+  ]
+ },
+ {
+  "t": "Rainy season chappal",
+  "c": [
+   "shopping"
+  ],
+  "p": [
+   "slippers",
+   "sandals",
+   "umbrella"
+  ]
+ },
+ {
+  "t": "Track pant",
+  "c": [
+   "shopping"
+  ],
+  "p": [
+   "jeans",
+   "shorts",
+   "~clothes"
+  ]
+ },
+ {
+  "t": "Jaipuri handprinted Maharani Saree (1850 Two pcs + 1500 1 pc)",
+  "c": [
+   "shopping"
+  ],
+  "p": [
+   "sari"
+  ]
+ },
+ {
+  "t": "Mi band 5 ( Bhaiduj gift)",
+  "c": [
+   "shopping",
+   "gifts"
+  ],
+  "p": [
+   "watch",
+   "gift",
+   "~gift",
+   "ribbon",
+   "~festival"
+  ]
+ },
+ {
+  "t": "Kurta",
+  "c": [
+   "shopping"
+  ],
+  "p": [
+   "kurta",
+   "shirt"
+  ]
+ },
+ {
+  "t": "Laptop battery and adapter",
+  "c": [
+   "shopping"
+  ],
+  "p": [
+   "laptop",
+   "battery",
+   "plug"
+  ]
+ },
+ {
+  "t": "Swimming Shorts",
+  "c": [
+   "shopping"
+  ],
+  "p": [
+   "shorts",
+   "swim"
+  ]
+ },
+ {
+  "t": "Foxy - skin&makeup",
+  "c": [
+   "shopping",
+   "health"
+  ],
+  "p": [
+   "lipstick",
+   "lotion",
+   "~beauty"
+  ]
+ },
+ {
+  "t": "Shoes",
+  "c": [
+   "shopping"
+  ],
+  "p": [
+   "shoes",
+   "boots"
+  ]
+ },
+ {
+  "t": "roadstar black fishermen sandals",
+  "c": [
+   "shopping"
+  ],
+  "p": [
+   "sandals",
+   "slippers"
+  ]
+ },
+ {
+  "t": "altering",
+  "c": [
+   "shopping"
+  ],
+  "p": [
+   "thread",
+   "~clothes",
+   "scissors"
+  ]
+ },
+ {
+  "t": "Marathon",
+  "c": [
+   "fun",
+   "health"
+  ],
+  "p": [
+   "trophy",
+   "shoes",
+   "~sport",
+   "trek",
+   "heart"
+  ]
+ },
+ {
+  "t": "Comedy and improv membership",
+  "c": [
+   "fun"
+  ],
+  "p": [
+   "mic",
+   "theatre",
+   "ticket",
+   "~fun",
+   "calendar"
+  ]
+ },
+ {
+  "t": "Boat",
+  "c": [
+   "fun",
+   "transport"
+  ],
+  "p": [
+   "speedboat",
+   "ferry",
+   "canoe",
+   "sailboat",
+   "ship"
+  ]
+ },
+ {
+  "t": "Newyear celeb",
+  "c": [
+   "fun",
+   "food"
+  ],
+  "p": [
+   "fireworks",
+   "confetti",
+   "champagne",
+   "party",
+   "~party",
+   "cheers"
+  ]
+ },
+ {
+  "t": "Concert pass",
+  "c": [
+   "fun"
+  ],
+  "p": [
+   "guitar",
+   "music",
+   "mic",
+   "ticket",
+   "drum",
+   "piano"
+  ]
+ },
+ {
+  "t": "Games",
+  "c": [
+   "fun"
+  ],
+  "p": [
+   "videogame",
+   "joystick",
+   "dice",
+   "game",
+   "cards",
+   "~sport",
+   "chess",
+   "puzzle"
+  ]
+ },
+ {
+  "t": "Bowling",
+  "c": [
+   "fun"
+  ],
+  "p": [
+   "bowling"
+  ]
+ },
+ {
+  "t": "Playing cards",
+  "c": [
+   "fun"
+  ],
+  "p": [
+   "cards"
+  ]
+ },
+ {
+  "t": "Museum",
+  "c": [
+   "fun"
+  ],
+  "p": [
+   "museum",
+   "ticket",
+   "map"
+  ]
+ },
+ {
+  "t": "Mahabs entry fee",
+  "c": [
+   "fun",
+   "stay"
+  ],
+  "p": [
+   "ticket",
+   "museum",
+   "temple",
+   "~fun",
+   "map",
+   "beach"
+  ]
+ },
+ {
+  "t": "Go karting",
+  "c": [
+   "fun"
+  ],
+  "p": [
+   "car",
+   "~fun",
+   "trophy",
+   "joystick",
+   "ticket",
+   "coaster",
+   "ferris",
+   "wheel"
+  ]
+ },
+ {
+  "t": "Kayaking",
+  "c": [
+   "fun",
+   "transport"
+  ],
+  "p": [
+   "canoe"
+  ]
+ },
+ {
+  "t": "Bfc tickets",
+  "c": [
+   "fun"
+  ],
+  "p": [
+   "stadium",
+   "game",
+   "ticket",
+   "trophy"
+  ]
+ },
+ {
+  "t": "Hair cut",
+  "c": [
+   "health"
+  ],
+  "p": [
+   "haircut",
+   "scissors",
+   "comb",
+   "razor",
+   "~beauty"
+  ]
+ },
+ {
+  "t": "Doctor Fees",
+  "c": [
+   "health"
+  ],
+  "p": [
+   "doctor",
+   "hospital",
+   "health",
+   "~medical"
+  ]
+ },
+ {
+  "t": "Facial",
+  "c": [
+   "health"
+  ],
+  "p": [
+   "~beauty",
+   "lotion",
+   "lipstick",
+   "yoga"
+  ]
+ },
+ {
+  "t": "Tablet",
+  "c": [
+   "health",
+   "shopping"
+  ],
+  "p": [
+   "health",
+   "~medical",
+   "laptop",
+   "phone",
+   "~gadget"
+  ]
+ },
+ {
+  "t": "Parlor",
+  "c": [
+   "health"
+  ],
+  "p": [
+   "~beauty",
+   "scissors",
+   "comb",
+   "lipstick"
+  ]
+ },
+ {
+  "t": "Neck massager",
+  "c": [
+   "health",
+   "shopping"
+  ],
+  "p": [
+   "yoga",
+   "heart",
+   "~gadget"
+  ]
+ },
+ {
+  "t": "meftal spas",
+  "c": [
+   "health"
+  ],
+  "p": [
+   "health",
+   "~medical"
+  ]
+ },
+ {
+  "t": "Protein Powder",
+  "c": [
+   "health",
+   "groceries"
+  ],
+  "p": [
+   "gym",
+   "jar",
+   "milk"
+  ]
+ },
+ {
+  "t": "root canal due",
+  "c": [
+   "health"
+  ],
+  "p": [
+   "dentist",
+   "doctor",
+   "toothbrush",
+   "~medical"
+  ]
+ },
+ {
+  "t": "Medicine",
+  "c": [
+   "health"
+  ],
+  "p": [
+   "health",
+   "~medical"
+  ]
+ },
+ {
+  "t": "Barber",
+  "c": [
+   "health"
+  ],
+  "p": [
+   "haircut",
+   "scissors",
+   "razor",
+   "~beauty"
+  ]
+ },
+ {
+  "t": "farewell contribution",
+  "c": [
+   "gifts",
+   "fun"
+  ],
+  "p": [
+   "~gift",
+   "gift",
+   "card",
+   "bouquet",
+   "~party",
+   "cake",
+   "shagun"
+  ]
+ },
+ {
+  "t": "Ganesh murthi",
+  "c": [
+   "gifts"
+  ],
+  "p": [
+   "~festival",
+   "diya",
+   "temple",
+   "lantern",
+   "flowers",
+   "pray"
+  ]
+ },
+ {
+  "t": "Gift",
+  "c": [
+   "gifts"
+  ],
+  "p": [
+   "gift",
+   "~gift",
+   "ribbon",
+   "chocolates",
+   "bouquet"
+  ]
+ },
+ {
+  "t": "Gauri decor cardboards and prints",
+  "c": [
+   "gifts",
+   "home"
+  ],
+  "p": [
+   "~festival",
+   "lantern",
+   "flowers",
+   "art",
+   "print",
+   "frame"
+  ]
+ },
+ {
+  "t": "Janeyu",
+  "c": [
+   "gifts"
+  ],
+  "p": [
+   "pray",
+   "temple",
+   "beads",
+   "thread"
+  ]
+ },
+ {
+  "t": "Mehandi",
+  "c": [
+   "health",
+   "gifts"
+  ],
+  "p": [
+   "~beauty",
+   "herb",
+   "wedding",
+   "flowers",
+   "lipstick"
+  ]
+ },
+ {
+  "t": "Happy ugadi",
+  "c": [
+   "gifts"
+  ],
+  "p": [
+   "~festival",
+   "diya",
+   "temple",
+   "lantern",
+   "flowers",
+   "pray"
+  ]
+ },
+ {
+  "t": "Rakhi + uta",
+  "c": [
+   "gifts",
+   "food"
+  ],
+  "p": [
+   "ribbon",
+   "gift",
+   "~gift",
+   "~meal",
+   "flatbread",
+   "burger",
+   "pizza",
+   "drumstick",
+   "spaghetti",
+   "skewers",
+   "sandwich",
+   "roll",
+   "wrap",
+   "steak",
+   "shagun",
+   "~festival"
+  ]
+ },
+ {
+  "t": "Ganpati+ navratri vargani",
+  "c": [
+   "gifts",
+   "money"
+  ],
+  "p": [
+   "~festival",
+   "diya",
+   "temple",
+   "lantern",
+   "flowers",
+   "pray",
+   "donation",
+   "fees",
+   "cash"
+  ]
+ },
+ {
+  "t": "covid19 donation to PM fund",
+  "c": [
+   "gifts",
+   "money"
+  ],
+  "p": [
+   "donation",
+   "cash"
+  ]
+ },
+ {
+  "t": "mutual fund",
+  "c": [
+   "money"
+  ],
+  "p": [
+   "coin",
+   "chart",
+   "bank",
+   "~fee"
+  ]
+ },
+ {
+  "t": "Cash",
+  "c": [
+   "money",
+   "other"
+  ],
+  "p": [
+   "cash",
+   "coin",
+   "paid"
+  ]
+ },
+ {
+  "t": "interest paid",
+  "c": [
+   "money"
+  ],
+  "p": [
+   "bank",
+   "coin",
+   "fees",
+   "~fee",
+   "cash"
+  ]
+ },
+ {
+  "t": "Paytm",
+  "c": [
+   "money",
+   "other"
+  ],
+  "p": [
+   "paid",
+   "phone",
+   "cash",
+   "bank",
+   "coin",
+   "creditcard",
+   "other",
+   "~any"
+  ]
+ },
+ {
+  "t": "PPF",
+  "c": [
+   "money"
+  ],
+  "p": [
+   "coin",
+   "chart",
+   "bank",
+   "~fee"
+  ]
+ },
+ {
+  "t": "Emi",
+  "c": [
+   "money"
+  ],
+  "p": [
+   "bank",
+   "coin",
+   "creditcard",
+   "fees",
+   "~fee",
+   "calendar"
+  ]
+ },
+ {
+  "t": "Tax",
+  "c": [
+   "money"
+  ],
+  "p": [
+   "fees",
+   "~fee",
+   "bank",
+   "law",
+   "bill"
+  ]
+ },
+ {
+  "t": "Passport",
+  "c": [
+   "money"
+  ],
+  "p": [
+   "passport",
+   "idcard"
+  ]
+ },
+ {
+  "t": "Paisa",
+  "c": [
+   "money",
+   "other"
+  ],
+  "p": [
+   "cash",
+   "coin",
+   "other",
+   "paid",
+   "~any",
+   "memo"
+  ]
+ },
+ {
+  "t": "Passport photo print for admission form",
+  "c": [
+   "education",
+   "shopping",
+   "money"
+  ],
+  "p": [
+   "camera",
+   "print",
+   "folder",
+   "school",
+   "idcard",
+   "clipboard"
+  ]
+ },
+ {
+  "t": "Undated Planner - June shop",
+  "c": [
+   "education",
+   "shopping"
+  ],
+  "p": [
+   "notebook",
+   "calendar",
+   "book",
+   "~study"
+  ]
+ },
+ {
+  "t": "Study materials",
+  "c": [
+   "education"
+  ],
+  "p": [
+   "books",
+   "~study",
+   "notebook",
+   "folder",
+   "book",
+   "print"
+  ]
+ },
+ {
+  "t": "A4 sheets",
+  "c": [
+   "education"
+  ],
+  "p": [
+   "print",
+   "notebook",
+   "memo",
+   "folder",
+   "pencil",
+   "~study"
+  ]
+ },
+ {
+  "t": "Sperical note book",
+  "c": [
+   "education"
+  ],
+  "p": [
+   "notebook",
+   "book",
+   "~study"
+  ]
+ },
+ {
+  "t": "Potty seat",
+  "c": [
+   "family",
+   "home"
+  ],
+  "p": [
+   "toilet",
+   "baby",
+   "~kids"
+  ]
+ },
+ {
+  "t": "Hamleys",
+  "c": [
+   "family",
+   "shopping",
+   "gifts"
+  ],
+  "p": [
+   "teddy",
+   "~kids",
+   "gift",
+   "~gift",
+   "~shop"
+  ]
+ },
+ {
+  "t": "First cry",
+  "c": [
+   "family",
+   "shopping"
+  ],
+  "p": [
+   "baby",
+   "babybottle",
+   "pram",
+   "teddy",
+   "~kids",
+   "~shop"
+  ]
+ },
+ {
+  "t": "Shirdi",
+  "c": [
+   "stay",
+   "gifts",
+   "transport"
+  ],
+  "p": [
+   "temple",
+   "trip",
+   "~travel",
+   "pray"
+  ]
+ },
+ {
+  "t": "Hotel booking Pondicherry",
+  "c": [
+   "stay"
+  ],
+  "p": [
+   "hotel",
+   "~stay",
+   "beach",
+   "trip"
+  ]
+ },
+ {
+  "t": "Luggage Storage",
+  "c": [
+   "stay",
+   "transport"
+  ],
+  "p": [
+   "trip",
+   "lock",
+   "key",
+   "backpack",
+   "~travel"
+  ]
+ }
+]

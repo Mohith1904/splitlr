@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and older. Keeps what the app saved on the phone and its
+     settings; everything synced through Firebase comes back by signing in. -->
+<full-backup-content>
+    <include domain="file" path="splitlr.db" />
+    <include domain="sharedpref" path="FlutterSharedPreferences.xml" />
+</full-backup-content>

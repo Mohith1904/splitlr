@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="canvas">#EDEDED</color>
+    <!-- The app's own brown, behind its icon and while it starts, and the logo on it. -->
+    <color name="icon_background">#54453A</color>
+    <color name="mark">#F5F1ED</color>
+</resources>
