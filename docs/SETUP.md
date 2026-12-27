@@ -91,8 +91,10 @@ A small service on Cloudflare's free plan tells the others in a group when
 something changes. Without it, they see changes when they open the app.
 
 **Make a key for it.** Open <https://shell.cloud.google.com> with the same Google
-account and run these. The key can read the database and send notifications, and
-nothing else.
+account and run these. The service uses it to read the database and to send
+notifications. **Whoever has the key file can read everything in the database and
+[sign in as anybody](https://firebase.google.com/docs/auth/admin/create-custom-tokens)**,
+so treat it like the key to the whole app.
 
 ```bash
 gcloud config set project your-project-id
@@ -142,8 +144,7 @@ The last command prints an address ending in `.workers.dev`. Put it in
 
 ## 7. Let GitHub publish every update (optional)
 
-With the code in a private GitHub repository, nobody has to build or deploy by hand any
-more. `.github/workflows/splitlr.yml` tests every change. What reaches the branch `main`
+With the code on GitHub, nobody has to build or deploy by hand any more. `.github/workflows/splitlr.yml` tests every change. What reaches the branch `main`
 then goes live by itself:
 
 - the security rules and the website, on Firebase
@@ -170,8 +171,9 @@ Then it sends the code. Git asks for a password: that's an access token from
 repository, with **Contents** and **Workflows** set to **Read and write**. Your Mac
 remembers it.
 
-Run the same command for every new version. It makes a pull request then, which is tested
-first and goes live when you merge it.
+For a new version that came as a zip, run the same command again. It makes a pull request
+then, which is tested first and goes live when you merge it. It sends the whole folder, so
+use it only where the newest code is.
 
 If you'd like a message on the phone for each new version, open **Settings > Secrets and
 variables > Actions > Variables** in the repository and add one called `TESTERS`, with your

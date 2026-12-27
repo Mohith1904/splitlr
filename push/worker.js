@@ -54,6 +54,9 @@ async function handle(request, env) {
 
   let group, messageFor, tag;
   if (hello) {
+    // The rest of this is read as the service itself, so first Firestore has to say that
+    // this sign-in is genuine.
+    await db.get(`users/${me}`, signIn);
     // Someone who signed in with the number of a friend who waits for them. The rules only
     // let that be written if both are true, and only once.
     const card = await db.get(`users/${hello}/hellos/${me}`, await asApp());
@@ -203,7 +206,7 @@ export function show(minor, code) {
 
 // ---- Google ----------------------------------------------------------------
 
-/** Who a sign-in belongs to. Firestore checks that it's genuine when it's used. */
+/** Who a sign-in belongs to. It isn't checked here: Firestore does that when it's used for reading. */
 function uidIn(header) {
   try {
     const part = header.split('.')[1].replaceAll('-', '+').replaceAll('_', '/');

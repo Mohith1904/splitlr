@@ -29,7 +29,7 @@ friends, connect it to a free Firebase project: [docs/SETUP.md](docs/SETUP.md).
   ([NPCI's UPI circular of 18 September 2026](https://www.npci.org.in/uploads/UPI_Consolidated_Circular_f9c023a0ef.pdf), 7.9).
   When you're back, Splitlr asks whether it went through and records it.
 - **Found by number.** After signing in, everyone is asked for their mobile number and UPI
-  ID once. If you added a friend with their number, you're asked "Is this your Vivek?" when
+  ID once. If you added a friend with their number, you're asked "Is this your Rohan?" when
   they join. One tap, and every bill you share is on their side too, whether you added it
   before or after. The question stands in for a code by SMS, which costs money: anyone can
   type a number, but only you know whether it's them. See "Finding friends by number".

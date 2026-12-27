@@ -23,6 +23,8 @@ globalThis.fetch = async (input, init = {}) => {
   if (url.startsWith('https://firestore.googleapis.com/')) {
     const headers = { ...init.headers };
     if (headers.authorization === 'Bearer the-app') headers.authorization = 'Bearer owner';
+    // The local Firestore believes every sign-in. The real one doesn't.
+    if (headers.authorization.endsWith('.forged')) return Response.json({ error: { status: 'UNAUTHENTICATED' } }, { status: 401 });
     return real(url.replace('https://firestore.googleapis.com', 'http://127.0.0.1:8080'), { ...init, headers });
   }
   if (url === 'https://oauth2.googleapis.com/token') {
@@ -170,21 +172,33 @@ test('asking to join tells everyone in the group', async () => {
 });
 
 test('someone who joined with a number is announced to who waits for them, and to nobody else', async () => {
-  const card = { name: 'Vivek K', photoUrl: null, phoneKey: '1'.repeat(64), updatedAt: new Date() };
-  assert.equal((await post('vivek', { hello: 'ravi' })).status, 403);
+  const card = { name: 'Rohan K', photoUrl: null, phoneKey: '1'.repeat(64), updatedAt: new Date() };
+  await put('users/rohan', { name: 'Rohan K', updatedAt: new Date() });
+  assert.equal((await post('rohan', { hello: 'ravi' })).status, 403);
   assert.equal(sent.length, 0);
-  await put('users/ravi/hellos/vivek', card);
-  assert.equal((await post('vivek', { hello: 'ravi' })).status, 200);
+  await put('users/ravi/hellos/rohan', card);
+  assert.equal((await post('rohan', { hello: 'ravi' })).status, 200);
   assert.deepEqual([...new Set(sent.map((m) => m.fid))].every((f) => f.startsWith('ravi')), true);
-  assert.equal(sent[0].notification.title, 'Vivek K joined Splitlr');
+  assert.equal(sent[0].notification.title, 'Rohan K joined Splitlr');
   assert.equal(sent[0].data.path, '/activity');
   // Not again once it was answered, nor much later.
-  await put('users/ravi/hellos/vivek', { ...card, no: true });
-  assert.equal((await post('vivek', { hello: 'ravi' })).status, 400);
-  await put('users/ravi/hellos/vivek', { ...card, updatedAt: new Date(Date.now() - 3 * 24 * 3600e3) });
-  assert.equal((await post('vivek', { hello: 'ravi' })).status, 400);
+  await put('users/ravi/hellos/rohan', { ...card, no: true });
+  assert.equal((await post('rohan', { hello: 'ravi' })).status, 400);
+  await put('users/ravi/hellos/rohan', { ...card, updatedAt: new Date(Date.now() - 3 * 24 * 3600e3) });
+  assert.equal((await post('rohan', { hello: 'ravi' })).status, 400);
   // The answer is told like any other change.
   assert.equal((await post('stranger', { hello: 'ravi' })).status, 403);
+});
+
+test('nobody can say hello with a sign-in they made up', async () => {
+  await put('users/rohan', { name: 'Rohan K', updatedAt: new Date() });
+  await put('users/ravi/hellos/rohan', { name: 'Rohan K', photoUrl: null, phoneKey: '1'.repeat(64), updatedAt: new Date() });
+  const res = await worker.fetch(new Request('https://push.test/', {
+    method: 'POST', headers: { authorization: `${signIn('rohan')}forged` }, body: JSON.stringify({ hello: 'ravi' }),
+  }), env);
+  assert.equal(res.status, 401);
+  assert.equal(sent.length, 0);
+  assert.equal((await post('rohan', { hello: 'ravi' })).status, 200);
 });
 
 test('a phone without the app any more is skipped', async () => {

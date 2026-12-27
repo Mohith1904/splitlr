@@ -10,7 +10,7 @@ stands for.
 | `lists/*.json` | The words. Each points to a picture or a mix, with a weight: 3 settles it alone, 2 usually, 1 is only a hint. A third value puts it in another category than the picture's own. |
 | `lists/tricky-phrases.json` | Words that mean something else together, such as pet hospital. Its single words only fill gaps. |
 | `lists/fixes.json` | Corrections. It is read last, so it wins. `null` takes a word out. |
-| `exam/*.json` | Bill titles with the answers people would accept, written by others who never saw the lists. |
+| `exam/*.json` | Bill titles with the answers people would accept, written by others who never saw the lists. Those in `real.json` are from public lists of shared expenses, with people's names changed. |
 | `build.py` | Packs the lists into `lib/core/words.g.dart`. |
 | `measure.dart` | Takes the exam. |
 

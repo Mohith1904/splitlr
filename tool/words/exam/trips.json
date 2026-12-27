@@ -243,7 +243,7 @@
 {"t": "reached late so ordered dominos", "c": ["food"], "p": ["pizza", "takeout"]},
 {"t": "Extra luggage at spicejet counter, 7 kg over", "c": ["transport"], "p": ["flight", "trip", "takeoff", "spent", "backpack", "fees"]},
 {"t": "Day 3 - breakfast, lunch, cab", "c": ["food", "transport"], "p": ["~meal", "~morning", "cab", "car", "flatbread", "drumstick", "skewers", "pizza", "burger", "sandwich", "roll", "spaghetti", "suv", "wrap"]},
-{"t": "Dinner day 1 (Vivek paid)", "c": ["food"], "p": ["~meal", "flatbread", "drumstick", "skewers", "pizza", "burger", "sandwich", "roll", "spaghetti", "wrap"]},
+{"t": "Dinner day 1 (Rohan paid)", "c": ["food"], "p": ["~meal", "flatbread", "drumstick", "skewers", "pizza", "burger", "sandwich", "roll", "spaghetti", "wrap"]},
 {"t": "Snacks for the bus", "c": ["food"], "p": ["~snack", "cookie", "nuts", "chocolate", "soda", "~sip", "candy", "movie"]},
 {"t": "lunch n beers 26 dec", "c": ["food"], "p": ["~meal", "flatbread", "drumstick", "skewers", "pizza", "burger", "sandwich", "roll", "spaghetti", "beer", "cheers", "wrap"]},
 {"t": "Hotel day 3", "c": ["stay"], "p": ["hotel", "~stay", "trip"]},

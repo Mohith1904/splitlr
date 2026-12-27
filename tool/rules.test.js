@@ -466,28 +466,28 @@ const hello = (from, to, over = {}) =>
   setDoc(doc(as(from), `users/${to}/hellos/${from}`), { name: from, photoUrl: PHOTO, phoneKey: CODE, updatedAt: now(), ...over });
 
 test('you can give one number, and only for yourself', async () => {
-  await yes(claim('vivek'));
-  await yes(claim('vivek', CODE, { photoUrl: null }));
-  await no(claim('vivek', CODE, { photoUrl: 'https://example.com/who-looks.png' }));
-  await no(claim('vivek', CODE, { photoUrl: 'https://example.com/a.googleusercontent.com/x' }));
-  await no(claim('vivek', CODE, { name: 'x'.repeat(101) }));
-  await no(claim('vivek', CODE, { phone: '+919876543210' }));
-  const db = as('vivek');
+  await yes(claim('rohan'));
+  await yes(claim('rohan', CODE, { photoUrl: null }));
+  await no(claim('rohan', CODE, { photoUrl: 'https://example.com/who-looks.png' }));
+  await no(claim('rohan', CODE, { photoUrl: 'https://example.com/a.googleusercontent.com/x' }));
+  await no(claim('rohan', CODE, { name: 'x'.repeat(101) }));
+  await no(claim('rohan', CODE, { phone: '+919876543210' }));
+  const db = as('rohan');
   // A second one, while the profile says the first.
-  await no(setDoc(doc(db, `numbers/${OTHER}/owners/vivek`), { name: 'Vivek', updatedAt: now() }));
+  await no(setDoc(doc(db, `numbers/${OTHER}/owners/rohan`), { name: 'Rohan', updatedAt: now() }));
   await no(setDoc(doc(db, `numbers/${CODE}/owners/ravi`), { name: 'Ravi', updatedAt: now() }));
-  await no(setDoc(doc(nobody(), `numbers/${CODE}/owners/vivek`), { name: 'Vivek', updatedAt: now() }));
+  await no(setDoc(doc(nobody(), `numbers/${CODE}/owners/rohan`), { name: 'Rohan', updatedAt: now() }));
   // Moving to a new number takes the old one along.
   const b = writeBatch(db);
-  b.delete(doc(db, `numbers/${CODE}/owners/vivek`));
-  b.update(doc(db, 'users/vivek'), { phoneKey: OTHER, updatedAt: now() });
-  b.set(doc(db, `numbers/${OTHER}/owners/vivek`), { name: 'Vivek', photoUrl: null, updatedAt: now() });
+  b.delete(doc(db, `numbers/${CODE}/owners/rohan`));
+  b.update(doc(db, 'users/rohan'), { phoneKey: OTHER, updatedAt: now() });
+  b.set(doc(db, `numbers/${OTHER}/owners/rohan`), { name: 'Rohan', photoUrl: null, updatedAt: now() });
   await yes(b.commit());
-  await no(deleteDoc(doc(as('asha'), `numbers/${OTHER}/owners/vivek`)));
+  await no(deleteDoc(doc(as('asha'), `numbers/${OTHER}/owners/rohan`)));
 });
 
 test('someone is found by their number, and never without it', async () => {
-  await claim('vivek');
+  await claim('rohan');
   await yes(getDocs(collection(as('asha'), `numbers/${CODE}/owners`)));
   await no(getDocs(collection(nobody(), `numbers/${CODE}/owners`)));
   await no(getDocs(collection(as('asha'), 'numbers')));
@@ -499,77 +499,77 @@ test('someone is found by their number, and never without it', async () => {
 test('who waits for a number is seen only by whoever has it', async () => {
   await yes(wait('asha'));
   await no(setDoc(doc(as('asha'), `numbers/${CODE}/waiting/ravi`), { updatedAt: now() }));
-  await no(setDoc(doc(as('asha'), `numbers/${CODE}/waiting/asha`), { updatedAt: now(), name: 'Vivek owes me' }));
-  await no(getDocs(collection(as('vivek'), `numbers/${CODE}/waiting`)));
-  await claim('vivek');
-  assert.deepEqual((await yes(getDocs(collection(as('vivek'), `numbers/${CODE}/waiting`)))).docs.map((d) => d.id), ['asha']);
+  await no(setDoc(doc(as('asha'), `numbers/${CODE}/waiting/asha`), { updatedAt: now(), name: 'Rohan owes me' }));
+  await no(getDocs(collection(as('rohan'), `numbers/${CODE}/waiting`)));
+  await claim('rohan');
+  assert.deepEqual((await yes(getDocs(collection(as('rohan'), `numbers/${CODE}/waiting`)))).docs.map((d) => d.id), ['asha']);
   await no(getDocs(collection(as('stranger'), `numbers/${CODE}/waiting`)));
-  await no(deleteDoc(doc(as('vivek'), `numbers/${CODE}/waiting/asha`)));
+  await no(deleteDoc(doc(as('rohan'), `numbers/${CODE}/waiting/asha`)));
   await yes(deleteDoc(doc(as('asha'), `numbers/${CODE}/waiting/asha`)));
 });
 
 test('only someone with the number can say hello, only to who waits, and only once', async () => {
-  await no(hello('vivek', 'asha'));
-  await claim('vivek');
-  await no(hello('vivek', 'asha'));
+  await no(hello('rohan', 'asha'));
+  await claim('rohan');
+  await no(hello('rohan', 'asha'));
   await wait('asha');
   await no(hello('stranger', 'asha'));
-  await no(hello('vivek', 'asha', { phoneKey: OTHER }));
-  await no(hello('vivek', 'asha', { phoneKey: 'x/../y' }));
-  await no(hello('vivek', 'asha', { photoUrl: 'https://example.com/x.png' }));
-  await no(hello('vivek', 'asha', { no: false }));
-  await no(hello('vivek', 'ravi'));
-  await no(setDoc(doc(as('vivek'), 'users/asha/hellos/ravi'), { name: 'Ravi', phoneKey: CODE, updatedAt: now() }));
-  await yes(hello('vivek', 'asha'));
+  await no(hello('rohan', 'asha', { phoneKey: OTHER }));
+  await no(hello('rohan', 'asha', { phoneKey: 'x/../y' }));
+  await no(hello('rohan', 'asha', { photoUrl: 'https://example.com/x.png' }));
+  await no(hello('rohan', 'asha', { no: false }));
+  await no(hello('rohan', 'ravi'));
+  await no(setDoc(doc(as('rohan'), 'users/asha/hellos/ravi'), { name: 'Ravi', phoneKey: CODE, updatedAt: now() }));
+  await yes(hello('rohan', 'asha'));
   // The answer is not theirs to read, nor to change.
-  await yes(updateDoc(doc(as('asha'), 'users/asha/hellos/vivek'), { no: true, updatedAt: now() }));
-  await no(getDoc(doc(as('vivek'), 'users/asha/hellos/vivek')));
-  await no(hello('vivek', 'asha'));
-  await no(updateDoc(doc(as('vivek'), 'users/asha/hellos/vivek'), { no: false, updatedAt: now() }));
-  await no(deleteDoc(doc(as('vivek'), 'users/asha/hellos/vivek')));
+  await yes(updateDoc(doc(as('asha'), 'users/asha/hellos/rohan'), { no: true, updatedAt: now() }));
+  await no(getDoc(doc(as('rohan'), 'users/asha/hellos/rohan')));
+  await no(hello('rohan', 'asha'));
+  await no(updateDoc(doc(as('rohan'), 'users/asha/hellos/rohan'), { no: false, updatedAt: now() }));
+  await no(deleteDoc(doc(as('rohan'), 'users/asha/hellos/rohan')));
 });
 
 test('until you say it is them, a number opens nothing', async () => {
-  await claim('vivek');
+  await claim('rohan');
   await wait('asha');
-  await hello('vivek', 'asha');
-  const db = as('vivek');
+  await hello('rohan', 'asha');
+  const db = as('rohan');
   await no(getDoc(doc(db, 'users/asha')));
   await no(getDocs(collection(db, 'users/asha/people')));
   await no(getDoc(doc(db, 'groups/goa')));
   await no(getDocs(collection(db, 'groups/goa/entries')));
-  await no(updateDoc(doc(db, 'groups/goa'), { 'members.p.uid': 'vivek', uids: arrayUnion('vivek'), updatedAt: now() }));
+  await no(updateDoc(doc(db, 'groups/goa'), { 'members.p.uid': 'rohan', uids: arrayUnion('rohan'), updatedAt: now() }));
 });
 
 test('saying it is them opens all shared bills in one step, and it can be taken back', async () => {
-  await claim('vivek');
+  await claim('rohan');
   await wait('asha');
-  await hello('vivek', 'asha');
+  await hello('rohan', 'asha');
   const many = Array.from({ length: 24 }, (_, i) => `g${i}`);
   await setUp(async (db) => {
-    await setDoc(doc(db, 'users/asha/people/v'), { name: 'Vivek', waits: CODE, updatedAt: now() });
+    await setDoc(doc(db, 'users/asha/people/v'), { name: 'Rohan', waits: CODE, updatedAt: now() });
     for (const g of many) {
       await setDoc(doc(db, `groups/${g}`), group({
-        members: { a: { name: 'Asha', uid: 'asha' }, v: { name: 'Vivek', uid: null, contact: 'asha/v' } }, uids: ['asha'],
+        members: { a: { name: 'Asha', uid: 'asha' }, v: { name: 'Rohan', uid: null, contact: 'asha/v' } }, uids: ['asha'],
       }));
     }
   });
   const db = as('asha');
   const b = writeBatch(db);
-  b.update(doc(db, 'users/asha/people/v'), { uid: 'vivek', waits: null, updatedAt: now() });
+  b.update(doc(db, 'users/asha/people/v'), { uid: 'rohan', waits: null, updatedAt: now() });
   b.delete(doc(db, `numbers/${CODE}/waiting/asha`));
-  b.delete(doc(db, 'users/asha/hellos/vivek'));
+  b.delete(doc(db, 'users/asha/hellos/rohan'));
   for (const g of many) {
-    b.update(doc(db, `groups/${g}`), { 'members.v.uid': 'vivek', 'members.v.photoUrl': PHOTO, uids: arrayUnion('vivek'), updatedAt: now() });
+    b.update(doc(db, `groups/${g}`), { 'members.v.uid': 'rohan', 'members.v.photoUrl': PHOTO, uids: arrayUnion('rohan'), updatedAt: now() });
   }
   await yes(b.commit());
-  await yes(getDoc(doc(as('vivek'), 'groups/g7')));
+  await yes(getDoc(doc(as('rohan'), 'groups/g7')));
   const back = writeBatch(db);
   back.update(doc(db, 'users/asha/people/v'), { uid: null, updatedAt: now() });
-  back.set(doc(db, 'users/asha/hellos/vivek'), { name: 'Vivek', photoUrl: null, phoneKey: CODE, no: true, updatedAt: now() });
+  back.set(doc(db, 'users/asha/hellos/rohan'), { name: 'Rohan', photoUrl: null, phoneKey: CODE, no: true, updatedAt: now() });
   for (const g of many) {
-    back.update(doc(db, `groups/${g}`), { 'members.v.uid': null, 'members.v.photoUrl': null, uids: arrayRemove('vivek'), updatedAt: now() });
+    back.update(doc(db, `groups/${g}`), { 'members.v.uid': null, 'members.v.photoUrl': null, uids: arrayRemove('rohan'), updatedAt: now() });
   }
   await yes(back.commit());
-  await no(getDoc(doc(as('vivek'), 'groups/g7')));
+  await no(getDoc(doc(as('rohan'), 'groups/g7')));
 });

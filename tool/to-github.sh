@@ -118,6 +118,10 @@ if printf '%s\n' "$heads" | grep -q 'refs/heads/main$'; then
   git fetch -q "$remote" refs/heads/main
   before=$(git rev-parse FETCH_HEAD)
   if [ "$tree" = "$(git rev-parse "$before^{tree}")" ]; then say "GitHub has exactly this version already."; exit 0; fi
+  # The whole folder is sent, so an older one would take away what came since.
+  there=$(git show "$before:pubspec.yaml" 2>/dev/null | sed -n 's/^version: \([0-9.]*\).*/\1/p')
+  newest=$(printf '%s\n%s\n' "$there" "$version" | sort -t. -k1,1n -k2,2n -k3,3n | tail -1)
+  [ "$newest" = "$version" ] || stop "GitHub has Splitlr $there already, and this folder has the older $version. Nothing was sent."
   branch=splitlr-$version-$(date +%m%d%H%M)
   send "$(git commit-tree "$tree" -p "$before" -m "Splitlr $version")" "$branch"
   say "Sent. A page opens where you press \"Create pull request\" and then \"Merge pull request\".

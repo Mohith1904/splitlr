@@ -19,7 +19,7 @@ import 'package:splitlr/ui/kit.dart' show toast;
 import 'app.dart';
 import 'signin_test.dart' show FakeCloud;
 
-const asha = Me(uid: 'asha', name: 'Asha'), vivek = Me(uid: 'vivek', name: 'Vivek K');
+const asha = Me(uid: 'asha', name: 'Asha'), rohan = Me(uid: 'rohan', name: 'Rohan K');
 const number = '98765 43210';
 final key = numberKey('+919876543210');
 
@@ -32,12 +32,12 @@ void main() {
 
   Json? at(Map<String, Json> all, String path) => all[path];
 
-  /// Asha has added ₹200 for herself and Vivek, and noted something only she knows.
+  /// Asha has added ₹200 for herself and Rohan, and noted something only she knows.
   Future<(Person, Group)> scene(LocalStore store, {String? phone = number, bool shared = true}) async {
     final l = Ledger(store, asha);
     await l.ensureProfile();
     await l.editProfile(phone: '98000 00001');
-    final p = await l.addPerson('Vivek', phone: phone);
+    final p = await l.addPerson('Rohan', phone: phone);
     final g = await l.loadGroup(
       shared
           ? await l.directWith(p, const [])
@@ -66,8 +66,8 @@ void main() {
     return (p, g);
   }
 
-  /// Vivek signs in on his own phone and gives his number.
-  Future<Ledger> joins(LocalStore store, {Me who = vivek, String phone = number}) async {
+  /// Rohan signs in on his own phone and gives his number.
+  Future<Ledger> joins(LocalStore store, {Me who = rohan, String phone = number}) async {
     final first = Ledger(store, who);
     await first.ensureProfile();
     await first.editProfile(phone: phone);
@@ -98,19 +98,19 @@ void main() {
     expect(waiting!.map((d) => d.id), ['asha']);
     await tester.runAsync(() => his.greet('asha'));
     await settle(tester);
-    expect(find.text('Is this your Vivek?'), findsOne);
-    expect(find.text('Vivek K joined with that number'), findsOne);
+    expect(find.text('Is this your Rohan?'), findsOne);
+    expect(find.text('Rohan K joined with that number'), findsOne);
     await photograph(tester, 'knock');
     // Nothing is his yet.
     expect((await tester.runAsync(() => his.loadGroup(g.id)))!.uids, ['asha']);
 
     await tester.tap(find.text('Yes'));
     await settle(tester);
-    expect(find.text('Is this your Vivek?'), findsNothing);
-    expect(find.text('Vivek sees your shared bills now'), findsOne);
+    expect(find.text('Is this your Rohan?'), findsNothing);
+    expect(find.text('Rohan sees your shared bills now'), findsOne);
     final now = (await tester.runAsync(() => his.loadGroup(g.id)))!;
-    expect(now.uids, ['asha', 'vivek']);
-    expect(now.memberOf('vivek')!.name, 'Vivek');
+    expect(now.uids, ['asha', 'rohan']);
+    expect(now.memberOf('rohan')!.name, 'Rohan');
 
     // Nobody is waited for any more, and the personal debt went nowhere.
     await tester.pump(const Duration(seconds: 3));
@@ -119,11 +119,11 @@ void main() {
     expect(all.keys.where((k) => k.startsWith('numbers/') && k.contains('/waiting/')), isEmpty);
     expect(all.keys.where((k) => k.contains('/hellos/')), isEmpty);
     final person = Person.from(Doc(p.id, all['users/asha/people/${p.id}']!));
-    expect((person.uid, person.waits), ('vivek', null));
+    expect((person.uid, person.waits), ('rohan', null));
     for (final e in all.entries.where((e) => !e.key.startsWith('users/asha'))) {
       expect('${e.value}', isNot(contains('Bike')), reason: e.key);
       // His number is in his own profile and nowhere else.
-      if (e.key != 'users/vivek') expect('${e.value}', isNot(contains('98765')), reason: e.key);
+      if (e.key != 'users/rohan') expect('${e.value}', isNot(contains('98765')), reason: e.key);
     }
     await closeApp(tester);
   });
@@ -133,10 +133,10 @@ void main() {
     final (p, g) = (await tester.runAsync(() => scene(store)))!;
     final hers = Ledger(store, asha);
     await tester.runAsync(() => hers.waitFor(p, key));
-    // Vivek signs in for the first time.
+    // Rohan signs in for the first time.
     await openApp(
       tester,
-      cloud: FakeCloud(() async => vivek, store: store),
+      cloud: FakeCloud(() async => rohan, store: store),
       settings: {'guestName': ''}..remove('guestName'),
     );
     final app = ProviderScope.containerOf(tester.element(find.byType(SplitlrApp)));
@@ -148,7 +148,7 @@ void main() {
     await photograph(tester, 'waited for');
 
     final asked = (await tester.runAsync(() => store.readAll('users/asha/hellos')))!.map(Hello.from).single;
-    expect((asked.uid, asked.name, asked.phoneKey), ('vivek', 'Vivek K', key));
+    expect((asked.uid, asked.name, asked.phoneKey), ('rohan', 'Rohan K', key));
     final person = Person.from((await tester.runAsync(() async => (await store.read('users/asha/people/${p.id}'))!))!);
     await tester.runAsync(() async => hers.connect(person, asked, groups: [await hers.loadGroup(g.id)]));
     await settle(tester, frames: 10);
@@ -197,27 +197,27 @@ void main() {
     await settle(tester);
     await tester.pump(const Duration(seconds: 3));
     await settle(tester, frames: 10);
-    expect(find.text('Is this your Vivek?'), findsOne);
+    expect(find.text('Is this your Rohan?'), findsOne);
 
     // Saying no is remembered, and he is still waited for.
     await tester.tap(find.text('No'));
     await settle(tester);
-    expect(find.text('Is this your Vivek?'), findsNothing);
+    expect(find.text('Is this your Rohan?'), findsNothing);
     await tester.runAsync(() => app.read(ledgerProvider).waitFor(app.read(personProvider(p.id))!, key));
     await settle(tester);
-    expect(find.text('Is this your Vivek?'), findsNothing);
+    expect(find.text('Is this your Rohan?'), findsNothing);
     final all = (await tester.runAsync(store.everything))!;
     expect(all.keys, contains('numbers/$key/waiting/asha'));
     // Until the one who really has it signs in.
     final real = (await tester.runAsync(
       () => joins(
         store,
-        who: const Me(uid: 'v2', name: 'Vivek Rao'),
+        who: const Me(uid: 'v2', name: 'Rohan Rao'),
       ),
     ))!;
     await tester.runAsync(() => real.greet('asha'));
     await settle(tester);
-    expect(find.text('Vivek Rao joined with that number'), findsOne);
+    expect(find.text('Rohan Rao joined with that number'), findsOne);
     await closeApp(tester);
   });
 
@@ -231,7 +231,7 @@ void main() {
         kind: GroupKind.trip,
         currency: 'INR',
         members: [
-          NewMember('Vivek', person: p),
+          NewMember('Rohan', person: p),
           const NewMember('Meena'),
         ],
       ),
@@ -248,7 +248,7 @@ void main() {
     await tester.tap(find.text('Yes'));
     await settle(tester);
     for (final id in [g.id, trip!]) {
-      expect((await tester.runAsync(() => his.loadGroup(id)))!.uids, contains('vivek'), reason: id);
+      expect((await tester.runAsync(() => his.loadGroup(id)))!.uids, contains('rohan'), reason: id);
     }
 
     final app = ProviderScope.containerOf(tester.element(find.byType(SplitlrApp)));
@@ -260,8 +260,8 @@ void main() {
     await settle(tester, frames: 10);
     for (final id in [g.id, trip]) {
       final now = (await tester.runAsync(() => his.loadGroup(id)))!;
-      expect(now.uids, isNot(contains('vivek')), reason: id);
-      expect(now.members.values.map((m) => m.name), contains('Vivek'));
+      expect(now.uids, isNot(contains('rohan')), reason: id);
+      expect(now.members.values.map((m) => m.name), contains('Rohan'));
     }
     // And they don't come straight back.
     expect(find.textContaining('Is this your'), findsNothing);
@@ -272,7 +272,7 @@ void main() {
     final store = await together(tester);
     await openApp(
       tester,
-      cloud: FakeCloud(() async => vivek, store: store),
+      cloud: FakeCloud(() async => rohan, store: store),
       settings: const {'nobody': true},
     );
     final app = ProviderScope.containerOf(tester.element(find.byType(SplitlrApp)));
@@ -292,19 +292,19 @@ void main() {
     await settle(tester);
     expect(find.text('Enter 10 digits. From abroad, start with +'), findsOne);
     await tester.enterText(find.byType(EditableText).first, number);
-    await tester.enterText(find.byType(EditableText).last, 'vivek@okbank');
+    await tester.enterText(find.byType(EditableText).last, 'rohan@okbank');
     await tester.tap(find.text('Continue'));
     await settle(tester, frames: 10);
     expect(find.text("What's your number?"), findsNothing);
     final profile = app.read(profileProvider).value!;
-    expect((profile.phone, profile.upiId, profile.phoneKey), ('+919876543210', 'vivek@okbank', key));
+    expect((profile.phone, profile.upiId, profile.phoneKey), ('+919876543210', 'rohan@okbank', key));
     expect(find.text('98765 43210'), findsOne);
 
     // On another phone it's known already.
     await closeApp(tester);
     await openApp(
       tester,
-      cloud: FakeCloud(() async => vivek, store: store),
+      cloud: FakeCloud(() async => rohan, store: store),
       settings: const {'nobody': true},
     );
     final again = ProviderScope.containerOf(tester.element(find.byType(SplitlrApp)));
@@ -316,10 +316,10 @@ void main() {
   testWidgets('without a number there is a note on Home, until you would rather not', (tester) async {
     final semantics = tester.ensureSemantics();
     final store = await together(tester);
-    await tester.runAsync(() => Ledger(store, vivek).ensureProfile());
+    await tester.runAsync(() => Ledger(store, rohan).ensureProfile());
     await openApp(
       tester,
-      cloud: FakeCloud(() async => vivek, current: vivek, store: store),
+      cloud: FakeCloud(() async => rohan, current: rohan, store: store),
     );
     expect(find.text('Add your number'), findsOne);
     await photograph(tester, 'nudge');
@@ -337,24 +337,24 @@ void main() {
   test('the message to a friend says what it is about, and never anything personal', () {
     const link = 'https://splitlr.example/join/g/t';
     expect(
-      inviteText(name: 'Vivek Rao', link: link, amount: 10000, reason: 'Dinner'),
-      'Hi Vivek, I added ₹100 for dinner on Splitlr, which is your part. You can see it here: $link',
+      inviteText(name: 'Rohan Rao', link: link, amount: 10000, reason: 'Dinner'),
+      'Hi Rohan, I added ₹100 for dinner on Splitlr, which is your part. You can see it here: $link',
     );
     expect(
-      inviteText(name: 'Vivek', link: link, amount: -25050),
-      'Hi Vivek, I owe you ₹250.50. I keep it on Splitlr, and you can see it here: $link',
+      inviteText(name: 'Rohan', link: link, amount: -25050),
+      'Hi Rohan, I owe you ₹250.50. I keep it on Splitlr, and you can see it here: $link',
     );
     expect(
-      inviteText(name: 'Vivek', link: link),
-      'Hi Vivek, I keep what we share on Splitlr. You can see it here: $link',
+      inviteText(name: 'Rohan', link: link),
+      'Hi Rohan, I keep what we share on Splitlr. You can see it here: $link',
     );
     expect(
-      inviteText(name: 'Vivek', link: link, group: 'Goa trip'),
-      'Hi Vivek, I added you to Goa trip on Splitlr. Here you can see the bills and your part: $link',
+      inviteText(name: 'Rohan', link: link, group: 'Goa trip'),
+      'Hi Rohan, I added you to Goa trip on Splitlr. Here you can see the bills and your part: $link',
     );
     expect(
-      reminderText(name: 'Vivek', amount: 10000, currency: 'INR', reason: 'Dinner', link: link),
-      'Hi Vivek, a small reminder about the ₹100 for dinner. Thank you!\n\nYou can see it here: $link',
+      reminderText(name: 'Rohan', amount: 10000, currency: 'INR', reason: 'Dinner', link: link),
+      'Hi Rohan, a small reminder about the ₹100 for dinner. Thank you!\n\nYou can see it here: $link',
     );
   });
 
@@ -392,17 +392,17 @@ void main() {
     final store = await together(tester);
     final l = Ledger(store, asha);
     await tester.runAsync(l.ensureProfile);
-    final p = (await tester.runAsync(() => l.addPerson('Vivek')))!;
+    final p = (await tester.runAsync(() => l.addPerson('Rohan')))!;
     await openApp(
       tester,
       cloud: FakeCloud(() async => asha, current: asha, store: store),
     );
     await tester.tap(find.text('Friends'));
     await settle(tester);
-    await tester.tap(find.text('Vivek'));
+    await tester.tap(find.text('Rohan'));
     await settle(tester);
     expect(find.text('They paid'), findsNothing);
-    toast('Dinner added', action: 'Tell Vivek', onAction: () {});
+    toast('Dinner added', action: 'Tell Rohan', onAction: () {});
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     await tester.runAsync(() async {
@@ -425,7 +425,7 @@ void main() {
     });
     await settle(tester, frames: 8);
     expect(find.text('They paid'), findsOne);
-    expect(find.text('Tell Vivek'), findsOne);
+    expect(find.text('Tell Rohan'), findsOne);
     await closeApp(tester);
   });
 
@@ -433,7 +433,7 @@ void main() {
     final store = await together(tester);
     final l = Ledger(store, asha);
     await tester.runAsync(l.ensureProfile);
-    await tester.runAsync(() => l.addPerson('Vivek', phone: number));
+    await tester.runAsync(() => l.addPerson('Rohan', phone: number));
     await openApp(
       tester,
       cloud: FakeCloud(() async => asha, current: asha, store: store),
@@ -441,7 +441,7 @@ void main() {
     Future<void> bill(String title) async {
       await tester.tap(find.text('Friends'));
       await settle(tester);
-      await tester.tap(find.text('Vivek'));
+      await tester.tap(find.text('Rohan'));
       await settle(tester);
       await tester.tap(find.text('Add a bill'));
       await settle(tester);
@@ -455,17 +455,17 @@ void main() {
     await bill('Dinner');
     expect(find.text('Dinner added'), findsOne);
     await photograph(tester, 'tell');
-    await tester.tap(find.text('Tell Vivek'));
+    await tester.tap(find.text('Tell Rohan'));
     await settle(tester, frames: 10);
-    expect(find.text('Invite Vivek'), findsOne);
+    expect(find.text('Invite Rohan'), findsOne);
     final text = tester.widget<EditableText>(find.byType(EditableText).last).controller.text;
-    expect(text, startsWith('Hi Vivek, I added ₹100 for dinner on Splitlr'));
+    expect(text, startsWith('Hi Rohan, I added ₹100 for dinner on Splitlr'));
     expect(text, contains('/join/'));
     await photograph(tester, 'message');
 
     // Whoever opens it is let in without a question, and into everything.
     final [_, gid, token] = RegExp(r'/join/([A-Za-z0-9-]+)/([A-Za-z0-9]+)').firstMatch(text)!.groups([0, 1, 2]);
-    final his = Ledger(store, vivek);
+    final his = Ledger(store, rohan);
     await tester.runAsync(his.ensureProfile);
     final g = (await tester.runAsync(() => his.openInvite(gid!, token!)))!;
     await tester.runAsync(() => his.takeSeat(g, token!, as: g.members.values.singleWhere((m) => !m.joined).id));
