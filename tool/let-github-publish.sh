@@ -2,6 +2,10 @@ bash <<'END'
 # Lets one GitHub repository publish to one Firebase project. No password is made: Google
 # recognises the repository itself, and only its branch main. It can't read the database.
 P=your-project-id R=your-name/your-repository A=github-deploy@$P.iam.gserviceaccount.com
+# GitHub ignores capital letters in a name, Google doesn't: take it the way GitHub writes it.
+ask() { curl -fsS -m 15 https://api.github.com/$1 2>/dev/null | grep -o "\"$2\": *\"[^\"]*\"" | head -1 | cut -d'"' -f4; }
+W=$(ask repos/$R full_name); [ "$W" ] || W=$(ask users/${R%/*} login)/${R#*/}
+[ "${W%/*}" ] && R=$W
 gcloud config set project $P -q
 gcloud services enable iam.googleapis.com iamcredentials.googleapis.com sts.googleapis.com cloudresourcemanager.googleapis.com firebasehosting.googleapis.com firebaserules.googleapis.com firebaseappdistribution.googleapis.com
 gcloud iam service-accounts describe $A >/dev/null 2>&1 || gcloud iam service-accounts create github-deploy --display-name="Publishes Splitlr from GitHub"

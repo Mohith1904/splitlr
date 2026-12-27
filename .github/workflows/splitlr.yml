@@ -29,6 +29,10 @@ jobs:
         run: |
           dart format -l 120 --output=none --set-exit-if-changed lib test
           dart analyze --fatal-infos lib test
+      - name: Names that a Mac can tell apart
+        run: |
+          same=$(git ls-files | tr '[:upper:]' '[:lower:]' | sort | uniq -d)
+          [ -z "$same" ] || { echo "::error::Only capital letters tell these files apart, so on a Mac one replaces the other: $same"; exit 1; }
       - name: Tests
         run: flutter test --no-pub --reporter=failures-only
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0

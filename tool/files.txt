@@ -619,12 +619,6 @@ landing/fonts/text-500.woff2
 landing/fonts/text-600.woff2
 landing/fonts/text-700.woff2
 landing/fonts/wide-600.woff2
-landing/img/B-bill.webp
-landing/img/B-cake.webp
-landing/img/B-clapper.webp
-landing/img/B-cricket.webp
-landing/img/B-gift.webp
-landing/img/B-petrol.webp
 landing/img/Dev-32.webp
 landing/img/Dev.webp
 landing/img/Dev_high-24.webp
@@ -679,6 +673,12 @@ landing/img/b-takeoff.webp
 landing/img/b-tea.webp
 landing/img/b-tent.webp
 landing/img/bags.webp
+landing/img/big-bill.webp
+landing/img/big-cake.webp
+landing/img/big-clapper.webp
+landing/img/big-cricket.webp
+landing/img/big-gift.webp
+landing/img/big-petrol.webp
 landing/img/boat0.webp
 landing/img/c-bell.webp
 landing/img/c-fingerprint.webp

@@ -47,7 +47,7 @@ const Typed = (() => {
     if (e <= 0 || kd === 'foot') return; const s = STANDS[kd];
     if (RIDE[kd]) World.onCoin(0, (kd === 'plane' ? 60 + Math.sin(T * 1.7) * 10 : 0) - 24 + (kd === 'boat' ? Math.sin(T * 1.7) * 7 - 26 : 0), () => { pic(World.RIDES[kd].pic, 0, 0, scale * e, { rot: kd === 'plane' ? Math.sin(T * 1.3) * .03 : World.tiltOf(kd, 0, T) }); });
     else if (kd === 'table') World.onCoin(0, -40, () => pic('table', 0, 0, scale * e));
-    else if (kd === 'icon') World.onCoin((Stage.tall && who.length > 3 ? 0 : shift(s[0])) / World.R, -16 + (Stage.tall && who.length > 3 ? 150 : 0) + (1 - Math.min(1, e)) ** 2 * 300, () => { const im = IMG['B-' + pc] || IMG['b-' + pc], z = 176 * Math.min(1, e); shade(6, 4, z * .46, z * .1, .3); if (im) g.drawImage(im, -z / 2, -z, z, z); });
+    else if (kd === 'icon') World.onCoin((Stage.tall && who.length > 3 ? 0 : shift(s[0])) / World.R, -16 + (Stage.tall && who.length > 3 ? 150 : 0) + (1 - Math.min(1, e)) ** 2 * 300, () => { const im = IMG['big-' + pc] || IMG['b-' + pc], z = 176 * Math.min(1, e); shade(6, 4, z * .46, z * .1, .3); if (im) g.drawImage(im, -z / 2, -z, z, z); });
     else World.onCoin(shift(s[0]) / World.R, -16, () => pic(kd, 0, 0, scale * s[2] * e));
   }
   let pc = '', pcWas = '';
@@ -57,7 +57,7 @@ const Typed = (() => {
   const field = $('#bill'), out = $('#bill-out'), form = $('#bill-form'), LINES = ['cab 860 with everyone', 'lunch 2640 with Priya and Dev', 'Meena paid 17200 for flights', 'boat 3000 for 4', 'rent 24000 with Ravi']; let demo = { on: true, i: 0, at: 0, next: .4 };
   function show(text, T, mine) {
     const b = readBill(text), no = !b.cost ? 'Add an amount, like “tea 60”.' : b.cost > 9999999 ? 'That’s a lot of tea. Try a smaller amount.' : b.stranger ? 'In this example your friends are Meena, Ravi, Priya and Dev.' : ''; if (no) { put($('#bill-hint'), no); out.classList.remove('in'); return; }
-    put($('#bill-hint'), b.count > 5 ? 'You are five here, so it’s split by five.' : ''); was = kind; whoWas = who; pcWas = pc; kind = b.kind || 'icon'; who = b.who.length ? b.who : ['You']; pc = b.pic; bill = b; t0 = T; billT = T + .55; loadPictures(b.kind ? [`b-${b.pic}`] : [`b-${b.pic}`, `B-${b.pic}`]);
+    put($('#bill-hint'), b.count > 5 ? 'You are five here, so it’s split by five.' : ''); was = kind; whoWas = who; pcWas = pc; kind = b.kind || 'icon'; who = b.who.length ? b.who : ['You']; pc = b.pic; bill = b; t0 = T; billT = T + .55; loadPictures(b.kind ? [`b-${b.pic}`] : [`b-${b.pic}`, `big-${b.pic}`]);
     const inn = who.includes(b.by) ? who.length : who.length + 1; out.innerHTML = `${picture(b.pic)}<span>${''}<b></b><small></small></span><strong>${rupees(b.cost)}</strong>`; $('b', out).textContent = b.what; $('small', out).textContent = `${b.by} paid, ${who.length === 1 ? 'for ' + (who[0] === 'You' ? 'you' : who[0]) : 'for ' + who.length}`; out.classList.remove('in'); void out.offsetWidth; out.classList.add('in'); if (mine) out.setAttribute('aria-live', 'polite');
   }
   const own = () => { if (demo.on) { demo.on = false; field.value = ''; field.placeholder = 'pizza 900 with Dev'; } };
