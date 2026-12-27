@@ -87,10 +87,10 @@ class _PhoneHome extends ConsumerWidget {
                     child: RequestCard(group: g, request: r),
                   ),
                 const NumberNews(),
-                const Padding(padding: EdgeInsets.fromLTRB(12, 16, 12, 12), child: Headline()),
                 if (isNew)
                   const _PhoneStart()
-                else
+                else ...[
+                  const Padding(padding: EdgeInsets.fromLTRB(12, 16, 12, 12), child: Headline()),
                   AnimatedSize(
                     duration: Motion.of(context, leaving: even),
                     curve: Motion.curve,
@@ -109,6 +109,7 @@ class _PhoneHome extends ConsumerWidget {
                       ),
                     ),
                   ),
+                ],
                 const _SignInNudge(),
                 if (bills.isNotEmpty) ...[
                   const SectionTitle('Latest bills'),
@@ -885,42 +886,54 @@ class _BillRow extends ConsumerWidget {
   }
 }
 
-/// What someone new can do on a phone, mostly in pictures.
+/// What someone new can do on a phone, mostly in pictures: get a group, and below that the
+/// first bill.
 class _PhoneStart extends ConsumerWidget {
   const _PhoneStart();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      const FirstBills(),
-      if (ref.watch(recentGroupsProvider).where((g) => !g.isDirect).take(2).toList() case final groups
-          when groups.isNotEmpty) ...[
-        SectionTitle(groups.length == 1 ? 'Your group' : 'Your groups'),
-        Row(
-          children: [
-            for (final (i, g) in groups.indexed) ...[
-              if (i > 0) const SizedBox(width: 10),
-              Expanded(child: SizedBox(height: 150, child: CoverCard(g))),
+  Widget build(BuildContext context, WidgetRef ref) {
+    final groups = ref.watch(recentGroupsProvider).where((g) => !g.isDirect).take(2).toList();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 16, 12, 12),
+          child: Semantics(
+            header: true,
+            child: Text(switch (groups.length) {
+              0 => 'Start with a group',
+              1 => 'Your group',
+              _ => 'Your groups',
+            }, style: Type.heading.copyWith(color: context.c.ink)),
+          ),
+        ),
+        if (groups.isEmpty)
+          const StartPhotos(height: 132)
+        else
+          Row(
+            children: [
+              for (final (i, g) in groups.indexed) ...[
+                if (i > 0) const SizedBox(width: 10),
+                Expanded(child: SizedBox(height: 150, child: CoverCard(g))),
+              ],
             ],
-          ],
-        ),
-      ] else ...[
-        const SectionTitle('Start with a group'),
-        const StartPhotos(height: 132),
+          ),
+        const SectionTitle('Add your first bill'),
+        const FirstBills(),
+        const SizedBox(height: 14),
+        Panel.rows([
+          RowTile(
+            leading: const BillPic.of('lock', size: 44),
+            title: 'Note a personal debt',
+            subtitle: 'Only you see it',
+            chevron: true,
+            onTap: () => context.push('/private/add'),
+          ),
+        ]),
       ],
-      const SizedBox(height: 14),
-      Panel.rows([
-        RowTile(
-          leading: const BillPic.of('lock', size: 44),
-          title: 'Note a personal debt',
-          subtitle: 'Only you see it',
-          chevron: true,
-          onTap: () => context.push('/private/add'),
-        ),
-      ]),
-    ],
-  );
+    );
+  }
 }
 
 /// What else someone new can do on the website, below the seat. The left side has the

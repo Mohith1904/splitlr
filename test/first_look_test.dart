@@ -88,6 +88,15 @@ void main() {
     });
   }
 
+  testWidgets('on a phone the ways to a group come before the first bill', (tester) async {
+    await openApp(tester, phone: phone);
+    double top(Finder what) => tester.getTopLeft(what).dy;
+    expect(top(find.text('Start with a group')), lessThan(top(find.byType(StartPhotos))));
+    expect(top(find.byType(StartPhotos)), lessThan(top(find.text('Add your first bill'))));
+    expect(top(find.text('Add your first bill')), lessThan(top(find.byType(FirstBills))));
+    await closeApp(tester);
+  });
+
   testWidgets('it all goes away with the first bill', (tester) async {
     await openApp(tester, demo: true);
     expect(find.byType(FirstBills), findsNothing);
