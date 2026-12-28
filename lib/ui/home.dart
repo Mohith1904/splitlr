@@ -147,16 +147,17 @@ class _PhonePicture extends ConsumerWidget {
         final w = box.maxWidth;
         final h = (w * 0.578).clamp(180.0, 300.0);
         final scale = h / 214;
-        // As much page after the name as there is before it.
-        final room = _inset + Wordmark.usualSize.width + _inset + _margin;
+        // As much page after the name as there is before it, measured at the middle of the name.
+        const high = 58.0, middle = 23.0;
+        final room = _inset + Wordmark.usualSize.width + _inset + _margin - (high / 2 - middle) * lean;
         return SizedBox(
           height: h,
           child: Stack(
             children: [
               Positioned.fill(
-                child: Notched(
-                  radius: 32,
-                  rooms: (_) => [(place: Rect.fromLTWH(0, 0, room, 58), start: 26, end: 26, inside: 28)],
+                child: CutPicture(
+                  room: Size(room, high),
+                  page: context.c.canvas,
                   child: ColoredBox(
                     color: SeatScene.wall,
                     child: Stack(
@@ -181,7 +182,7 @@ class _PhonePicture extends ConsumerWidget {
               const Positioned(
                 left: _inset,
                 top: 0,
-                height: 46,
+                height: 2 * middle,
                 child: Center(child: Wordmark()),
               ),
               Positioned(
@@ -639,12 +640,17 @@ class _SettleUpState extends State<_SettleUp> {
 
   @override
   Widget build(BuildContext context) => FilledButton(
-    style: FilledButton.styleFrom(minimumSize: const Size(178, 58), textStyle: Type.button.copyWith(fontSize: 17)),
+    // The arrow is what's behind the cut.
+    style: FilledButton.styleFrom(
+      minimumSize: const Size(178, 58),
+      padding: const EdgeInsets.fromLTRB(28, 0, 17, 0),
+      textStyle: Type.button.copyWith(fontSize: 17),
+    ),
     onHover: (on) => setState(() => _near = on),
     onPressed: widget.onPressed,
     child: Row(
       mainAxisSize: MainAxisSize.min,
-      children: [const Text('Settle up'), const SizedBox(width: 9), widget.arrow(_near, context.c.onInk)],
+      children: [const Text('Settle up'), const SizedBox(width: 32), widget.arrow(_near, context.c.onInk)],
     ),
   );
 }

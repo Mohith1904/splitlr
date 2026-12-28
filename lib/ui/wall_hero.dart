@@ -47,6 +47,7 @@ class WallHero extends ConsumerWidget {
   final Widget? corner;
 
   static final solid = FilledButton.styleFrom(
+    shape: const StadiumBorder(),
     backgroundColor: Colors.white,
     foregroundColor: const Color(0xFF141213),
     minimumSize: const Size(64, 50),

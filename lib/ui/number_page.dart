@@ -207,7 +207,7 @@ class KnockCard extends ConsumerWidget {
               const SizedBox(width: 10),
               Expanded(
                 child: FilledButton(
-                  style: FilledButton.styleFrom(minimumSize: const Size(64, 46)),
+                  style: beside.copyWith(minimumSize: const WidgetStatePropertyAll(Size(64, 46))),
                   onPressed: () => attempt(() async {
                     await ref
                         .read(ledgerProvider)

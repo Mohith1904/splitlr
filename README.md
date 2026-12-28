@@ -80,6 +80,11 @@ Hanken Grotesk on phones, Archivo on wide windows. A few rules keep it calm:
 
 - Most of a page is quiet grey and white. Warm brown is the second colour. Black is
   only for the thing to press, so there's one black button on most pages.
+- Everything is round. The cut that goes through the logo is the exception, and it's kept for
+  the one thing to press: the main button of a page, the message you can do something about,
+  and the picture beside the name on a phone. A button beside another one stays whole
+  (`lib/ui/cut.dart`). `test/cut_test.dart` and the walk through every page make sure that no
+  word gets near it.
 - Things move for 0.16 to 0.27 seconds, quick to start and soft to stop. They come
   out of what was pressed and go back into it, faster than they came.
 - Small touches say what happened: digits turn over one by one, a wrong PIN shakes, a

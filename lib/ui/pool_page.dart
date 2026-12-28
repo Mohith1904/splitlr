@@ -82,6 +82,7 @@ class PoolPage extends ConsumerWidget {
           children: [
             Expanded(
               child: FilledButton(
+                style: beside,
                 onPressed: () => context.push('/groups/$gid/settle?from=${book.meId}&to=$poolId'),
                 child: const Text('Add money'),
               ),

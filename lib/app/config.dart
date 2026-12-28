@@ -8,7 +8,7 @@ import 'package:flutter/foundation.dart';
 /// works, keeping everything on the device.
 abstract final class AppConfig {
   /// The same as in pubspec.yaml.
-  static const version = '1.6.2';
+  static const version = '1.6.3';
 
   static const _project = String.fromEnvironment('FIREBASE_PROJECT_ID');
   static const _sender = String.fromEnvironment('FIREBASE_SENDER_ID');

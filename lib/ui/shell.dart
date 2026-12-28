@@ -337,8 +337,9 @@ class _TopBar extends ConsumerWidget {
               FilledButton(
                 style: FilledButton.styleFrom(
                   minimumSize: const Size(64, 58),
-                  padding: const EdgeInsets.symmetric(horizontal: 28),
-                  // Black where it's the main thing to do, quiet beside a page's own button.
+                  // Black and cut where it's the main thing to do, quiet beside a page's own button.
+                  shape: main ? const CutPill() : const StadiumBorder(),
+                  padding: main ? CutPill.room(58, before: 28) : const EdgeInsets.symmetric(horizontal: 28),
                   backgroundColor: main ? c.ink : c.surface,
                   foregroundColor: main ? c.onInk : c.ink,
                 ),

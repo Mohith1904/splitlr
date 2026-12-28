@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'cut.dart';
 import 'highlight.dart';
 import 'motion.dart';
 
@@ -376,9 +377,9 @@ ThemeData buildTheme(Brightness brightness) {
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         minimumSize: const Size(64, 54),
-        padding: const EdgeInsets.symmetric(horizontal: 24),
+        padding: CutPill.room(54),
         textStyle: Type.button,
-        shape: const StadiumBorder(),
+        shape: const CutPill(),
         disabledBackgroundColor: p.sunken,
         disabledForegroundColor: p.faint,
       ),

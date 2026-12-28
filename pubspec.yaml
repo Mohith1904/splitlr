@@ -1,7 +1,7 @@
 name: splitlr
 description: Split expenses with friends, and keep a private record of who owes you.
 publish_to: none
-version: 1.6.2+11
+version: 1.6.3+12
 
 environment:
   sdk: ^3.14.4

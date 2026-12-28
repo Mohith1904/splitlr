@@ -222,7 +222,11 @@ class _AddFieldState extends ConsumerState<AddField> {
               ),
               const SizedBox(width: 8),
               FilledButton(
-                style: FilledButton.styleFrom(minimumSize: const Size(64, 44), textStyle: Type.button),
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size(64, 44),
+                  padding: CutPill.room(44, before: 20),
+                  textStyle: Type.button,
+                ),
                 onPressed: _go,
                 child: const Text('Add a bill'),
               ),

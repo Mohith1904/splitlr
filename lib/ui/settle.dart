@@ -399,7 +399,7 @@ class _SettlePageState extends ConsumerState<SettlePage> with Unsaved {
                       ),
                       const SizedBox(width: 10),
                       Expanded(
-                        child: FilledButton(onPressed: pay, child: const OneLine('Pay')),
+                        child: FilledButton(style: beside, onPressed: pay, child: const OneLine('Pay')),
                       ),
                     ],
                   ),

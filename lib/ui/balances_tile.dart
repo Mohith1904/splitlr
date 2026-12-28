@@ -807,6 +807,7 @@ class _Details extends ConsumerWidget {
     );
 
     final done = FilledButton.styleFrom(
+      shape: const StadiumBorder(),
       minimumSize: const Size(64, 48),
       padding: const EdgeInsets.symmetric(horizontal: 10),
       textStyle: Type.button.copyWith(fontSize: 15.5),

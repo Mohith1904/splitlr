@@ -804,6 +804,7 @@ lib/ui/bill_pictures.dart
 lib/ui/charts.dart
 lib/ui/contact_list.dart
 lib/ui/covers.dart
+lib/ui/cut.dart
 lib/ui/entry_row.dart
 lib/ui/expense_editor.dart
 lib/ui/expense_page.dart
@@ -867,6 +868,7 @@ splitlr.config.example.json
 test/amounts_test.dart
 test/app.dart
 test/contacts_test.dart
+test/cut_test.dart
 test/debt_test.dart
 test/demo_test.dart
 test/first_look_test.dart

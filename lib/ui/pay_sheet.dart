@@ -123,7 +123,11 @@ class _PaySheetState extends ConsumerState<_PaySheet> {
         ),
         const SizedBox(width: 10),
         Expanded(
-          child: FilledButton(onPressed: () => Navigator.pop(context, true), child: const OneLine('Yes, paid')),
+          child: FilledButton(
+            style: beside,
+            onPressed: () => Navigator.pop(context, true),
+            child: const OneLine('Yes, paid'),
+          ),
         ),
       ],
     ),

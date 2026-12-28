@@ -19,6 +19,7 @@ import '../core/money.dart';
 import '../core/problem.dart';
 import '../services/letter_picture.dart';
 import 'art.dart';
+import 'cut.dart';
 import 'highlight.dart';
 import 'icons.dart';
 import 'motion.dart';
@@ -31,6 +32,7 @@ export 'package:material_ui/material_ui.dart';
 
 export '../services/letter_picture.dart' show hasPhoto;
 export 'art.dart';
+export 'cut.dart';
 export 'highlight.dart';
 export 'icons.dart';
 export 'motion.dart';
@@ -1055,7 +1057,7 @@ Future<bool> confirm(
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(cancel)),
           FilledButton(
-            style: danger ? FilledButton.styleFrom(backgroundColor: ctx.c.orange) : null,
+            style: danger ? beside.copyWith(backgroundColor: WidgetStatePropertyAll(ctx.c.orange)) : beside,
             onPressed: () => Navigator.pop(ctx, true),
             child: Text(action),
           ),
@@ -1789,10 +1791,13 @@ class _TopToastState extends State<_TopToast> with SingleTickerProviderStateMixi
 /// Knows where the message at the bottom is. While one page turns into another
 /// it's on both for a moment, and then the newer one counts.
 class _ToastSpot extends StatefulWidget {
-  const _ToastSpot({required this.child});
+  const _ToastSpot({required this.child, this.around = const EdgeInsets.symmetric(horizontal: 16, vertical: 14)});
   final Widget child;
 
-  static final _shown = <State>[];
+  /// How far the message goes on around this.
+  final EdgeInsets around;
+
+  static final _shown = <State<_ToastSpot>>[];
 
   @override
   State<_ToastSpot> createState() => _ToastSpotState();
@@ -1820,7 +1825,7 @@ Rect? toastRect() {
   final box = _ToastSpot._shown.lastOrNull?.context.findRenderObject();
   if (box is! RenderBox || !box.hasSize || !box.attached) return null;
   final r = box.localToGlobal(Offset.zero) & box.size;
-  return Rect.fromLTRB(r.left - 16, r.top - 14, r.right + 16, r.bottom + 14);
+  return _ToastSpot._shown.last.widget.around.inflateRect(r);
 }
 
 /// How long a message stays: enough to notice it and to read it calmly.
@@ -1866,39 +1871,123 @@ void toast(String text, {String? action, VoidCallback? onAction, bool done = fal
       return width;
     }
 
-    final room = action == null ? 72 : 124 + wide(action, Type.button);
+    final room = action == null ? 72 : _CutMessage.room + wide(action, Type.button);
     final width = math.min(600, wide(text, Type.smallStrong) + room + (done ? 34 : 0));
     final window = MediaQuery.sizeOf(m.context).width;
     final right = math.max(32.0, (window - siteWidth) / 2 + 32);
     margin = EdgeInsets.fromLTRB(window - right - width, 5, right, 26);
   }
+  final words = Builder(
+    builder: (context) => Row(
+      children: [
+        if (done) ...[SuccessCheck(size: 22, color: context.c.onInk, tick: context.c.ink), const SizedBox(width: 12)],
+        Flexible(child: Text(text)),
+      ],
+    ),
+  );
   m
     ..hideCurrentSnackBar()
     ..showSnackBar(
-      SnackBar(
-        content: _ToastSpot(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: Builder(
-              builder: (context) => Row(
-                children: [
-                  if (done) ...[
-                    SuccessCheck(size: 22, color: context.c.onInk, tick: context.c.ink),
-                    const SizedBox(width: 12),
-                  ],
-                  Flexible(child: Text(text)),
-                ],
+      action == null
+          ? SnackBar(
+              content: _ToastSpot(
+                child: Padding(padding: const EdgeInsets.symmetric(horizontal: 8), child: words),
+              ),
+              duration: _toRead(text),
+              persist: false,
+              margin: margin,
+            )
+          : SnackBar(
+              content: _ToastSpot(
+                around: EdgeInsets.zero,
+                child: _CutMessage(words: words, action: action, onAction: onAction),
+              ),
+              // The two pieces are the message, so there's nothing around them.
+              padding: EdgeInsets.zero,
+              backgroundColor: Colors.transparent,
+              elevation: 0,
+              clipBehavior: Clip.none,
+              duration: const Duration(seconds: 7),
+              persist: false,
+              margin: margin,
+            ),
+      snackBarAnimationStyle: const AnimationStyle(duration: Motion.enter, reverseDuration: Motion.leave),
+    );
+}
+
+/// A message with something to do about it: cut in two like the logo, and the piece at the
+/// end is what to press.
+class _CutMessage extends StatefulWidget {
+  const _CutMessage({required this.words, required this.action, this.onAction});
+  final Widget words;
+  final String action;
+  final VoidCallback? onAction;
+
+  static const _start = 24.0, _between = 26.0, _side = 28.0;
+
+  /// What it needs besides its words, with some to spare.
+  static const room = _start + _between + 2 * _side + 4;
+
+  @override
+  State<_CutMessage> createState() => _CutMessageState();
+}
+
+class _CutMessageState extends State<_CutMessage> {
+  bool _pressed = false;
+
+  void _press() {
+    // It's still there while it leaves.
+    if (_pressed) return;
+    _pressed = true;
+    widget.onAction?.call();
+    ScaffoldMessenger.of(context).hideCurrentSnackBar(reason: SnackBarClosedReason.action);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.c;
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: Material(
+              color: c.ink,
+              shape: const CutPiece(last: false),
+              textStyle: Type.smallStrong.copyWith(color: c.onInk),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(_CutMessage._start, 14, _CutMessage._between, 14),
+                child: widget.words,
               ),
             ),
           ),
-        ),
-        duration: action == null ? _toRead(text) : const Duration(seconds: 7),
-        persist: false,
-        margin: margin,
-        action: action == null ? null : SnackBarAction(label: action, onPressed: onAction ?? () {}),
+          Material(
+            color: c.ink,
+            shape: const CutPiece(last: true),
+            clipBehavior: Clip.antiAlias,
+            child: Semantics(
+              // Something of its own, not a part of what the message says.
+              container: true,
+              button: true,
+              child: InkWell(
+                onTap: _press,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 56),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: _CutMessage._side),
+                    child: Center(
+                      widthFactor: 1,
+                      child: Text(widget.action, style: Type.button.copyWith(color: c.onInk), maxLines: 1),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
-      snackBarAnimationStyle: const AnimationStyle(duration: Motion.enter, reverseDuration: Motion.leave),
     );
+  }
 }
 
 String explain(Object e) => e is Problem ? e.message : 'Something went wrong. Try again.';

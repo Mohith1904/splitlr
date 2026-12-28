@@ -87,6 +87,7 @@ void main() {
         }
         await photograph(tester, '$name$label');
         problems.addAll(phone.covered(tester).map((p) => '$label: $p'));
+        problems.addAll(cutWords(tester).map((p) => '$label: $p'));
       }
       expect(problems, isEmpty);
       await closeApp(tester);
