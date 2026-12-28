@@ -364,7 +364,15 @@ class _ExpenseEditorState extends ConsumerState<ExpenseEditor> with Unsaved {
     return [...slots.where((s) => s.isMe), ...slots.where((s) => !s.isMe)];
   }
 
-  SplitResult get _result => computeSplit(_total, _currency, _spec, seedKey: _before?.id ?? _title.text);
+  /// As it was saved, for as long as nothing about it is changed. Worked out again, the odd
+  /// paisa could go to somebody else.
+  SplitResult get _result {
+    final was = _before;
+    if (was != null && _total == was.amount && _currency == was.currency && _spec.isSame(was.split)) {
+      return SplitResult(was.owed);
+    }
+    return computeSplit(_total, _currency, _spec, seedKey: was?.id ?? _title.text);
+  }
 
   String? get _problem {
     if (_total <= 0) return 'Enter an amount';

@@ -1,3 +1,5 @@
+import 'package:collection/collection.dart';
+
 import 'ids.dart';
 import 'money.dart';
 
@@ -125,6 +127,9 @@ class SplitSpec {
           for (final e in values.entries)
             if (e.value > 0) e.key,
         };
+
+  /// Whether [other] shares a bill in the same way.
+  bool isSame(SplitSpec other) => const DeepCollectionEquality().equals(toMap(), other.toMap());
 
   Map<String, Object?> toMap() => {
     'mode': mode.name,

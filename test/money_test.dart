@@ -41,6 +41,12 @@ void main() {
       }
       expect(editableAmount(120050, 'INR'), '1200.50');
       expect(editableAmount(120000, 'INR'), '1200');
+      expect(editableAmount(-20000, 'INR'), '-200');
+      for (final n in [1, -1, 50, -50, -9950, 9950, -123456, 700000]) {
+        for (final c in ['INR', 'JPY', 'KWD']) {
+          expect(parseAmount(editableAmount(n, c), c), n, reason: '$n $c');
+        }
+      }
     });
   });
 

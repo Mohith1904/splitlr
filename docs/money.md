@@ -5,7 +5,7 @@ How Splitlr works out who owes what. These rules are what people trust it with, 
 ## Whole paise
 
 - Every amount that is saved or shown is a whole number of the smallest unit: paise, cents, fils, or yen. Splits, rates and interest can give parts of a paisa on the way, and those are rounded before anything is saved.
-- **The parts always add up to the bill.** ₹100 between three is ₹33.34, ₹33.33 and ₹33.33. Who gets the odd paisa depends on what the bill is called, so it isn't always the same person.
+- **The parts always add up to the bill.** ₹100 between three is ₹33.34, ₹33.33 and ₹33.33. Who gets the odd paisa depends on what the bill is called, so it isn't always the same person. They keep it for as long as nobody changes the amount or the split.
 - Amounts can be typed as a sum, such as `120+80` or `1200/3`.
 
 ## Splits

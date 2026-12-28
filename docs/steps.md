@@ -2,6 +2,15 @@
 
 Every change to Splitlr, the newest first: what it is, why, and how it was checked. Each step has a branch and a pull request of its own, and its part here is written in that same pull request. [How a step goes](changes.md#one-step-at-a-time)
 
+## Step 5: two mistakes with amounts
+
+28 December 2026, version 1.6.4, branch `fix/bill-form-amounts`
+
+- **What:** When a bill is opened again to change it, somebody who had less still has their minus: −200 was shown as 200. And saving a bill without a change leaves everything as it is. Before, one paisa could go to somebody else, and the history said *Split changed*.
+- **Why:** Found while these docs were compared with the code. No sum was off by more than that paisa, unless somebody typed over the wrong 200.
+- **Checked:** Tests that fail without the repair. Amounts are written into a box and read back, above and below zero, in three currencies.
+- **In the docs:** [Whole paise](money.md#whole-paise)
+
 ## Step 3: these docs
 
 28 December 2026, branch `docs/pages`

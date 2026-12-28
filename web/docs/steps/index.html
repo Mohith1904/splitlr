@@ -34,7 +34,7 @@
 <li><a href="../changes/">Changes</a></li>
 <li><a href="../setup/">Setup</a></li>
 <li><a href="../steps/" aria-current="page">Steps</a>
-<ol><li><a href="#step-3-these-docs">Step 3: these docs</a></li><li><a href="#step-2-the-logos-cut">Step 2: the logo&#39;s cut</a></li><li><a href="#step-1-groups-first-on-a-phone">Step 1: groups first on a phone</a></li><li><a href="#before-the-steps">Before the steps</a></li></ol></li>
+<ol><li><a href="#step-5-two-mistakes-with-amounts">Step 5: two mistakes with amounts</a></li><li><a href="#step-3-these-docs">Step 3: these docs</a></li><li><a href="#step-2-the-logos-cut">Step 2: the logo&#39;s cut</a></li><li><a href="#step-1-groups-first-on-a-phone">Step 1: groups first on a phone</a></li><li><a href="#before-the-steps">Before the steps</a></li></ol></li>
 </ul>
 </details>
 </nav>
@@ -43,6 +43,16 @@
 <h1 id="steps">Steps</h1>
 <p>Every change to Splitlr, the newest first: what it is, why, and how it was checked. Each step has a branch and a pull request of its own, and its part here is written in that same pull request. <a href="../changes/#one-step-at-a-time">How a step goes</a></p>
 </div>
+<section>
+<h2 id="step-5-two-mistakes-with-amounts">Step 5: two mistakes with amounts</h2>
+<p>28 December 2026, version 1.6.4, branch <code>fix/<wbr>bill-form-amounts</code></p>
+<ul>
+<li><strong>What:</strong> When a bill is opened again to change it, somebody who had less still has their minus: −200 was shown as 200. And saving a bill without a change leaves everything as it is. Before, one paisa could go to somebody else, and the history said <em>Split changed</em>.</li>
+<li><strong>Why:</strong> Found while these docs were compared with the code. No sum was off by more than that paisa, unless somebody typed over the wrong 200.</li>
+<li><strong>Checked:</strong> Tests that fail without the repair. Amounts are written into a box and read back, above and below zero, in three currencies.</li>
+<li><strong>In the docs:</strong> <a href="../money/#whole-paise">Whole paise</a></li>
+</ul>
+</section>
 <section>
 <h2 id="step-3-these-docs">Step 3: these docs</h2>
 <p>28 December 2026, branch <code>docs/<wbr>pages</code></p>

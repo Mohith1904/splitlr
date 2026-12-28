@@ -10,10 +10,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:splitlr/app/state.dart';
 import 'package:splitlr/core/dates.dart';
 import 'package:splitlr/core/figures.dart';
+import 'package:splitlr/core/ids.dart';
 import 'package:splitlr/core/interest.dart';
 import 'package:splitlr/core/loans.dart';
+import 'package:splitlr/core/split.dart';
 import 'package:splitlr/data/books.dart';
 import 'package:splitlr/data/doc_store.dart' hide settle;
+import 'package:splitlr/data/ledger.dart';
 import 'package:splitlr/data/models.dart';
 import 'package:splitlr/ui/balance_line.dart';
 import 'package:splitlr/ui/balances_tile.dart';
@@ -1354,6 +1357,90 @@ void main() {
     final mine = [ev('1', LoanKind.borrowed, 10000, 100, rate: 5)];
     expect(openOn(mine, 'INR', day), lessThan(0));
     expect(left(mine, LoanKind.paidBack, -openOn(mine, 'INR', day)), 0);
+  });
+
+  /// A group of three with a bill in it, and the page to change that bill.
+  Future<(Group, Entry)> editing(WidgetTester t, SplitSpec Function(List<String> ids) split, {String id = ''}) async {
+    await openApp(t);
+    final ledger = appOf(t).read(ledgerProvider);
+    final (g, e) = (await t.runAsync(() async {
+      final gid = await ledger.createGroup(
+        name: 'Flat',
+        kind: GroupKind.home,
+        currency: 'INR',
+        members: const [NewMember('Ravi'), NewMember('Priya')],
+      );
+      final g = await ledger.loadGroup(gid);
+      final ids = [
+        g.memberOf(Me.guestUid)!.id,
+        for (final m in g.active)
+          if (m.uid == null) m.id,
+      ];
+      final spec = split(ids);
+      final bill = Entry(
+        id: id,
+        groupId: gid,
+        kind: EntryKind.expense,
+        title: 'Dinner',
+        amount: 10000,
+        currency: 'INR',
+        date: today(),
+        paid: {ids.first: 10000},
+        // As the form for a new bill does it.
+        owed: computeSplit(10000, 'INR', spec, seedKey: 'Dinner').owed,
+        split: spec,
+      );
+      final saved = await ledger.saveEntry(g, bill);
+      return (g, Entry.from(gid, (await appOf(t).read(storeProvider).read('groups/$gid/entries/$saved'))!));
+    }))!;
+    await settle(t);
+    await go(t, '/groups/${g.id}/e/${e.id}/edit');
+    return (g, e);
+  }
+
+  Future<(Entry, List<Activity>)> after(WidgetTester t, Entry e) async => (await t.runAsync(() async {
+    final store = appOf(t).read(storeProvider);
+    return (
+      Entry.from(e.groupId, (await store.read('groups/${e.groupId}/entries/${e.id}'))!),
+      [for (final d in await store.readAll('groups/${e.groupId}/activity')) Activity.from(e.groupId, d)],
+    );
+  }))!;
+
+  testWidgets('a bill that is saved without a change keeps its odd paisa where it is', (t) async {
+    // Going by this ID it would be somebody else's.
+    final id = ['a', 'b', 'c'].firstWhere((i) => stableHash(i) % 3 != stableHash('Dinner') % 3);
+    final (_, bill) = await editing(t, SplitSpec.equally, id: id);
+    expect(bill.owed.values.toList()..sort(), [3333, 3333, 3334]);
+    expect(computeSplit(10000, 'INR', bill.split, seedKey: id).owed, isNot(bill.owed));
+    await tap(t, find.text('Save'));
+    var (now, history) = await after(t, bill);
+    expect(now.owed, bill.owed);
+    expect(history.where((a) => a.type == 'edited'), isEmpty);
+
+    // Another name is all that changes then.
+    await go(t, '/groups/${bill.groupId}/e/$id/edit');
+    await t.enterText(find.widgetWithText(TextField, 'Dinner'), 'Supper');
+    await tap(t, find.text('Save'));
+    (now, history) = await after(t, bill);
+    expect(now.title, 'Supper');
+    expect(now.owed, bill.owed);
+    expect(history.singleWhere((a) => a.type == 'edited').changes, ['Dinner \u2192 Supper']);
+    await closeApp(t);
+  });
+
+  testWidgets('what somebody had less still has its minus when the bill is opened again', (t) async {
+    final (_, bill) = await editing(
+      t,
+      (ids) => SplitSpec(mode: SplitMode.adjust, values: {ids[0]: 0, ids[1]: -2000, ids[2]: 500}),
+    );
+    expect(find.widgetWithText(TextField, '-20'), findsOne);
+    expect(find.widgetWithText(TextField, '5'), findsOne);
+    await tap(t, find.text('Save'));
+    final (now, history) = await after(t, bill);
+    expect(now.owed, bill.owed);
+    expect(now.split.isSame(bill.split), isTrue);
+    expect(history.where((a) => a.type == 'edited'), isEmpty);
+    await closeApp(t);
   });
 }
 

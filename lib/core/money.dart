@@ -111,13 +111,14 @@ String formatMoney(int minor, String code, {bool fixed = false, bool plus = fals
   return '$sign${c.symbol}${wordy ? '\u00A0' : ''}${formatNumber(minor, code, fixed: fixed)}';
 }
 
-/// Plain digits for putting back into a text field: `1234.50`.
+/// Plain digits for putting back into a text field: `1234.50`, or `-200` for someone who had
+/// less.
 String editableAmount(int minor, String code) {
   if (minor == 0) return '';
   final c = Currency.of(code);
-  final whole = minor.abs() ~/ c.unit;
+  final whole = '${minor < 0 ? '-' : ''}${minor.abs() ~/ c.unit}';
   final frac = minor.abs() % c.unit;
-  return frac == 0 ? '$whole' : '$whole.${'$frac'.padLeft(c.decimals, '0')}';
+  return frac == 0 ? whole : '$whole.${'$frac'.padLeft(c.decimals, '0')}';
 }
 
 /// The same with its commas, for the big amount on a page: `1,234.50`.
