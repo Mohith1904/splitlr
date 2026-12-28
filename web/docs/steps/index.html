@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<!-- Made from docs/steps.md by tool/docs/build.dart. Change it there. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Splitlr docs: Steps</title>
+<meta name="description" content="Every change to Splitlr, the newest first: what it is, why, and how it was checked. Each step has a branch and a pull request of its own, and its part here is written in that same pull request. How a step goes">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EDEDED" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141211" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="../../icons/mark.svg">
+<link rel="preload" href="../fonts/wide-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<header>
+<a class="brand" href="../"><i role="img" aria-label="Splitlr"></i><b>Docs</b></a>
+<a class="open" href="../../"><span>Open Splitlr</span></a>
+</header>
+<nav aria-label="Docs">
+<details open>
+<summary>All pages</summary>
+<ul>
+<li><a href="../">Start</a></li>
+<li><a href="../features/">Features</a></li>
+<li><a href="../pages/">Pages</a></li>
+<li><a href="../design/">Design</a></li>
+<li><a href="../money/">Money</a></li>
+<li><a href="../data/">Data</a></li>
+<li><a href="../code/">Code</a></li>
+<li><a href="../changes/">Changes</a></li>
+<li><a href="../setup/">Setup</a></li>
+<li><a href="../steps/" aria-current="page">Steps</a>
+<ol><li><a href="#step-3-these-docs">Step 3: these docs</a></li><li><a href="#step-2-the-logos-cut">Step 2: the logo&#39;s cut</a></li><li><a href="#step-1-groups-first-on-a-phone">Step 1: groups first on a phone</a></li><li><a href="#before-the-steps">Before the steps</a></li></ol></li>
+</ul>
+</details>
+</nav>
+<main id="text">
+<div class="lead">
+<h1 id="steps">Steps</h1>
+<p>Every change to Splitlr, the newest first: what it is, why, and how it was checked. Each step has a branch and a pull request of its own, and its part here is written in that same pull request. <a href="../changes/#one-step-at-a-time">How a step goes</a></p>
+</div>
+<section>
+<h2 id="step-3-these-docs">Step 3: these docs</h2>
+<p>28 December 2026, branch <code>docs/<wbr>pages</code></p>
+<ul>
+<li><strong>What:</strong> The docs at <code>/<wbr>docs</code> on the website: features, pages, design, money, data, code, changes, setup and steps. Also a page for assistants, <code>CLAUDE.md</code>, and a form for the description of every pull request.</li>
+<li><strong>Why:</strong> So that everybody who changes Splitlr later keeps to the same design and the same rules.</li>
+<li><strong>Checked:</strong> Two readers who hadn't written them went through every sentence and compared it with the code. <code>test/<wbr>docs_test.dart</code> does the same for everything a test can compare. The pages were looked at on a phone and a laptop, in light and dark.</li>
+<li><strong>For people who use Splitlr:</strong> Nothing changes in the app.</li>
+</ul>
+</section>
+<section>
+<h2 id="step-2-the-logos-cut">Step 2: the logo's cut</h2>
+<p>28 December 2026, version 1.6.3, branch <code>feat/<wbr>the-cut</code></p>
+<ul>
+<li><strong>What:</strong> The cut that goes through the logo is now also in the main button of a page, in a message with something to press, and beside the name on a phone's Home. Everything else stays as round as it was.</li>
+<li><strong>Why:</strong> Everything had the same shape, so nothing stood out. Out of three samples, today's round shapes with only the cut added were chosen.</li>
+<li><strong>Checked:</strong> Almost every page in seven sizes, so that no word gets near the cut. It leans exactly like the one in the logo. A screen reader hears a message and its button as two things.</li>
+<li><strong>In the docs:</strong> <a href="../design/#the-cut">The cut</a></li>
+</ul>
+</section>
+<section>
+<h2 id="step-1-groups-first-on-a-phone">Step 1: groups first on a phone</h2>
+<p>27 December 2026, version 1.6.2, branch <code>feat/<wbr>groups-first</code></p>
+<ul>
+<li><strong>What:</strong> On a phone, someone new sees <strong>Start with a group</strong> first and <strong>Add your first bill</strong> below it. The website stays as it was.</li>
+<li><strong>Also:</strong> Six pictures got new names, because a Mac couldn't tell them from others. The notification service, which isn't online yet, checks who is saying hello before it tells anybody.</li>
+<li><strong>Why:</strong> Most people come to Splitlr because of a group.</li>
+<li><strong>Checked:</strong> A new test for the order, and one that a made-up sign-in gets no answer.</li>
+<li><strong>In the docs:</strong> <a href="../pages/#for-someone-new">For someone new</a></li>
+</ul>
+</section>
+<section>
+<h2 id="before-the-steps">Before the steps</h2>
+<p>Until 1.6.1 the app was built in one go, without a pull request for each change.</p>
+<div class="table rows">
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Day</th>
+<th>What came</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.6.1</td>
+<td data-th="Day">
+<div>26 December 2026</div>
+</td>
+<td data-th="What came">
+<div>Even space around the name on a phone's Home. From here on GitHub tests every change and puts it online by itself</div>
+</td>
+</tr>
+<tr>
+<td>1.6.0</td>
+<td data-th="Day">
+<div>25 December 2026</div>
+</td>
+<td data-th="What came">
+<div>Mobile number and UPI ID after signing in, friends find each other by number, messages for friends to send yourself</div>
+</td>
+</tr>
+<tr>
+<td>1.5.0</td>
+<td data-th="Day">
+<div>25 December 2026</div>
+</td>
+<td data-th="What came">
+<div>Starts without waiting, pictures for someone new, <em>All settled</em> in small words</div>
+</td>
+</tr>
+<tr>
+<td>1.4.0</td>
+<td data-th="Day">
+<div>25 December 2026</div>
+</td>
+<td data-th="What came">
+<div>The film plays only now and then, otherwise just the logo</div>
+</td>
+</tr>
+<tr>
+<td>1.3.2</td>
+<td data-th="Day">
+<div>24 December 2026</div>
+</td>
+<td data-th="What came">
+<div>Connected to Firebase, the website goes online</div>
+</td>
+</tr>
+<tr>
+<td>1.3.1</td>
+<td data-th="Day">
+<div>24 December 2026</div>
+</td>
+<td data-th="What came">
+<div>Nothing gets a shape behind it any more when it's pointed at. Interest is easier to change</div>
+</td>
+</tr>
+<tr>
+<td>1.3.0</td>
+<td data-th="Day">
+<div>24 December 2026</div>
+</td>
+<td data-th="What came">
+<div>Contacts inside the app, and paying in a payment app</div>
+</td>
+</tr>
+<tr>
+<td>1.2.0</td>
+<td data-th="Day">
+<div>24 December 2026</div>
+</td>
+<td data-th="What came">
+<div>Less text and lighter letters everywhere, the coin on personal debts, interest after a free time, 384 pictures</div>
+</td>
+</tr>
+<tr>
+<td>1.1.0</td>
+<td data-th="Day">
+<div>23 December 2026</div>
+</td>
+<td data-th="What came">
+<div>The look of today with the wooden friends, and <em>Make it public</em></div>
+</td>
+</tr>
+<tr>
+<td>1.0.0</td>
+<td data-th="Day">
+<div>22 December 2026</div>
+</td>
+<td data-th="What came">
+<div>The first app: groups, six ways to split, personal debts, reading bills, offline, invites</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<footer>
+<a href="../setup/"><small>Before</small> Setup</a>
+</footer>
+</main>
+<script>
+// On a small window the list starts closed.
+if (matchMedia('(max-width: 959px)').matches) document.querySelector('nav details').open = false;
+</script>
+</body>
+</html>

@@ -55,6 +55,7 @@ void main() {
     for (final file in [
       'web/index.html',
       'web/icons/mark.svg',
+      'web/docs/logo.svg',
       for (final d in ['mark', 'ic_notification', 'ic_launcher_foreground', 'ic_launcher_monochrome'])
         '$drawables/$d.xml',
     ]) {
@@ -68,6 +69,8 @@ void main() {
     String outlines(String file) =>
         RegExp(r"'([MLHVQAZ][-MLHVQAZ\d. ]{12,})'").allMatches(File(file).readAsStringSync()).map((m) => m[1]).join();
     expect(outlines('web/film.js'), outlines('lib/ui/art.dart'));
+    final docs = RegExp('d="([^"]+)"').allMatches(File('web/docs/logo.svg').readAsStringSync()).map((m) => m[1]!);
+    expect(docs.skip(2).join(), outlines('lib/ui/art.dart'));
     // Both halves are the same, turned half a turn around the middle.
     final (a, b) = (MarkPainter.left.getBounds(), MarkPainter.right.getBounds());
     expect(a.left + b.right, moreOrLessEquals(24, epsilon: 0.05));

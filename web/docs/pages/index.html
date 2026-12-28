@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<!-- Made from docs/pages.md by tool/docs/build.dart. Change it there. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Splitlr docs: Pages</title>
+<meta name="description" content="How the app and the website are laid out, page by page. The pictures show how it has to look: after a change, compare with them. They&#39;re of made-up people, and taken by a script.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EDEDED" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141211" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="../../icons/mark.svg">
+<link rel="preload" href="../fonts/wide-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<header>
+<a class="brand" href="../"><i role="img" aria-label="Splitlr"></i><b>Docs</b></a>
+<a class="open" href="../../"><span>Open Splitlr</span></a>
+</header>
+<nav aria-label="Docs">
+<details open>
+<summary>All pages</summary>
+<ul>
+<li><a href="../">Start</a></li>
+<li><a href="../features/">Features</a></li>
+<li><a href="../pages/" aria-current="page">Pages</a>
+<ol><li><a href="#phone-and-website">Phone and website</a></li><li><a href="#home">Home</a></li><li><a href="#friends">Friends</a></li><li><a href="#groups">Groups</a></li><li><a href="#activity">Activity</a></li><li><a href="#all-addresses">All addresses</a></li><li><a href="#in-front-of-the-app">In front of the app</a></li></ol></li>
+<li><a href="../design/">Design</a></li>
+<li><a href="../money/">Money</a></li>
+<li><a href="../data/">Data</a></li>
+<li><a href="../code/">Code</a></li>
+<li><a href="../changes/">Changes</a></li>
+<li><a href="../setup/">Setup</a></li>
+<li><a href="../steps/">Steps</a></li>
+</ul>
+</details>
+</nav>
+<main id="text">
+<div class="lead">
+<h1 id="pages">Pages</h1>
+<p>How the app and the website are laid out, page by page. The pictures show how it has to look: after a change, compare with them. They're of made-up people, and <a href="../changes/#pictures-in-these-docs">taken by a script</a>.</p>
+</div>
+<section>
+<h2 id="phone-and-website">Phone and website</h2>
+<p>It's one app with two layouts. What decides is the width of the window, not the device: from 960 pixels on it's the website's layout, below that the phone's, in a small browser window as well.</p>
+<div class="table rows named">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Phone</th>
+<th>Website</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Getting around</td>
+<td data-th="Phone">
+<div>A bar at the bottom: <strong>Home, Friends, Groups, Activity</strong>, and a round black <strong>+</strong> beside it. It floats over these four pages and isn't on the others</div>
+</td>
+<td data-th="Website">
+<div>A bar at the top left of every page: the logo, the same four words, and your picture</div>
+</td>
+</tr>
+<tr>
+<td>Settings</td>
+<td data-th="Phone">
+<div>Your picture, top right</div>
+</td>
+<td data-th="Website">
+<div>Your picture in the bar</div>
+</td>
+</tr>
+<tr>
+<td>Adding a bill</td>
+<td data-th="Phone">
+<div>The <strong>+</strong>, and one in every group</div>
+</td>
+<td data-th="Website">
+<div>A line to type in on Home and in groups, and a button at the top right on most other pages</div>
+</td>
+</tr>
+<tr>
+<td>Fonts</td>
+<td data-th="Phone">
+<div>Eczar and Hanken Grotesk</div>
+</td>
+<td data-th="Website">
+<div>Archivo, wide for headings</div>
+</td>
+</tr>
+<tr>
+<td>Two columns</td>
+<td data-th="Phone">
+<div>Never</div>
+</td>
+<td data-th="Website">
+<div>Home, Friends, a group, Your spending</div>
+</td>
+</tr>
+<tr>
+<td>Widest</td>
+<td data-th="Phone">
+<div>640 for a page's content, 560 on Home</div>
+</td>
+<td data-th="Website">
+<div>1,560 for the whole site, about 1,150 for groups and Your spending, 640 for forms and lists</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>Every page has an address of its own, so the browser's back button works.</li>
+<li>On a phone, the back button goes back one page. From Friends, Groups and Activity it leads to Home, and from there it closes the app.</li>
+<li>A bill, a payment, a personal debt, a new group and the usual split are forms: they have a cross at the top left and the main button at the bottom, always in reach. Other inner pages have an arrow.</li>
+<li>What only asks one thing opens over the page: as a sheet from the bottom of a phone, and out of what was pressed for a date or a yes or no.</li>
+</ul>
+</section>
+<section>
+<h2 id="home">Home</h2>
+<p>The one page that may show off. It answers one question: where do I stand?</p>
+<div class="shots">
+<figure class="wide"><a href="../pictures/web-home.webp"><img src="../pictures/web-home.webp" alt="Home on the website" width="1920" height="1290" loading="lazy" decoding="async" /></a>
+<figcaption>The website</figcaption>
+</figure>
+<figure class="tall"><a href="../pictures/phone-home.webp"><img src="../pictures/phone-home.webp" alt="Home on a phone" width="588" height="1278" loading="lazy" decoding="async" /></a>
+<figcaption>A phone</figcaption>
+</figure>
+<figure class="tall"><a href="../pictures/phone-home-dark.webp"><img src="../pictures/phone-home-dark.webp" alt="Home on a phone in dark mode" width="588" height="1278" loading="lazy" decoding="async" /></a>
+<figcaption>Dark mode</figcaption>
+</figure>
+</div>
+<p>From top to bottom on a phone, and spread over the window on the website:</p>
+<ol>
+<li><strong>The picture.</strong> You and the four friends with the biggest balances sit on a round seat, cut like a cake. They fidget now and then. On the website they hop when you point at them and show what is between you, and a tap opens their row.</li>
+<li><strong>Questions</strong>, when there are any: somebody wants to join a group, or &quot;Is this your Rohan?&quot; On the website they're below the sentence.</li>
+<li><strong>One sentence</strong> in large letters: <em>You get ₹14,488.09</em>, or <em>You owe</em>. If nothing is open it says <em>All settled</em>, small. If you owe one friend what another owes you, it's <em>Even overall</em>.</li>
+<li><strong>The switch:</strong> All, Groups, No group, Personal, each with its amount. It changes the sentence, the lists and the latest bills together.</li>
+<li><strong>You owe</strong> and <strong>You get.</strong> Everybody by name, biggest first. A long list starts with the first few, and the rest is one tap away. A tap on a name opens what it's made of and what to do about it: pay, settle, remind.</li>
+<li><strong>A way to sign in</strong>, for people who use it without an account.</li>
+<li><strong>The latest bills</strong>, up to four on a phone and up to three on the website.</li>
+</ol>
+<p>Only the website has these as well:</p>
+<ul>
+<li><strong>The groups used last as photos.</strong> The one you point at follows the pointer, gets wider and shows its last bills, while the others step aside.</li>
+<li><strong>Settle up</strong> in the corner of the big picture, while you owe somebody. It opens the row of the one you owe most.</li>
+<li><strong>The line for a new bill</strong>, which types an example by itself.</li>
+<li><strong>Your share of the newest bill</strong>, for five seconds when Home opens or when a bill is new.</li>
+</ul>
+<h3 id="for-someone-new">For someone new</h3>
+<div class="shots">
+<figure class="wide"><a href="../pictures/web-new.webp"><img src="../pictures/web-new.webp" alt="Home for someone new on the website" width="1920" height="1290" loading="lazy" decoding="async" /></a>
+<figcaption>The website</figcaption>
+</figure>
+<figure class="tall"><a href="../pictures/phone-new.webp"><img src="../pictures/phone-new.webp" alt="Home for someone new on a phone" width="588" height="1278" loading="lazy" decoding="async" /></a>
+<figcaption>A phone</figcaption>
+</figure>
+</div>
+<p>Pictures to start with, not empty boxes. On a phone: <strong>Start with a group</strong> first (new, join, bring from Splitwise), then <strong>Add your first bill</strong> with six everyday bills, then a personal debt. The website also has <em>Add a friend</em>.</p>
+</section>
+<section>
+<h2 id="friends">Friends</h2>
+<div class="shots">
+<figure class="wide"><a href="../pictures/web-friends.webp"><img src="../pictures/web-friends.webp" alt="Friends on the website: the list on the left, one friend on the right" width="1920" height="1290" loading="lazy" decoding="async" /></a>
+<figcaption>The website</figcaption>
+</figure>
+<figure class="tall"><a href="../pictures/phone-friends.webp"><img src="../pictures/phone-friends.webp" alt="The list of friends on a phone" width="588" height="1278" loading="lazy" decoding="async" /></a>
+<figcaption>A phone</figcaption>
+</figure>
+<figure class="tall"><a href="../pictures/phone-friend.webp"><img src="../pictures/phone-friend.webp" alt="One friend on a phone" width="588" height="1278" loading="lazy" decoding="async" /></a>
+<figcaption>One friend</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>The list</strong> has everybody, biggest balance first, and can show only the people you owe or only those who owe you. <strong>Personal</strong> is below it, with a lock.</li>
+<li><strong>One friend on a phone</strong> is a green wall if they owe you and a rust one if you owe them, with both figures, the amount and an arrow in the direction the money has to go. Below are round buttons for what to do, how it adds up, and the latest bills.</li>
+<li><strong>On the website</strong> the list stays on the left while a friend is open on the right. The wall there has one figure, the amount and the buttons.</li>
+<li>With nothing open there is no wall, only <em>All settled</em>.</li>
+</ul>
+</section>
+<section>
+<h2 id="groups">Groups</h2>
+<div class="shots">
+<figure class="wide"><a href="../pictures/web-group.webp"><img src="../pictures/web-group.webp" alt="A group on the website, with bills on the left and balances on the right" width="1920" height="1290" loading="lazy" decoding="async" /></a>
+<figcaption>The website</figcaption>
+</figure>
+<figure class="tall"><a href="../pictures/phone-groups.webp"><img src="../pictures/phone-groups.webp" alt="All groups on a phone" width="588" height="1278" loading="lazy" decoding="async" /></a>
+<figcaption>All groups</figcaption>
+</figure>
+<figure class="tall"><a href="../pictures/phone-group.webp"><img src="../pictures/phone-group.webp" alt="A group on a phone" width="588" height="1278" loading="lazy" decoding="async" /></a>
+<figcaption>One group</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>All groups</strong> are photos with the name and where you stand. Below them are friends you share bills with outside groups (<em>No group</em>), and groups you've asked to join.</li>
+<li><strong>One group</strong> has its photo on top with who is in it, then what you owe or get with <strong>Settle</strong>, then <strong>Bills</strong>, <strong>Balances</strong> and <strong>Charts</strong>. Those are tabs under the amount on a phone. On the website the bills are on the left and the other two on the right.</li>
+<li>A bill in the list has its day, its picture, who paid how much, and what it means for you: green comes to you, rust is yours to pay.</li>
+<li>On a phone, a round black <strong>+</strong> adds a bill to this group. On the website it's the line above the bills.</li>
+</ul>
+</section>
+<section>
+<h2 id="activity">Activity</h2>
+<p>What happened in your groups, by day, with the face of whoever did it. The first row leads to <strong>Your spending</strong> and says what you spent this month.</p>
+</section>
+<section>
+<h2 id="all-addresses">All addresses</h2>
+<p>What stands in <code>{ }</code> is different for each record.</p>
+<div class="table">
+<table>
+<thead>
+<tr>
+<th>Address</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/<wbr></code></td>
+<td>Home</td>
+</tr>
+<tr>
+<td><code>/<wbr>friends</code></td>
+<td>All friends</td>
+</tr>
+<tr>
+<td><code>/<wbr>people/<wbr>{key}</code></td>
+<td>One friend</td>
+</tr>
+<tr>
+<td><code>/<wbr>groups</code></td>
+<td>All groups</td>
+</tr>
+<tr>
+<td><code>/<wbr>groups/<wbr>new</code></td>
+<td>New group</td>
+</tr>
+<tr>
+<td><code>/<wbr>groups/<wbr>{gid}</code></td>
+<td>One group, or the bills between you and one friend</td>
+</tr>
+<tr>
+<td><code>/<wbr>groups/<wbr>{gid}/<wbr>invite</code></td>
+<td>Adding and inviting people</td>
+</tr>
+<tr>
+<td><code>/<wbr>groups/<wbr>{gid}/<wbr>settings</code></td>
+<td>Name, photo, people, splitting, repeating bills, leaving</td>
+</tr>
+<tr>
+<td><code>/<wbr>groups/<wbr>{gid}/<wbr>split</code></td>
+<td>The usual split</td>
+</tr>
+<tr>
+<td><code>/<wbr>groups/<wbr>{gid}/<wbr>pool</code></td>
+<td>Trip pool</td>
+</tr>
+<tr>
+<td><code>/<wbr>groups/<wbr>{gid}/<wbr>settle</code></td>
+<td>Settle up, and one payment</td>
+</tr>
+<tr>
+<td><code>/<wbr>groups/<wbr>{gid}/<wbr>deleted</code></td>
+<td>Deleted bills</td>
+</tr>
+<tr>
+<td><code>/<wbr>groups/<wbr>{gid}/<wbr>e/<wbr>{eid}</code></td>
+<td>One bill or payment, with comments and history</td>
+</tr>
+<tr>
+<td><code>/<wbr>groups/<wbr>{gid}/<wbr>e/<wbr>{eid}/<wbr>edit</code></td>
+<td>Changing it</td>
+</tr>
+<tr>
+<td><code>/<wbr>add</code></td>
+<td>New bill</td>
+</tr>
+<tr>
+<td><code>/<wbr>activity</code></td>
+<td>What happened</td>
+</tr>
+<tr>
+<td><code>/<wbr>spending</code></td>
+<td>Your spending</td>
+</tr>
+<tr>
+<td><code>/<wbr>spending/<wbr>{sid}</code></td>
+<td>Something you bought alone</td>
+</tr>
+<tr>
+<td><code>/<wbr>private</code></td>
+<td>All personal debts</td>
+</tr>
+<tr>
+<td><code>/<wbr>private/<wbr>{pid}</code></td>
+<td>Personal debts with one person</td>
+</tr>
+<tr>
+<td><code>/<wbr>private/<wbr>{pid}/<wbr>show</code></td>
+<td>Make it public</td>
+</tr>
+<tr>
+<td><code>/<wbr>private/<wbr>add</code></td>
+<td>New personal debt</td>
+</tr>
+<tr>
+<td><code>/<wbr>private/<wbr>loan/<wbr>{lid}</code></td>
+<td>One entry</td>
+</tr>
+<tr>
+<td><code>/<wbr>private/<wbr>deleted</code></td>
+<td>Deleted entries</td>
+</tr>
+<tr>
+<td><code>/<wbr>search</code></td>
+<td>Search</td>
+</tr>
+<tr>
+<td><code>/<wbr>settings</code></td>
+<td>Settings</td>
+</tr>
+<tr>
+<td><code>/<wbr>settings/<wbr>deleted</code></td>
+<td>Deleted groups</td>
+</tr>
+<tr>
+<td><code>/<wbr>import</code></td>
+<td>Bring from Splitwise</td>
+</tr>
+<tr>
+<td><code>/<wbr>join</code></td>
+<td>Joining with a group ID or a link</td>
+</tr>
+<tr>
+<td><code>/<wbr>join/<wbr>{gid}/<wbr>{token}</code></td>
+<td>An invite link. The Android app opens these too</td>
+</tr>
+<tr>
+<td><code>/<wbr>welcome</code></td>
+<td>Signing in, or starting without an account</td>
+</tr>
+<tr>
+<td><code>/<wbr>number</code></td>
+<td>Mobile number and UPI ID, once after signing in</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Whoever has neither signed in nor started without an account is sent to <code>/<wbr>welcome</code>, and to where they wanted to go right after. <code>/<wbr>docs</code> isn't a part of the app: it's these pages.</p>
+</section>
+<section>
+<h2 id="in-front-of-the-app">In front of the app</h2>
+<p>While the app gets ready, a page in the brown of Home's picture stands in front of it, and is cut open along the logo. <a href="../design/#the-opening">Which film plays when</a></p>
+</section>
+<footer>
+<a href="../features/"><small>Before</small> Features</a>
+<a href="../design/"><small>Next</small> Design</a>
+</footer>
+</main>
+<script>
+// On a small window the list starts closed.
+if (matchMedia('(max-width: 959px)').matches) document.querySelector('nav details').open = false;
+</script>
+</body>
+</html>

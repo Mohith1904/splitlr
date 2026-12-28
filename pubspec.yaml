@@ -59,6 +59,8 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: 6.0.0
+  # Only for the docs, see tool/docs.
+  markdown: 7.4.0
 
 flutter:
   uses-material-design: true

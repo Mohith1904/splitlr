@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<!-- Made from docs/changes.md by tool/docs/build.dart. Change it there. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Splitlr docs: Changes</title>
+<meta name="description" content="How to change Splitlr so that it stays Splitlr, for people and for assistants, and how a change gets to everybody.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EDEDED" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141211" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="../../icons/mark.svg">
+<link rel="preload" href="../fonts/wide-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<header>
+<a class="brand" href="../"><i role="img" aria-label="Splitlr"></i><b>Docs</b></a>
+<a class="open" href="../../"><span>Open Splitlr</span></a>
+</header>
+<nav aria-label="Docs">
+<details open>
+<summary>All pages</summary>
+<ul>
+<li><a href="../">Start</a></li>
+<li><a href="../features/">Features</a></li>
+<li><a href="../pages/">Pages</a></li>
+<li><a href="../design/">Design</a></li>
+<li><a href="../money/">Money</a></li>
+<li><a href="../data/">Data</a></li>
+<li><a href="../code/">Code</a></li>
+<li><a href="../changes/" aria-current="page">Changes</a>
+<ol><li><a href="#one-step-at-a-time">One step at a time</a></li><li><a href="#before-you-start">Before you start</a></li><li><a href="#trying-it-out">Trying it out</a></li><li><a href="#checks">Checks</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#easy-to-get-wrong">Easy to get wrong</a></li><li><a href="#keeping-these-pages-true">Keeping these pages true</a></li><li><a href="#how-a-change-gets-out">How a change gets out</a></li><li><a href="#never-in-the-code">Never in the code</a></li><li><a href="#decided-but-not-built-yet">Decided, but not built yet</a></li></ol></li>
+<li><a href="../setup/">Setup</a></li>
+<li><a href="../steps/">Steps</a></li>
+</ul>
+</details>
+</nav>
+<main id="text">
+<div class="lead">
+<h1 id="changes">Changes</h1>
+<p>How to change Splitlr so that it stays Splitlr, for people and for assistants, and how a change gets to everybody.</p>
+</div>
+<section>
+<h2 id="one-step-at-a-time">One step at a time</h2>
+<p>Every change is a step with a branch and a pull request of its own, so anybody can see later what was done, why, and how it was checked.</p>
+<ol>
+<li><strong>Say what the step is</strong> before starting: what will be different, in a sentence or two. A change of the look comes with a picture of how it will be, and waits for a yes.</li>
+<li><strong>Start a branch</strong> from the newest <code>main</code>: <code>feat/<wbr></code> for something new, <code>fix/<wbr></code> for a repair, <code>docs/<wbr></code> for text.</li>
+<li><strong>Change the code, its tests and these docs together</strong>, and write the step at the top of <a href="../steps/">Steps</a>.</li>
+<li><strong>Open a pull request</strong> with a description: what changes and why, how it looks, how it was checked, and which docs changed. The form for it is in <code>.github/<wbr>pull_request_template.md</code>.</li>
+<li><strong>The owner of the app merges it</strong> once all checks are green.</li>
+<li><strong>Say that it's live</strong>, after looking at <code>/<wbr>version.json</code>, and try it on the website.</li>
+</ol>
+<p>One step is one thing. Two things are two steps, even when both are small. Steps that build on each other are merged in their order.</p>
+</section>
+<section>
+<h2 id="before-you-start">Before you start</h2>
+<ol>
+<li>Read <a href="../#what-stays-the-same">what stays the same</a>, and the page about what you want to change.</li>
+<li>Look for a part that is there already. <a href="../code/#building-blocks-libui">The building blocks</a> cover almost everything a page needs.</li>
+<li>If the change can be seen, compare it with <a href="../pages/">the pictures</a> in light and dark, on a phone and on the website. A new look is shown to the owner of the app before it goes out.</li>
+</ol>
+</section>
+<section>
+<h2 id="trying-it-out">Trying it out</h2>
+<pre><code class="language-bash">flutter run
+</code></pre>
+<p><code>flutter run -d chrome</code> for the website. Everything stays on the device then, and that's enough for most changes. Two more ways:</p>
+<pre><code class="language-bash">flutter run --dart-define=PREVIEW=true
+</code></pre>
+<p>offers an example with made-up people, and</p>
+<pre><code class="language-bash">flutter run --dart-define-from-file=splitlr.config.json
+</code></pre>
+<p>connects it to a Firebase project.</p>
+</section>
+<section>
+<h2 id="checks">Checks</h2>
+<p>A change is done when all of these are happy. GitHub runs them as well, and what fails there isn't published.</p>
+<pre><code class="language-bash">dart format -l 120 lib test tool/docs
+</code></pre>
+<pre><code class="language-bash">dart analyze --fatal-infos lib test tool/docs
+</code></pre>
+<pre><code class="language-bash">flutter test
+</code></pre>
+<p>If <code>firestore.rules</code> or the <code>push</code> folder changed:</p>
+<pre><code class="language-bash">tool/test-rules.sh
+</code></pre>
+<p><strong>A mistake that was found gets a test that fails without the fix.</strong> So does every new rule about money or about who can see what.</p>
+</section>
+<section>
+<h2 id="recipes">Recipes</h2>
+<ul>
+<li><strong>A new page.</strong> Its address goes into <code>lib/<wbr>app/<wbr>router.dart</code> and into the list in <code>test/<wbr>screens_test.dart</code>, which then opens it in seven sizes. It's made of the parts in <code>kit.dart</code> and has one black button at most.</li>
+<li><strong>A new field in a record.</strong> <code>lib/<wbr>data/<wbr>models.dart</code> reads it (<code>from</code>) and, for bills, debts, spending and members, writes it (<code>toMap</code>). <code>lib/<wbr>data/<wbr>ledger.dart</code> writes the rest. A field of a bill also has to be in <code>describeChanges</code> there, or an edit that changes only that isn't saved. Old records don't have it, so it always needs a meaning when it's missing. If it says who may see something, <code>firestore.rules</code> and <code>tool/<wbr>rules.test.js</code> come first.</li>
+<li><strong>A new change people can make.</strong> One method in <code>lib/<wbr>data/<wbr>ledger.dart</code> that saves everything in one step. If the others in a group should know, it gets a line in the history, and that line needs words in <code>lib/<wbr>ui/<wbr>activity.dart</code> and in <code>describe</code> in <code>push/<wbr>worker.js</code>.</li>
+<li><strong>A new list in the database.</strong> It goes into the lists at the top of <code>lib/<wbr>data/<wbr>transfer.dart</code>, or backups and signing in leave it out.</li>
+<li><strong>Another word for a picture.</strong> <code>tool/<wbr>words/<wbr>README.md</code> says how. Never edit <code>words.g.dart</code>.</li>
+<li><strong>Another icon.</strong> Its number goes into <code>lib/<wbr>ui/<wbr>icons.dart</code>, which says where to find it. One that isn't there is missing in the finished app.</li>
+<li><strong>A new version of a package.</strong> On purpose, one at a time, with its exact number, and all tests after it.</li>
+<li><strong>Looking at every page.</strong> <code>SHOTS=/<wbr>some/<wbr>folder LOOK=dark flutter test test/<wbr>screens_test.dart</code> saves a picture of each one.</li>
+</ul>
+</section>
+<section>
+<h2 id="easy-to-get-wrong">Easy to get wrong</h2>
+<ul>
+<li>The parts come from <code>package:material_ui/<wbr>material_ui.dart</code>, not from <code>package:flutter/<wbr>material.dart</code>.</li>
+<li>A save sends only what changed, and says so with the server's time (<code>updatedAt</code>). Otherwise a phone that was offline takes back what others did meanwhile, or nobody notices the change.</li>
+<li>The database rules may look things up only a few times for each batch, so long imports go in parts of 40.</li>
+<li>Hanken Grotesk has no ₹. The sign comes from the font <code>Signs</code>.</li>
+<li>No two file names may differ only in capital letters: a Mac keeps just one of them.</li>
+</ul>
+</section>
+<section>
+<h2 id="keeping-these-pages-true">Keeping these pages true</h2>
+<p>The docs are part of the code. What changes there changes here, in the same step:</p>
+<div class="table">
+<table>
+<thead>
+<tr>
+<th>What you change</th>
+<th>What to update</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Something people can do</td>
+<td><a href="../features/">Features</a></td>
+</tr>
+<tr>
+<td>A page or an address</td>
+<td><a href="../pages/">Pages</a>, and the pictures</td>
+</tr>
+<tr>
+<td>A colour, a size, a movement, how words are used</td>
+<td><a href="../design/">Design</a></td>
+</tr>
+<tr>
+<td>How something is worked out</td>
+<td><a href="../money/">Money</a></td>
+</tr>
+<tr>
+<td>A record, a rule, or what leaves the device</td>
+<td><a href="../data/">Data</a></td>
+</tr>
+<tr>
+<td>A file</td>
+<td><a href="../code/">Code</a></td>
+</tr>
+<tr>
+<td>Anything</td>
+<td><a href="../steps/">Steps</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code>test/<wbr>docs_test.dart</code> compares the two: colours, sizes of letters, the main times and shapes, every address, every Dart file, every place in the database, and the links between these pages. It fails when something is missing here. It can't tell whether a sentence is true, so read what you changed once more.</p>
+<p>The text is in <code>docs/<wbr>*.md</code>, and GitHub shows it as it is. The website has its own pages made from it, so after every change:</p>
+<pre><code class="language-bash">dart run tool/docs/build.dart
+</code></pre>
+<h3 id="pictures-in-these-docs">Pictures in these docs</h3>
+<p>After a change that can be seen, this takes all of them again, except for the one of the film. They show made-up people from <code>lib/<wbr>dev/<wbr>demo.dart</code>.</p>
+<pre><code class="language-bash">flutter test tool/docs/pictures_test.dart
+</code></pre>
+</section>
+<section>
+<h2 id="how-a-change-gets-out">How a change gets out</h2>
+<p>When the app changes, the step raises its version: both numbers in <code>pubspec.yaml</code>, and the one in <code>lib/<wbr>app/<wbr>config.dart</code>. A test fails if the two files differ.</p>
+<p>Once a pull request is merged into <code>main</code>, everything goes by itself: all checks once more, then the database rules and the website, and the signed Android app on the repository's <strong>Releases</strong> page. It takes about 15 minutes.</p>
+<p>Two things still go out by hand: the notification service, and the indexes of the database if <code>firestore.indexes.json</code> changes. <a href="../setup/">Setup</a> has the commands.</p>
+<ul>
+<li><code>main</code> is what people use. Nothing is pushed there directly, and nothing is merged that isn't green.</li>
+<li>The number in brackets, such as 1.6.1 (101), is counted up by GitHub, so a phone always takes the newer app.</li>
+<li><code>/<wbr>version.json</code> on the website says which version is live.</li>
+<li>To take something back, revert the commit and merge that. The version still goes up.</li>
+<li>Setting this up once is described in <a href="../setup/#7-let-github-publish-every-update-optional">Setup</a>.</li>
+</ul>
+</section>
+<section>
+<h2 id="never-in-the-code">Never in the code</h2>
+<p>The repository and these pages can be read by anybody.</p>
+<ul>
+<li>No keys, passwords or tokens: not <code>android/<wbr>splitlr.jks</code>, not <code>android/<wbr>key.properties</code>, not the key of the notification service. Whoever has the signing key can make an app that phones take for an update.</li>
+<li>No <code>splitlr.config.json</code>. It isn't secret, but it belongs to one Firebase project.</li>
+<li>No names, numbers or addresses of real people, in examples and tests either. The made-up ones are Asha, Ravi, Priya, Meena, Arjun, Dev, Kabir and Rohan.</li>
+<li>Never log what people saved.</li>
+</ul>
+</section>
+<section>
+<h2 id="decided-but-not-built-yet">Decided, but not built yet</h2>
+<ul>
+<li><strong>A confirmed mobile number.</strong> After signing in with Google, the number will be confirmed once with a code by SMS, and then belongs to that account. Until then <a href="../data/#finding-friends-by-number">&quot;Is this your Rohan?&quot;</a> stands in for it.</li>
+<li><strong>A page for people who don't know Splitlr yet</strong>, in front of signing in on the website. It's in the <code>landing</code> folder.</li>
+</ul>
+</section>
+<footer>
+<a href="../code/"><small>Before</small> Code</a>
+<a href="../setup/"><small>Next</small> Setup</a>
+</footer>
+</main>
+<script>
+// On a small window the list starts closed.
+if (matchMedia('(max-width: 959px)').matches) document.querySelector('nav details').open = false;
+</script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<!-- Made from docs/features.md by tool/docs/build.dart. Change it there. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Splitlr docs: Features</title>
+<meta name="description" content="Everything Splitlr can do, and where to find it. A phone and the website do the same, apart from a few things a browser can&#39;t.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EDEDED" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141211" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="../../icons/mark.svg">
+<link rel="preload" href="../fonts/wide-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<header>
+<a class="brand" href="../"><i role="img" aria-label="Splitlr"></i><b>Docs</b></a>
+<a class="open" href="../../"><span>Open Splitlr</span></a>
+</header>
+<nav aria-label="Docs">
+<details open>
+<summary>All pages</summary>
+<ul>
+<li><a href="../">Start</a></li>
+<li><a href="../features/" aria-current="page">Features</a>
+<ol><li><a href="#getting-started">Getting started</a></li><li><a href="#adding-a-bill">Adding a bill</a></li><li><a href="#groups">Groups</a></li><li><a href="#friends">Friends</a></li><li><a href="#settling-up">Settling up</a></li><li><a href="#personal-debts">Personal debts</a></li><li><a href="#interest">Interest</a></li><li><a href="#your-spending">Your spending</a></li><li><a href="#finding-things">Finding things</a></li><li><a href="#what-you-hear-about">What you hear about</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#your-data">Your data</a></li><li><a href="#look">Look</a></li><li><a href="#phone-and-website">Phone and website</a></li><li><a href="#left-out-on-purpose">Left out on purpose</a></li></ol></li>
+<li><a href="../pages/">Pages</a></li>
+<li><a href="../design/">Design</a></li>
+<li><a href="../money/">Money</a></li>
+<li><a href="../data/">Data</a></li>
+<li><a href="../code/">Code</a></li>
+<li><a href="../changes/">Changes</a></li>
+<li><a href="../setup/">Setup</a></li>
+<li><a href="../steps/">Steps</a></li>
+</ul>
+</details>
+</nav>
+<main id="text">
+<div class="lead">
+<h1 id="features">Features</h1>
+<p>Everything Splitlr can do, and where to find it. A phone and the website do the same, apart from <a href="#phone-and-website">a few things a browser can't</a>.</p>
+</div>
+<section>
+<h2 id="getting-started">Getting started</h2>
+<ul>
+<li><strong>Sign in with Google.</strong> It's the only kind of account. Sharing with friends and using a second device need one.</li>
+<li><strong>Or start without an account.</strong> Everything stays on the device. Signing in later brings all of it along.</li>
+<li><strong>Your mobile number and UPI ID</strong> are asked for once after signing in. <em>Not now</em> is fine, and both can be changed in Settings. Friends find you by the number and pay you at the UPI ID.</li>
+<li><strong>Someone new sees what to do in pictures:</strong> a new group, joining one, bringing one from Splitwise, or one of six everyday bills to tap.</li>
+<li><strong>It works offline.</strong> Bills and debts can be read and written without a signal, and catch up later. Signing in, inviting, joining and new exchange rates need the internet.</li>
+</ul>
+<div class="shots">
+<figure class="tall"><a href="../pictures/phone-new.webp"><img src="../pictures/phone-new.webp" alt="First look at Home on a phone, with ways to start a group and six everyday bills" width="588" height="1278" loading="lazy" decoding="async" /></a>
+<figcaption>Someone new</figcaption>
+</figure>
+<figure class="tall"><a href="../pictures/phone-quick.webp"><img src="../pictures/phone-quick.webp" alt="Quick add with a sentence and what the app made of it" width="588" height="1278" loading="lazy" decoding="async" /></a>
+<figcaption>Typed like a message</figcaption>
+</figure>
+<figure class="tall"><a href="../pictures/phone-bill.webp"><img src="../pictures/phone-bill.webp" alt="The form for a new bill" width="588" height="1278" loading="lazy" decoding="async" /></a>
+<figcaption>A new bill</figcaption>
+</figure>
+</div>
+</section>
+<section>
+<h2 id="adding-a-bill">Adding a bill</h2>
+<p>With the round <strong>+</strong> on a phone, the line on the website's Home, or <strong>Add a bill</strong> on the page of a friend or a group.</p>
+<h3 id="typed-like-a-message">Typed like a message</h3>
+<div class="table">
+<table>
+<thead>
+<tr>
+<th>You type</th>
+<th>Splitlr understands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dinner 1200 with Ravi and Priya</code></td>
+<td>₹1,200, split between the three of you</td>
+</tr>
+<tr>
+<td><code>Ravi paid 900 for lunch with Priya</code></td>
+<td>Ravi paid it</td>
+</tr>
+<tr>
+<td><code>petrol 2000 in Goa</code></td>
+<td>It belongs to the group Goa trip</td>
+</tr>
+<tr>
+<td><code>tea 40 yesterday</code></td>
+<td>Your own spending, a day ago</td>
+</tr>
+<tr>
+<td><code>rent 20000 with Arjun 60/<wbr>40</code></td>
+<td>You take 60%, Arjun 40%</td>
+</tr>
+<tr>
+<td><code>dinner 1200 Ravi 300 Priya 500</code></td>
+<td>Exact amounts, and the rest is yours</td>
+</tr>
+<tr>
+<td><code>paid 500 for Ravi</code></td>
+<td>All of it is Ravi's</td>
+</tr>
+<tr>
+<td><code>hotel $80 with Ravi</code></td>
+<td>In dollars</td>
+</tr>
+<tr>
+<td><code>lent 500 to Ravi</code></td>
+<td>A personal debt</td>
+</tr>
+<tr>
+<td><code>Ravi paid me back 500</code></td>
+<td>Money that came back</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Amounts can be <code>1,200</code>, <code>1.2k</code>, <code>1.5 lakh</code> or <code>1200/<wbr>-</code>, and a small slip in a longer name is no problem. There is no AI model behind it, and nothing is sent anywhere. You always see the filled-in form before anything is saved. Whoever doesn't want to type a sentence picks <strong>Shared bill</strong>, <strong>Personal debt</strong> or <strong>My spending</strong> below it.</p>
+<h3 id="the-form">The form</h3>
+<ul>
+<li><strong>The amount</strong> takes sums such as <code>120+80</code> and any of 48 currencies, at the day's rate or your own.</li>
+<li><strong>What it was for</strong> picks the picture and the category: 384 pictures in 13 categories, and <em>Other</em>. It reads English, Hindi and other Indian languages, in Latin letters and nine Indian scripts. Tap the picture to choose another. The same words get that one the next time.</li>
+<li><strong>Who it's with:</strong> friends, a group, a new group, or just you.</li>
+<li><strong>Who paid:</strong> you, somebody else, several people together, or the trip pool.</li>
+<li><strong>The date, a note and a photo of the bill.</strong></li>
+<li><strong>More options</strong>, for shared bills: <a href="#interest">interest after a free time</a>, and for a new one also repeating it every week, every two weeks, every month or every year.</li>
+<li>Whoever leaves with something half written is asked first.</li>
+</ul>
+<h3 id="six-ways-to-split">Six ways to split</h3>
+<div class="table">
+<table>
+<thead>
+<tr>
+<th>Way</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Equally</td>
+<td>₹1,200 between three is ₹400 each. Tick who takes part</td>
+</tr>
+<tr>
+<td>Exact amounts</td>
+<td>Ravi 300, Priya 500, you 400</td>
+</tr>
+<tr>
+<td>Percentages</td>
+<td>60% and 40%</td>
+</tr>
+<tr>
+<td>Shares</td>
+<td>A couple takes 2 shares, a friend takes 1</td>
+</tr>
+<tr>
+<td>Adjustments</td>
+<td>Equal, but Ravi had ₹200 more</td>
+</tr>
+<tr>
+<td>By item</td>
+<td>Each dish goes to whoever had it, with quantities. Tax, charges, tip and discount are shared in proportion</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="reading-a-paper-bill">Reading a paper bill</h3>
+<p><em>On Android.</em> <strong>Scan</strong> takes a photo of a bill, or a screenshot of an order, and finds its items, quantities, tax, discount and total. Then you tap who had what. The words are read on the phone itself, without any service, and only in Latin letters. The photo stays with the bill, so everybody in the group can open it once you save. Take it off in the form if you don't want that.</p>
+</section>
+<section>
+<h2 id="groups">Groups</h2>
+<div class="shots">
+<figure class="tall"><a href="../pictures/phone-group.webp"><img src="../pictures/phone-group.webp" alt="A group with its photo, what you get, and its bills" width="588" height="1278" loading="lazy" decoding="async" /></a>
+<figcaption>A group</figcaption>
+</figure>
+<figure class="tall"><a href="../pictures/phone-balances.webp"><img src="../pictures/phone-balances.webp" alt="Who still has to pay whom in a group" width="588" height="1278" loading="lazy" decoding="async" /></a>
+<figcaption>Balances</figcaption>
+</figure>
+<figure class="tall"><a href="../pictures/phone-invite.webp"><img src="../pictures/phone-invite.webp" alt="Inviting people to a group" width="588" height="1278" loading="lazy" decoding="async" /></a>
+<figcaption>Inviting</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Trips, homes, couples, events and others</strong>, each with a photo: 13 come with the app, or add your own.</li>
+<li><strong>Friends don't need the app.</strong> Add a name, or pick people from your contacts. They can take over their name later, with everything that is on it.</li>
+<li><strong>Three ways in:</strong> an invite link lets people in without asking anybody, once they've signed in and said which name is theirs. Its QR code does the same. A group ID of six letters and numbers can be read out over the phone. Whoever uses it asks first, and anyone in the group can let them in. A new link ends the old one.</li>
+<li><strong>Bills, Balances, Charts.</strong> All bills by month, who still has to pay whom, and what was spent by month, by category and by person.</li>
+<li><strong>Fewest payments.</strong> If Ravi owes you and you owe Priya, Ravi just pays Priya. It can be turned off.</li>
+<li><strong>A usual split</strong> that new bills start with, and interest for new bills.</li>
+<li><strong>Trip pool.</strong> Everyone puts money in one pot, one person holds it, and bills are paid from it.</li>
+<li><strong>Repeating bills</strong> add themselves once their day has come and somebody in the group opens the app. The group's settings list them all.</li>
+<li><strong>Comments and history.</strong> Each bill says who changed what and when, and has room for comments.</li>
+<li><strong>One currency for each group</strong>, chosen when it's made. Bills in others are converted.</li>
+<li><strong>Nothing is lost.</strong> Deleted bills and groups can come back. Whoever leaves or is removed keeps their name on old bills. That only works once nothing is open with them, and they can be brought back.</li>
+</ul>
+</section>
+<section>
+<h2 id="friends">Friends</h2>
+<ul>
+<li><strong>One list of everybody</strong>, biggest balance first, with everyone you're even with below.</li>
+<li><strong>One page for each friend:</strong> the amount between you, what to do about it, how it adds up from groups, bills between the two of you and personal debts, and the latest bills.</li>
+<li><strong>Their contact details:</strong> the number and the picture you pick are for you alone. Their name, and their UPI ID until they join, go into every group you add them to, where everybody can read them.</li>
+</ul>
+<h3 id="friends-find-each-other-by-number">Friends find each other by number</h3>
+<p>If you share bills with a friend and have their mobile number, you're asked &quot;Is this your Rohan?&quot; when somebody with that number joins. One tap, and every bill you share is on their side too, whether you added it before or after. Until you say yes they only learn that somebody added them. <em>Disconnect</em> takes the yes back. For somebody you only noted a personal debt about nothing happens at all, so they can't find out. <a href="../data/#finding-friends-by-number">How this stays private</a></p>
+<h3 id="telling-a-friend">Telling a friend</h3>
+<ul>
+<li><strong>Invite</strong> says what you share and has a link to it. It can be shown as a QR code too. After the first bill with a friend who isn't on Splitlr yet, <em>Tell Ravi</em> leads there.</li>
+<li><strong>Remind</strong> has the amount, what it was for and your UPI ID, and a link if they aren't on Splitlr yet.</li>
+</ul>
+<p>WhatsApp opens with the message, or you share or copy it. You read it, change it if you like, and press send. Splitlr never sends a message by itself.</p>
+</section>
+<section>
+<h2 id="settling-up">Settling up</h2>
+<div class="shots">
+<figure class="tall"><a href="../pictures/phone-friend.webp"><img src="../pictures/phone-friend.webp" alt="The page of one friend, with the amount and what to do about it" width="588" height="1278" loading="lazy" decoding="async" /></a>
+<figcaption>A friend</figcaption>
+</figure>
+<figure class="tall"><a href="../pictures/phone-settle.webp"><img src="../pictures/phone-settle.webp" alt="A payment: who pays whom, how much and how" width="588" height="1278" loading="lazy" decoding="async" /></a>
+<figcaption>A payment</figcaption>
+</figure>
+<figure class="tall"><a href="../pictures/phone-pay.webp"><img src="../pictures/phone-pay.webp" alt="Choosing the payment app" width="588" height="1278" loading="lazy" decoding="async" /></a>
+<figcaption>Paying</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Settle up</strong> lists your own payments first, biggest at the top, then those of others. <em>Other payment</em> writes down one between any two people.</li>
+<li><strong>Pay by UPI</strong>, for what you owe in rupees. On Android you pick one of the payment apps on your phone. It opens with your friend's UPI ID copied, or their number, and you paste it there. When you're back, Splitlr asks whether it went through, and writes it down. On the website there is a QR code to scan, with the amount in it. Payment apps have to refuse a payment to a person that another app has filled in (<a href="https://www.npci.org.in/uploads/UPI_Consolidated_Circular_f9c023a0ef.pdf">NPCI's UPI circular of 18 September 2026</a>, 7.9), so pasting it is as far as an app may go.</li>
+<li><strong>My QR</strong> shows your own code with the amount in it, for a friend who is standing next to you.</li>
+<li><strong>Paid already?</strong> Write down a payment by UPI, cash, bank or another way, all of it or a part, for today or a day before.</li>
+<li><strong>With or without interest.</strong> If something is on top, you decide whether it was paid, stays open or is let go.</li>
+<li><strong>A slip is no problem.</strong> Marking somebody as paid can be undone right away, and every payment can be changed or deleted later.</li>
+</ul>
+<p>Splitlr never moves money. It only writes down what people paid.</p>
+</section>
+<section>
+<h2 id="personal-debts">Personal debts</h2>
+<p>For what you lent or borrowed without telling anybody. Under <strong>Friends</strong>, then <strong>Personal</strong>.</p>
+<div class="shots">
+<figure class="tall"><a href="../pictures/phone-debt.webp"><img src="../pictures/phone-debt.webp" alt="Writing down a personal debt: who has the money now" width="588" height="1278" loading="lazy" decoding="async" /></a>
+<figcaption>A new one</figcaption>
+</figure>
+<figure class="tall"><a href="../pictures/phone-personal.webp"><img src="../pictures/phone-personal.webp" alt="A personal debt with its history" width="588" height="1278" loading="lazy" decoding="async" /></a>
+<figcaption>How it went</figcaption>
+</figure>
+<figure class="tall"><a href="../pictures/phone-public.webp"><img src="../pictures/phone-public.webp" alt="Choosing which entries a friend may see" width="588" height="1278" loading="lazy" decoding="async" /></a>
+<figcaption>Make it public</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Lent, borrowed, got back, paid back.</strong> One form, and the coin on it flies to whoever has the money.</li>
+<li><strong>Only you see them.</strong> The other person gets no message, sees nothing if they join later, and can't find out.</li>
+<li><strong>A due date</strong> with reminders on the phone: the day before, on the day, then after 3 and 7 days, and every week for two months.</li>
+<li><strong>Parts can come back</strong>, and what is left can be written off.</li>
+<li><strong>Interest</strong>, <strong>a note</strong> and <strong>a photo as proof</strong>, if you want them.</li>
+<li><strong>How it went:</strong> a line of the balance over time, and how long this friend usually takes to pay you back.</li>
+<li><strong>Hide them</strong> in Settings, or put a PIN in front of them.</li>
+</ul>
+<h3 id="make-it-public">Make it public</h3>
+<p>When the time is right, show a friend what you noted down. Tick all entries or some of them, and they see each one with its own date, note and photo. They hear about it once, not once for every entry. A friend who isn't on Splitlr yet sees it once they join. Or show only the sum, without the history. New entries can be shown as you write them. <strong>It can't be taken back</strong>, and the app says so before it shows anything. What was shown becomes an ordinary shared bill and leaves your private list in the same step, so nothing counts twice.</p>
+</section>
+<section>
+<h2 id="interest">Interest</h2>
+<p>Off unless you want it. A bill or a debt is free until a day, and costs something after that, a bit like a credit card. It works for one bill, for all new bills in a group, and for personal debts. In shared bills it stands next to the balance and never goes into it by itself. In personal debts it's part of the sum. Whoever gets the money can always let it go. <a href="../money/#interest">How it's worked out</a></p>
+</section>
+<section>
+<h2 id="your-spending">Your spending</h2>
+<ul>
+<li>Your share of every bill and what you bought alone, in one place. It's the first row under <strong>Activity</strong>, with what you spent this month.</li>
+<li>A monthly budget for everything, with what is left for each day, and one for each category.</li>
+<li>Charts by category and by month.</li>
+</ul>
+<div class="shots">
+<figure class="tall"><a href="../pictures/phone-spending.webp"><img src="../pictures/phone-spending.webp" alt="What you spent this month, by category" width="588" height="1278" loading="lazy" decoding="async" /></a>
+<figcaption>Your spending</figcaption>
+</figure>
+<figure class="tall"><a href="../pictures/phone-activity.webp"><img src="../pictures/phone-activity.webp" alt="What happened in your groups" width="588" height="1278" loading="lazy" decoding="async" /></a>
+<figcaption>Activity</figcaption>
+</figure>
+<figure class="tall"><a href="../pictures/phone-settings.webp"><img src="../pictures/phone-settings.webp" alt="Settings" width="588" height="1278" loading="lazy" decoding="async" /></a>
+<figcaption>Settings</figcaption>
+</figure>
+</div>
+</section>
+<section>
+<h2 id="finding-things">Finding things</h2>
+<p><strong>Search</strong> looks through names, notes, people, items and amounts. It can be narrowed down by kind, date, group, person, category and amount, and adds up what it found.</p>
+</section>
+<section>
+<h2 id="what-you-hear-about">What you hear about</h2>
+<ul>
+<li><strong>Activity</strong> lists what happened in your groups, with a mark for what is new. Personal debts never show up there.</li>
+<li><strong>Reminders</strong> <em>(Android)</em> for due dates and for bills whose free time is about to end.</li>
+<li><strong>Notifications from friends</strong> <em>(Android)</em> when somebody adds, changes or pays something. They need <a href="../setup/#6-notify-friends-optional">a small free service</a> that whoever runs the app sets up once.</li>
+</ul>
+</section>
+<section>
+<h2 id="privacy">Privacy</h2>
+<ul>
+<li><strong>A PIN</strong> for the whole app or only for personal debts, and a fingerprint on Android. After every five wrong tries there is a wait, twice as long each time. It locks again when the app was away for half a minute, and reminders then don't say who or how much.</li>
+<li><strong>Forgot the PIN?</strong> Signing in with Google again turns the lock off. Without an account the only way is to clear the app's storage, and that erases everything.</li>
+<li><strong>Covered in the list of recent apps</strong> while a lock is on.</li>
+<li><strong>Signing out</strong> takes your data and the PIN off this device. The data stays in your account.</li>
+<li><strong>No ads and no analytics.</strong> Splitlr doesn't count or watch what you do.</li>
+<li><a href="../data/">What is saved, who can see it, and what leaves the device</a></li>
+</ul>
+</section>
+<section>
+<h2 id="your-data">Your data</h2>
+<ul>
+<li><strong>Back up</strong> everything into one file, and <strong>restore</strong> it. Restoring brings back what is missing and leaves everything newer as it is. Groups you're still in are left alone, and one you've lost comes back as a copy with only you in it.</li>
+<li><strong>Bring from Splitwise:</strong> a group's spreadsheet becomes a group with all its bills and payments. Photos and comments stay in Splitwise.</li>
+<li><strong>Deleted things can come back:</strong> groups in Settings, bills in the settings of their group, personal debts at the end of <em>Personal</em>. Your own spending only right away, with <em>Undo</em>.</li>
+</ul>
+</section>
+<section>
+<h2 id="look">Look</h2>
+<ul>
+<li>Light, dark, or the same as the device.</li>
+<li>A wooden figure for everyone without a photo: 20 of them, handed out so that friends look different, and you can pick another.</li>
+<li>The opening film can be turned off, or watched again.</li>
+</ul>
+</section>
+<section>
+<h2 id="phone-and-website">Phone and website</h2>
+<div class="table rows named">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Phone app</th>
+<th>Website</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reading a paper bill</td>
+<td data-th="Phone app">
+<div>Yes</div>
+</td>
+<td data-th="Website">
+<div>No</div>
+</td>
+</tr>
+<tr>
+<td>Paying</td>
+<td data-th="Phone app">
+<div>Opens a payment app, or shows a QR code</div>
+</td>
+<td data-th="Website">
+<div>Shows a QR code</div>
+</td>
+</tr>
+<tr>
+<td>Your contacts</td>
+<td data-th="Phone app">
+<div>A list inside the app, once Android allows it</div>
+</td>
+<td data-th="Website">
+<div>Only in Chrome on Android, where the phone shows its list</div>
+</td>
+</tr>
+<tr>
+<td>Reminders and notifications</td>
+<td data-th="Phone app">
+<div>Yes</div>
+</td>
+<td data-th="Website">
+<div>No, a closed page can't show them</div>
+</td>
+</tr>
+<tr>
+<td>Unlocking</td>
+<td data-th="Phone app">
+<div>PIN or fingerprint</div>
+</td>
+<td data-th="Website">
+<div>PIN</div>
+</td>
+</tr>
+<tr>
+<td>Home comes in piece by piece</td>
+<td data-th="Phone app">
+<div>No</div>
+</td>
+<td data-th="Website">
+<div>On wide windows</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section>
+<h2 id="left-out-on-purpose">Left out on purpose</h2>
+<p>These were thought about and decided against. They aren't missing by accident:</p>
+<ul>
+<li>Moving money, cards, bank accounts and payment gateways</li>
+<li>PDF or Excel exports, and statements to share</li>
+<li>Reading SMS</li>
+<li>Sending SMS or WhatsApp messages by itself, because both cost money</li>
+<li>A chat</li>
+</ul>
+</section>
+<footer>
+<a href="../"><small>Before</small> Start</a>
+<a href="../pages/"><small>Next</small> Pages</a>
+</footer>
+</main>
+<script>
+// On a small window the list starts closed.
+if (matchMedia('(max-width: 959px)').matches) document.querySelector('nav details').open = false;
+</script>
+</body>
+</html>

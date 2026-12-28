@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<!-- Made from docs/code.md by tool/docs/build.dart. Change it there. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Splitlr docs: Code</title>
+<meta name="description" content="How Splitlr is built, what every file is for, and how it&#39;s tested. For how to change it, see Changes.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EDEDED" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141211" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="../../icons/mark.svg">
+<link rel="preload" href="../fonts/wide-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<header>
+<a class="brand" href="../"><i role="img" aria-label="Splitlr"></i><b>Docs</b></a>
+<a class="open" href="../../"><span>Open Splitlr</span></a>
+</header>
+<nav aria-label="Docs">
+<details open>
+<summary>All pages</summary>
+<ul>
+<li><a href="../">Start</a></li>
+<li><a href="../features/">Features</a></li>
+<li><a href="../pages/">Pages</a></li>
+<li><a href="../design/">Design</a></li>
+<li><a href="../money/">Money</a></li>
+<li><a href="../data/">Data</a></li>
+<li><a href="../code/" aria-current="page">Code</a>
+<ol><li><a href="#built-with">Built with</a></li><li><a href="#the-folders">The folders</a></li><li><a href="#how-a-change-travels">How a change travels</a></li><li><a href="#every-file">Every file</a></li><li><a href="#the-websites-start">The website&#39;s start</a></li><li><a href="#tests">Tests</a></li></ol></li>
+<li><a href="../changes/">Changes</a></li>
+<li><a href="../setup/">Setup</a></li>
+<li><a href="../steps/">Steps</a></li>
+</ul>
+</details>
+</nav>
+<main id="text">
+<div class="lead">
+<h1 id="code">Code</h1>
+<p>How Splitlr is built, what every file is for, and how it's tested. For how to change it, see <a href="../changes/">Changes</a>.</p>
+</div>
+<section>
+<h2 id="built-with">Built with</h2>
+<div class="table">
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Which</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>App and website</td>
+<td>Flutter 3.50.4 with Dart, one code for both</td>
+</tr>
+<tr>
+<td>Pages and addresses</td>
+<td><code>go_router</code></td>
+</tr>
+<tr>
+<td>State</td>
+<td>Riverpod</td>
+</tr>
+<tr>
+<td>On the device</td>
+<td><code>sembast</code>: a file on Android, IndexedDB in a browser</td>
+</tr>
+<tr>
+<td>Shared</td>
+<td>Firebase: Google sign-in, Cloud Firestore, Hosting</td>
+</tr>
+<tr>
+<td>Notifications</td>
+<td>A small Cloudflare Worker and Firebase Cloud Messaging</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td><code>flutter test</code>, and Node.js for the database rules</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Every package has an exact version in <code>pubspec.yaml</code>. A newer one comes in on purpose and with all tests, never by itself.</p>
+</section>
+<section>
+<h2 id="the-folders">The folders</h2>
+<div class="table">
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>What is in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lib/<wbr>core</code></td>
+<td>The thinking: money, splits, interest, sentences, bills. No pages in here, and no Flutter</td>
+</tr>
+<tr>
+<td><code>lib/<wbr>data</code></td>
+<td>Saving and loading</td>
+</tr>
+<tr>
+<td><code>lib/<wbr>app</code></td>
+<td>State, addresses and build settings</td>
+</tr>
+<tr>
+<td><code>lib/<wbr>services</code></td>
+<td>What the phone or the browser does: signing in, camera, contacts, notifications, lock</td>
+</tr>
+<tr>
+<td><code>lib/<wbr>ui</code></td>
+<td>Everything you can see</td>
+</tr>
+<tr>
+<td><code>lib/<wbr>dev</code></td>
+<td>Made-up people and bills, for tests and pictures</td>
+</tr>
+<tr>
+<td><code>test</code></td>
+<td>The tests of all that</td>
+</tr>
+<tr>
+<td><code>assets</code></td>
+<td>Pictures and fonts, with their licences beside them</td>
+</tr>
+<tr>
+<td><code>web</code></td>
+<td>The page around the website, the opening film, and these docs</td>
+</tr>
+<tr>
+<td><code>android</code></td>
+<td>The Android app around it: permissions, payment apps, contacts, signing</td>
+</tr>
+<tr>
+<td><code>firestore.rules</code></td>
+<td>Who can read and write what in the database</td>
+</tr>
+<tr>
+<td><code>push</code></td>
+<td>The service that notifies friends</td>
+</tr>
+<tr>
+<td><code>landing</code></td>
+<td>A page for people who don't know Splitlr yet. Plain HTML, not online yet</td>
+</tr>
+<tr>
+<td><code>tool</code></td>
+<td>Setting up Firebase, testing the rules, making the word list, the film and these docs</td>
+</tr>
+<tr>
+<td><code>docs</code></td>
+<td>The text of these pages</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section>
+<h2 id="how-a-change-travels">How a change travels</h2>
+<ol>
+<li>A page asks for something, such as saving a bill, by calling one method of the <strong>ledger</strong> (<code>lib/<wbr>data/<wbr>ledger.dart</code>). Nearly every change is a method there. Photos, phones for notifications, moving in and restoring write by themselves.</li>
+<li>The ledger turns it into one write that lands as a whole or not at all, with a line for the history if the others in a group should know. Very long ones, such as an import, go in several.</li>
+<li>The <strong>store</strong> saves it on the device at once, and Firestore sends it on when there is a signal.</li>
+<li>The store tells whoever is listening. The <strong>books</strong> (<code>lib/<wbr>data/<wbr>books.dart</code>) work out balances and lists from the plain records.</li>
+<li><strong>Providers</strong> (<code>lib/<wbr>app/<wbr>state.dart</code>) hand the result to the pages, and these draw themselves again.</li>
+</ol>
+<p>So a balance is never saved anywhere. It's always worked out from the bills, which is why it can't be wrong in one place and right in another.</p>
+</section>
+<section>
+<h2 id="every-file">Every file</h2>
+<h3 id="start-and-state">Start and state</h3>
+<div class="table">
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it's for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lib/<wbr>main.dart</code></td>
+<td>Starts everything: fonts, storage, sign-in, reminders, the opening, then the app</td>
+</tr>
+<tr>
+<td><code>lib/<wbr>app/<wbr>config.dart</code></td>
+<td>The version, and the settings of the Firebase project it was built for</td>
+</tr>
+<tr>
+<td><code>lib/<wbr>app/<wbr>router.dart</code></td>
+<td>Every address and its page</td>
+</tr>
+<tr>
+<td><code>lib/<wbr>app/<wbr>state.dart</code></td>
+<td>Who is signed in, settings, and everything the pages listen to. Also what goes on by itself: repeating bills, saying hello to friends who wait</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="the-thinking-libcore">The thinking: <code>lib/<wbr>core</code></h3>
+<div class="table">
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it's for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>money.dart</code></td>
+<td>Currencies, writing and reading amounts, and sharing an amount out to the last paisa</td>
+</tr>
+<tr>
+<td><code>split.dart</code></td>
+<td>The six ways to split</td>
+</tr>
+<tr>
+<td><code>balances.dart</code></td>
+<td>Who owes whom, and the fewest payments</td>
+</tr>
+<tr>
+<td><code>interest.dart</code></td>
+<td>Free until a day, then interest</td>
+</tr>
+<tr>
+<td><code>loans.dart</code></td>
+<td>Personal debts: what is open, and when to remind</td>
+</tr>
+<tr>
+<td><code>dates.dart</code></td>
+<td>Days, how they're said, and what repeats when</td>
+</tr>
+<tr>
+<td><code>quick_add.dart</code></td>
+<td>Turns &quot;dinner 1200 with Ravi&quot; into a filled-in form</td>
+</tr>
+<tr>
+<td><code>bill_reader.dart</code></td>
+<td>Finds items, tax and total in the text of a photographed bill</td>
+</tr>
+<tr>
+<td><code>pictures.dart</code></td>
+<td>Which picture and category fit the name of a bill, and which photo fits a group</td>
+</tr>
+<tr>
+<td><code>words.g.dart</code></td>
+<td>The words for that. Made by <code>tool/<wbr>words/<wbr>build.py</code>, never edited by hand</td>
+</tr>
+<tr>
+<td><code>categories.dart</code></td>
+<td>The categories</td>
+</tr>
+<tr>
+<td><code>figures.dart</code></td>
+<td>Which wooden figure stands for whom</td>
+</tr>
+<tr>
+<td><code>numbers.dart</code></td>
+<td>Mobile numbers written the same way whoever typed them, and the code made from them</td>
+</tr>
+<tr>
+<td><code>upi.dart</code></td>
+<td>UPI IDs and what is in a UPI QR code</td>
+</tr>
+<tr>
+<td><code>remind.dart</code></td>
+<td>The words of reminders and invites</td>
+</tr>
+<tr>
+<td><code>splitwise_csv.dart</code></td>
+<td>Reads the spreadsheet that Splitwise exports</td>
+</tr>
+<tr>
+<td><code>ids.dart</code></td>
+<td>IDs for records, group IDs and the secret of invite links</td>
+</tr>
+<tr>
+<td><code>problem.dart</code></td>
+<td>Something that went wrong, in words a person can act on</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="saving-libdata">Saving: <code>lib/<wbr>data</code></h3>
+<div class="table">
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it's for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>models.dart</code></td>
+<td>Every kind of record, and how it's read from the database</td>
+</tr>
+<tr>
+<td><code>ledger.dart</code></td>
+<td>Every change the app can make</td>
+</tr>
+<tr>
+<td><code>books.dart</code></td>
+<td>Balances, lists, reminders and totals, worked out from the records</td>
+</tr>
+<tr>
+<td><code>doc_store.dart</code></td>
+<td>The one way to read and write, whatever is behind it</td>
+</tr>
+<tr>
+<td><code>local_store.dart</code></td>
+<td>The version that keeps everything on the device</td>
+</tr>
+<tr>
+<td><code>firestore_store.dart</code></td>
+<td>The version that syncs, and asks only for what is new</td>
+</tr>
+<tr>
+<td><code>open_db_io.dart</code>, <code>open_db_web.dart</code></td>
+<td>Opens the storage of a phone or of a browser</td>
+</tr>
+<tr>
+<td><code>transfer.dart</code></td>
+<td>From the device into an account, and to and from a backup</td>
+</tr>
+<tr>
+<td><code>photos.dart</code></td>
+<td>Where photos are kept</td>
+</tr>
+<tr>
+<td><code>shrink.dart</code>, <code>shrink_io.dart</code>, <code>shrink_web.dart</code></td>
+<td>Makes photos small, on a phone and in a browser</td>
+</tr>
+<tr>
+<td><code>rates.dart</code></td>
+<td>Exchange rates</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="phone-and-browser-libservices">Phone and browser: <code>lib/<wbr>services</code></h3>
+<p>Files that end in <code>_io</code> or <code>_mobile</code> are for phones, those in <code>_web</code> for browsers.</p>
+<div class="table">
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it's for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cloud.dart</code></td>
+<td>Signing in with Google, and the connection to Firebase</td>
+</tr>
+<tr>
+<td><code>push.dart</code></td>
+<td>Notifications between friends</td>
+</tr>
+<tr>
+<td><code>reminders.dart</code>, <code>reminders_mobile.dart</code>, <code>reminders_web.dart</code></td>
+<td>Reminders on the phone</td>
+</tr>
+<tr>
+<td><code>contacts.dart</code>, <code>contacts_mobile.dart</code>, <code>contacts_web.dart</code></td>
+<td>People from the phone's contacts</td>
+</tr>
+<tr>
+<td><code>pay.dart</code></td>
+<td>The payment apps on the phone, and saving a QR code among the photos</td>
+</tr>
+<tr>
+<td><code>scanner.dart</code>, <code>scanner_mobile.dart</code>, <code>scanner_web.dart</code></td>
+<td>Reads the text off a photographed bill</td>
+</tr>
+<tr>
+<td><code>pictures.dart</code></td>
+<td>A photo from the camera or the gallery</td>
+</tr>
+<tr>
+<td><code>files.dart</code></td>
+<td>Saving and opening files, such as a backup</td>
+</tr>
+<tr>
+<td><code>pin.dart</code></td>
+<td>The PIN, and the wait after wrong ones</td>
+</tr>
+<tr>
+<td><code>biometrics.dart</code></td>
+<td>The fingerprint</td>
+</tr>
+<tr>
+<td><code>letter_picture.dart</code></td>
+<td>Finds out whether a Google picture is only a letter</td>
+</tr>
+<tr>
+<td><code>front.dart</code></td>
+<td>What the page in front of the app can be told</td>
+</tr>
+<tr>
+<td><code>film_clip.dart</code></td>
+<td>The film on a phone</td>
+</tr>
+<tr>
+<td><code>start_times.dart</code></td>
+<td>When each part of the start was done, for Settings, Version</td>
+</tr>
+<tr>
+<td><code>page.dart</code>, <code>page_io.dart</code>, <code>page_web.dart</code></td>
+<td>What only a browser page can do or lacks</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="building-blocks-libui">Building blocks: <code>lib/<wbr>ui</code></h3>
+<p>What the pages are made of. Look here before making something new.</p>
+<div class="table">
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it's for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>theme.dart</code></td>
+<td>Colours, letters, corners, and how every standard part looks</td>
+</tr>
+<tr>
+<td><code>kit.dart</code></td>
+<td>The shared parts: pages, tiles, rows, sheets, messages, forms, buttons that wait</td>
+</tr>
+<tr>
+<td><code>parts.dart</code></td>
+<td>Round buttons with a word, tabs with a line, the coin that flies between two people</td>
+</tr>
+<tr>
+<td><code>cut.dart</code></td>
+<td>The logo's cut on what is there to press</td>
+</tr>
+<tr>
+<td><code>motion.dart</code></td>
+<td>How things come and go</td>
+</tr>
+<tr>
+<td><code>touches.dart</code></td>
+<td>Small movements: turning digits, shaking, the tick, paper rain</td>
+</tr>
+<tr>
+<td><code>highlight.dart</code></td>
+<td>What answers the mouse and the finger</td>
+</tr>
+<tr>
+<td><code>focus_ring.dart</code></td>
+<td>The line around what the keyboard is on</td>
+</tr>
+<tr>
+<td><code>art.dart</code></td>
+<td>The logo, the name, figures and bill pictures</td>
+</tr>
+<tr>
+<td><code>icons.dart</code></td>
+<td>The icons in use</td>
+</tr>
+<tr>
+<td><code>lettering.dart</code></td>
+<td>Loads the fonts, for each layout only its own</td>
+</tr>
+<tr>
+<td><code>wall_hero.dart</code></td>
+<td>The green or rust wall with a figure and an amount</td>
+</tr>
+<tr>
+<td><code>seat.dart</code></td>
+<td>The friends on their round seat</td>
+</tr>
+<tr>
+<td><code>figures.dart</code></td>
+<td>Picking a wooden figure</td>
+</tr>
+<tr>
+<td><code>bill_pictures.dart</code></td>
+<td>Picking a picture for a bill</td>
+</tr>
+<tr>
+<td><code>covers.dart</code></td>
+<td>A group's photo, and picking one</td>
+</tr>
+<tr>
+<td><code>charts.dart</code></td>
+<td>Charts</td>
+</tr>
+<tr>
+<td><code>balance_line.dart</code></td>
+<td>The line of a personal debt over time</td>
+</tr>
+<tr>
+<td><code>entry_row.dart</code></td>
+<td>A bill or payment in a list</td>
+</tr>
+<tr>
+<td><code>face_row.dart</code></td>
+<td>Everybody you know in a row of faces</td>
+</tr>
+<tr>
+<td><code>photo_view.dart</code></td>
+<td>The photo of a bill</td>
+</tr>
+<tr>
+<td><code>qr.dart</code></td>
+<td>QR codes</td>
+</tr>
+<tr>
+<td><code>prefill.dart</code></td>
+<td>What a form starts with</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="pages-libui">Pages: <code>lib/<wbr>ui</code></h3>
+<div class="table">
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it's for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shell.dart</code></td>
+<td>The bar at the bottom of a phone and at the top of the website</td>
+</tr>
+<tr>
+<td><code>home.dart</code></td>
+<td>Home, on a phone and on the website</td>
+</tr>
+<tr>
+<td><code>balances_tile.dart</code></td>
+<td>The switch, and who owes what</td>
+</tr>
+<tr>
+<td><code>trip_row.dart</code></td>
+<td>The groups as photos on the website's Home</td>
+</tr>
+<tr>
+<td><code>first_look.dart</code></td>
+<td>What someone new sees</td>
+</tr>
+<tr>
+<td><code>own_pictures.dart</code></td>
+<td>Keeps Home's pictures ready for the next start</td>
+</tr>
+<tr>
+<td><code>opening.dart</code>, <code>home_opening.dart</code></td>
+<td>How Home comes in on the website</td>
+</tr>
+<tr>
+<td><code>phone_start.dart</code></td>
+<td>The page in front of the phone app</td>
+</tr>
+<tr>
+<td><code>friends.dart</code></td>
+<td>All friends, and one friend</td>
+</tr>
+<tr>
+<td><code>groups.dart</code></td>
+<td>All groups, and a new one</td>
+</tr>
+<tr>
+<td><code>group_page.dart</code>, <code>group_bits.dart</code>, <code>group_charts.dart</code></td>
+<td>One group</td>
+</tr>
+<tr>
+<td><code>group_settings.dart</code></td>
+<td>A group's settings, usual split and deleted bills</td>
+</tr>
+<tr>
+<td><code>invite.dart</code></td>
+<td>Adding people, invite links, joining</td>
+</tr>
+<tr>
+<td><code>pool_page.dart</code></td>
+<td>Trip pool</td>
+</tr>
+<tr>
+<td><code>quick_add_sheet.dart</code></td>
+<td>Typing a bill like a message</td>
+</tr>
+<tr>
+<td><code>expense_editor.dart</code>, <code>split_editor.dart</code></td>
+<td>The form for a bill, and how it's split</td>
+</tr>
+<tr>
+<td><code>expense_page.dart</code></td>
+<td>One bill, with comments and history</td>
+</tr>
+<tr>
+<td><code>people_picker.dart</code>, <code>contact_list.dart</code></td>
+<td>Choosing people</td>
+</tr>
+<tr>
+<td><code>interest_sheet.dart</code></td>
+<td>Setting interest</td>
+</tr>
+<tr>
+<td><code>settle.dart</code></td>
+<td>Settling up and writing down a payment</td>
+</tr>
+<tr>
+<td><code>pay_sheet.dart</code></td>
+<td>Paying in a payment app</td>
+</tr>
+<tr>
+<td><code>mark_paid.dart</code></td>
+<td>Marking somebody as paid, and noticing when everything is settled</td>
+</tr>
+<tr>
+<td><code>private.dart</code>, <code>private_actions.dart</code></td>
+<td>Personal debts</td>
+</tr>
+<tr>
+<td><code>loan_editor.dart</code></td>
+<td>The form for a personal debt</td>
+</tr>
+<tr>
+<td><code>make_public.dart</code></td>
+<td>Showing personal debts to a friend</td>
+</tr>
+<tr>
+<td><code>tell.dart</code></td>
+<td>The message for a friend who isn't here yet</td>
+</tr>
+<tr>
+<td><code>activity.dart</code></td>
+<td>What happened</td>
+</tr>
+<tr>
+<td><code>spending.dart</code></td>
+<td>Your spending and budgets</td>
+</tr>
+<tr>
+<td><code>search.dart</code></td>
+<td>Search</td>
+</tr>
+<tr>
+<td><code>settings.dart</code></td>
+<td>Settings</td>
+</tr>
+<tr>
+<td><code>import_page.dart</code></td>
+<td>Bring from Splitwise</td>
+</tr>
+<tr>
+<td><code>lock.dart</code></td>
+<td>The PIN in front of the app or of personal debts</td>
+</tr>
+<tr>
+<td><code>welcome.dart</code></td>
+<td>Signing in</td>
+</tr>
+<tr>
+<td><code>number_page.dart</code></td>
+<td>Mobile number and UPI ID, and &quot;Is this your Rohan?&quot;</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="made-up-people-libdev">Made-up people: <code>lib/<wbr>dev</code></h3>
+<div class="table">
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it's for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>demo.dart</code></td>
+<td>A trip, a flat and personal debts of people who don't exist</td>
+</tr>
+<tr>
+<td><code>examples.dart</code></td>
+<td>Made-up contacts and payment apps, for a phone shown inside a page</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section>
+<h2 id="the-websites-start">The website's start</h2>
+<ol>
+<li><code>web/<wbr>index.html</code> shows the logo at once, before anything else is loaded.</li>
+<li><code>web/<wbr>film.js</code> plays <a href="../design/#the-opening">the film or only the logo</a>. It's a video and whole pieces that the browser moves by itself, so it stays smooth while the app starts.</li>
+<li><code>web/<wbr>flutter_bootstrap.js</code> picks the build: WebAssembly for Chrome and Edge, which is smaller and draws faster, JavaScript for all others and wherever the first doesn't load.</li>
+<li>The app starts behind the film. Home is put together and rehearsed there, because a browser stops for a moment the first time something is drawn.</li>
+<li>The page in front is cut open, and the pieces of Home come in.</li>
+</ol>
+<p>The film is in <code>web/<wbr>film</code>, wide and tall, as WebM and as MP4 for older browsers. <code>tool/<wbr>film</code> has the 3D scene it was drawn from. If it doesn't come, the logo stands in for it.</p>
+<p><strong>Settings, Version</strong> says when each part of the last start was done. That's the first thing to look at when a start is slow.</p>
+<h3 id="keeping-it-light">Keeping it light</h3>
+<ul>
+<li>Built with <code>--wasm --web-content-hash</code>. The hash in a file's name lets a browser keep it until it changes, see the headers in <code>firebase.json</code>.</li>
+<li>Each layout only loads its own fonts, and only the icons named in <code>lib/<wbr>ui/<wbr>icons.dart</code> are in the build.</li>
+<li>Pictures are WebP, and no larger than they're shown. Photos are shrunk by the browser itself before they're saved.</li>
+</ul>
+</section>
+<section>
+<h2 id="tests">Tests</h2>
+<p>All of them run for every change on GitHub, and with one command on a computer:</p>
+<pre><code class="language-bash">flutter test
+</code></pre>
+<p>Each starts at the same made-up moment, so it sees the same on any day.</p>
+<div class="table">
+<table>
+<thead>
+<tr>
+<th>File in <code>test</code></th>
+<th>What it watches over</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>money_test.dart</code></td>
+<td>Amounts, splits, balances, fewest payments, personal debts, what repeats</td>
+</tr>
+<tr>
+<td><code>interest_test.dart</code>, <code>interest_check.dart</code></td>
+<td>The sums of interest, checked by a second calculation</td>
+</tr>
+<tr>
+<td><code>interest_ui_test.dart</code>, <code>interest_paid_test.dart</code></td>
+<td>Setting interest, and paying with it</td>
+</tr>
+<tr>
+<td><code>readers_test.dart</code></td>
+<td>Typed sentences, photographed bills, the Splitwise file</td>
+</tr>
+<tr>
+<td><code>pictures_test.dart</code></td>
+<td>Pictures and categories, also against more than 900 titles written by people who never saw the word list</td>
+</tr>
+<tr>
+<td><code>numbers_test.dart</code>, <code>friends_by_number_test.dart</code></td>
+<td>Mobile numbers, and friends finding each other</td>
+</tr>
+<tr>
+<td><code>store_test.dart</code></td>
+<td>Saving, history, moving into an account, backups, photos</td>
+</tr>
+<tr>
+<td><code>screens_test.dart</code></td>
+<td>Almost every page in seven sizes, with large letters and the keyboard open: nothing is cut off, covered or in the way</td>
+</tr>
+<tr>
+<td><code>home_test.dart</code>, <code>opening_test.dart</code>, <code>phone_start_test.dart</code></td>
+<td>Home, its opening, and what comes before</td>
+</tr>
+<tr>
+<td><code>first_look_test.dart</code></td>
+<td>What someone new sees</td>
+</tr>
+<tr>
+<td><code>groups_test.dart</code>, <code>found_test.dart</code></td>
+<td>Groups and bills, and mistakes that were found once</td>
+</tr>
+<tr>
+<td><code>private_test.dart</code>, <code>debt_test.dart</code>, <code>public_test.dart</code></td>
+<td>Personal debts, their page, and making them public</td>
+</tr>
+<tr>
+<td><code>pay_test.dart</code>, <code>settled_test.dart</code></td>
+<td>Paying, and what is said when nothing is open</td>
+</tr>
+<tr>
+<td><code>signin_test.dart</code>, <code>contacts_test.dart</code>, <code>photos_test.dart</code>, <code>letter_test.dart</code></td>
+<td>Signing in, contacts, photos, Google's letters</td>
+</tr>
+<tr>
+<td><code>amounts_test.dart</code></td>
+<td>Typing amounts key by key</td>
+</tr>
+<tr>
+<td><code>keys_test.dart</code>, <code>spoken_test.dart</code></td>
+<td>Using it without a mouse, and without seeing it</td>
+</tr>
+<tr>
+<td><code>motion_test.dart</code>, <code>touches_test.dart</code>, <code>highlight_test.dart</code></td>
+<td>How things move and light up</td>
+</tr>
+<tr>
+<td><code>cut_test.dart</code>, <code>logo_test.dart</code></td>
+<td>The cut and the logo</td>
+</tr>
+<tr>
+<td><code>demo_test.dart</code>, <code>version_test.dart</code></td>
+<td>The made-up people, and that the version is the same everywhere</td>
+</tr>
+<tr>
+<td><code>docs_test.dart</code></td>
+<td>That these pages match the code</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code>app.dart</code> starts the whole app for a test, and <code>flutter_test_config.dart</code> sets the clock.</p>
+<p>The database rules and the notification service are tested against Google's own Firestore emulator. That needs Node.js 22 and Java 25 or newer, and <code>npm install</code> in the <code>tool</code> folder once:</p>
+<pre><code class="language-bash">tool/test-rules.sh
+</code></pre>
+</section>
+<footer>
+<a href="../data/"><small>Before</small> Data</a>
+<a href="../changes/"><small>Next</small> Changes</a>
+</footer>
+</main>
+<script>
+// On a small window the list starts closed.
+if (matchMedia('(max-width: 959px)').matches) document.querySelector('nav details').open = false;
+</script>
+</body>
+</html>

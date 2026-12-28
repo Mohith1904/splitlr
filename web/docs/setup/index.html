@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<!-- Made from docs/SETUP.md by tool/docs/build.dart. Change it there. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Splitlr docs: Setup</title>
+<meta name="description" content="The app works without any of this: everything stays on your phone. Do this when
+you want to share groups with friends, keep two devices in step, or put the web
+app online.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EDEDED" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141211" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="../../icons/mark.svg">
+<link rel="preload" href="../fonts/wide-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<header>
+<a class="brand" href="../"><i role="img" aria-label="Splitlr"></i><b>Docs</b></a>
+<a class="open" href="../../"><span>Open Splitlr</span></a>
+</header>
+<nav aria-label="Docs">
+<details open>
+<summary>All pages</summary>
+<ul>
+<li><a href="../">Start</a></li>
+<li><a href="../features/">Features</a></li>
+<li><a href="../pages/">Pages</a></li>
+<li><a href="../design/">Design</a></li>
+<li><a href="../money/">Money</a></li>
+<li><a href="../data/">Data</a></li>
+<li><a href="../code/">Code</a></li>
+<li><a href="../changes/">Changes</a></li>
+<li><a href="../setup/" aria-current="page">Setup</a>
+<ol><li><a href="#1-create-the-project">1. Create the project</a></li><li><a href="#2-turn-on-google-sign-in">2. Turn on Google sign-in</a></li><li><a href="#3-let-the-script-do-the-rest">3. Let the script do the rest</a></li><li><a href="#4-build-the-app">4. Build the app</a></li><li><a href="#5-put-the-web-app-online">5. Put the web app online</a></li><li><a href="#6-notify-friends-optional">6. Notify friends (optional)</a></li><li><a href="#7-let-github-publish-every-update-optional">7. Let GitHub publish every update (optional)</a></li><li><a href="#keep-it-installable-in-2027">Keep it installable in 2027</a></li><li><a href="#if-it-goes-on-the-play-store-one-day">If it goes on the Play Store one day</a></li><li><a href="#what-is-free">What is free</a></li><li><a href="#if-something-doesnt-work">If something doesn&#39;t work</a></li><li><a href="#doing-it-by-hand">Doing it by hand</a></li></ol></li>
+<li><a href="../steps/">Steps</a></li>
+</ul>
+</details>
+</nav>
+<main id="text">
+<div class="lead">
+<h1 id="connect-splitlr-to-your-own-firebase">Connect Splitlr to your own Firebase</h1>
+<p>The app works without any of this: everything stays on your phone. Do this when
+you want to share groups with friends, keep two devices in step, or put the web
+app online.</p>
+<p>Everything here fits in the free plans. Firebase's free Spark plan doesn't ask
+for a card.</p>
+<p><strong>You need</strong> a Google account and a computer with
+<a href="https://nodejs.org">Node.js</a> 22.19 or newer. Run every command from the folder
+that has <code>firebase.json</code> in it, and swap <code>your-project-id</code> for your own.</p>
+<blockquote>
+<p>If <code>tool/<wbr>setup.mjs</code> stops, it says why, and it is safe to run again.
+<a href="#doing-it-by-hand">Doing it by hand</a> gives the same result.</p>
+</blockquote>
+</div>
+<section>
+<h2 id="1-create-the-project">1. Create the project</h2>
+<ol>
+<li>Open <a href="https://console.firebase.google.com">https://console.firebase.google.com</a> and create a project.</li>
+<li>Pick the project ID with care. It becomes the web address,
+<code>https:/<wbr>/<wbr>your-project-id.web.app</code>, and can't be changed later. You can
+<a href="#another-address">add another address</a>, though.</li>
+<li>Say no to Google Analytics. The app doesn't use it.</li>
+</ol>
+</section>
+<section>
+<h2 id="2-turn-on-google-sign-in">2. Turn on Google sign-in</h2>
+<p>In the same project, open <strong>Security &gt; Authentication &gt; Get started &gt; Sign-in
+method &gt; Google</strong>. Turn it on, choose your email as the support email, and save.</p>
+</section>
+<section>
+<h2 id="3-let-the-script-do-the-rest">3. Let the script do the rest</h2>
+<p>Sign in with the same Google account:</p>
+<pre><code class="language-bash">npx firebase-tools@16.0.1 login
+</code></pre>
+<pre><code class="language-bash">node tool/setup.mjs your-project-id
+</code></pre>
+<p>It adds the web and Android apps, registers the signing key, creates the
+database in Mumbai, publishes the security rules, and writes
+<code>splitlr.config.json</code>. Nothing in that file is secret. It only says which project
+to talk to, and <code>firestore.rules</code> decides who can read what.</p>
+</section>
+<section>
+<h2 id="4-build-the-app">4. Build the app</h2>
+<p>You need Flutter 3.50.4 with the Android SDK. First put <code>splitlr.jks</code> and
+<code>key.properties</code> back in the <code>android</code> folder. They came separately from the
+source because they are the app's signature: a phone only accepts an update
+signed with the same key.</p>
+<pre><code class="language-bash">flutter build apk --release --split-per-abi --target-platform android-arm64 --dart-define-from-file=splitlr.config.json
+</code></pre>
+<pre><code class="language-bash">flutter build web --release --wasm --web-content-hash --dart-define-from-file=splitlr.config.json
+</code></pre>
+<p>The phone app is <code>build/<wbr>app/<wbr>outputs/<wbr>flutter-apk/<wbr>app-arm64-v8a-release.apk</code>.
+Install it over the one you have. What you've already added stays, and signing in
+copies it to your account.</p>
+</section>
+<section>
+<h2 id="5-put-the-web-app-online">5. Put the web app online</h2>
+<pre><code class="language-bash">npx firebase-tools@16.0.1 deploy --only hosting,firestore:rules --project your-project-id
+</code></pre>
+<p>It opens at <code>https:/<wbr>/<wbr>your-project-id.web.app</code>. Friends don't need to install
+anything: an invite link opens the group there, or in the Android app if they
+have it.</p>
+<h3 id="another-address">Another address</h3>
+<p>The project ID can't be changed, but the project can have more addresses, for
+free. Best do this before you send any invites, because the links contain the
+address.</p>
+<ol>
+<li>In <code>firebase.json</code>, add the name you want as the first line under <code>hosting</code>:
+<code>&quot;site&quot;: &quot;your-name&quot;,</code></li>
+<li>Run <code>node tool/<wbr>setup.mjs your-project-id</code> again. It reserves
+<code>https:/<wbr>/<wbr>your-name.web.app</code> and tells you where to allow it for signing in.</li>
+<li>Build both apps again (step 4) and put the web app online (step 5).</li>
+</ol>
+</section>
+<section>
+<h2 id="6-notify-friends-optional">6. Notify friends (optional)</h2>
+<p>A small service on Cloudflare's free plan tells the others in a group when
+something changes. Without it, they see changes when they open the app.</p>
+<p><strong>Make a key for it.</strong> Open <a href="https://shell.cloud.google.com">https://shell.cloud.google.com</a> with the same Google
+account and run these. The service uses it to read the database and to send
+notifications. <strong>Whoever has the key file can read everything in the database and
+<a href="https://firebase.google.com/docs/auth/admin/create-custom-tokens">sign in as anybody</a></strong>,
+so treat it like the key to the whole app.</p>
+<pre><code class="language-bash">gcloud config set project your-project-id
+</code></pre>
+<pre><code class="language-bash">gcloud iam service-accounts create splitlr-push --display-name=&quot;Splitlr notifications&quot;
+</code></pre>
+<pre><code class="language-bash">for role in datastore.viewer firebasecloudmessaging.admin; do
+  gcloud projects add-iam-policy-binding your-project-id --condition=None \
+    --member=&quot;serviceAccount:splitlr-push@your-project-id.iam.gserviceaccount.com&quot; \
+    --role=&quot;roles/$role&quot;
+done
+</code></pre>
+<pre><code class="language-bash">gcloud iam service-accounts keys create the-key-file.json --iam-account=splitlr-push@your-project-id.iam.gserviceaccount.com
+</code></pre>
+<pre><code class="language-bash">cloudshell download the-key-file.json
+</code></pre>
+<p><strong>Put it on Cloudflare.</strong> Move the downloaded file into the <code>push</code> folder on your
+computer. From that folder, run these. On Windows, use Command Prompt, because
+PowerShell doesn't understand <code>&lt;</code>.</p>
+<pre><code class="language-bash">npx wrangler@4.176.2 login
+</code></pre>
+<pre><code class="language-bash">npx wrangler@4.176.2 secret put SERVICE_ACCOUNT &lt; the-key-file.json
+</code></pre>
+<pre><code class="language-bash">npx wrangler@4.176.2 deploy
+</code></pre>
+<p><strong>This key file is a secret.</strong> Never share or paste it anywhere, and delete it
+from your computer and Cloud Shell once this works.</p>
+<p>The last command prints an address ending in <code>.workers.dev</code>. Put it in
+<code>splitlr.config.json</code> as <code>PUSH_URL</code>, then repeat steps 4 and 5.</p>
+</section>
+<section>
+<h2 id="7-let-github-publish-every-update-optional">7. Let GitHub publish every update (optional)</h2>
+<p>With the code on GitHub, nobody has to build or deploy by hand any more. <code>.github/<wbr>workflows/<wbr>splitlr.yml</code> tests every change. What reaches the branch <code>main</code>
+then goes live by itself:</p>
+<ul>
+<li>the security rules and the website, on Firebase</li>
+<li>the phone app, signed with your key, on the repository's <strong>Releases</strong> page. Open that
+page on your phone and tap <code>Splitlr-….apk</code>.</li>
+</ul>
+<p>On your Mac, in the folder of the app, one command leads through all of it:</p>
+<pre><code class="language-bash">bash tool/to-github.sh your-name/your-repository
+</code></pre>
+<p>The first time it opens two pages and puts what to paste on your clipboard:</p>
+<ol>
+<li><strong>GitHub</strong> gets your settings and the signing key as the secret <code>SPLITLR_KEYS</code>. GitHub
+never shows it again, not even to you.</li>
+<li><strong>Google</strong> learns that this repository may publish to your Firebase project. No password
+is made for that: Google recognises the repository itself, and only its branch <code>main</code>.
+It can publish, but not read your database. What you paste is in
+<code>tool/<wbr>let-github-publish.sh</code>.</li>
+</ol>
+<p>Then it sends the code. Git asks for a password: that's an access token from
+<a href="https://github.com/settings/personal-access-tokens">GitHub's settings</a>, for this one
+repository, with <strong>Contents</strong> and <strong>Workflows</strong> set to <strong>Read and write</strong>. Your Mac
+remembers it.</p>
+<p>For a new version that came as a zip, run the same command again. It makes a pull request
+then, which is tested first and goes live when you merge it. It sends the whole folder, so
+use it only where the newest code is.</p>
+<p>If you'd like a message on the phone for each new version, open <strong>Settings &gt; Secrets and
+variables &gt; Actions &gt; Variables</strong> in the repository and add one called <code>TESTERS</code>, with your
+Google address in it. Several are separated by commas. Everyone in it gets an invitation
+from Firebase App Distribution, which is free.</p>
+<p>GitHub includes about 2,000 minutes a month for a private repository, and one update takes
+around 30.</p>
+</section>
+<section>
+<h2 id="keep-it-installable-in-2027">Keep it installable in 2027</h2>
+<p>Splitlr doesn't come from the Play Store. From January 2027, Google is starting to
+ask the makers of apps like this to register,
+<a href="https://developer.android.com/blog/posts/android-developer-verification-2027">one country after another</a>.
+Nothing changes until it reaches yours. After that, there are three ways to install
+or update the app:</p>
+<ul>
+<li><strong>Register it, for free.</strong> A
+<a href="https://support.google.com/android-developer-console/answer/17131204">limited distribution account</a>
+covers up to 50 phones and doesn't ask for a government ID. It wants the package
+name, <code>app.splitlr.mobile</code>, and the certificate in <code>android/<wbr>certificate.pem</code>. Then
+add each phone.</li>
+<li><strong>Allow it on one phone.</strong> Android has a setting for apps that aren't registered.
+It takes a <a href="https://developer.android.com/developer-verification/guides/faq">one-time wait of a day</a>.</li>
+<li><strong>Install it from a computer</strong> with <code>adb install</code>.</li>
+</ul>
+<p>Google only registers names that haven't been seen on Android before, and doesn't
+say how it decides. So register before you pass the app around. If the name is
+turned down, the app needs a new one, and a backup file carries your data over.</p>
+</section>
+<section>
+<h2 id="if-it-goes-on-the-play-store-one-day">If it goes on the Play Store one day</h2>
+<p>Take the line with <code>READ_CONTACTS</code> out of <code>android/<wbr>app/<wbr>src/<wbr>main/<wbr>AndroidManifest.xml</code>
+first. For apps made for Android 17 or later, Google
+<a href="https://support.google.com/googleplay/android-developer/answer/16935362">only allows it</a>
+where the phone's own contact list isn't enough. Splitlr notices that the line is gone
+and opens that list instead.</p>
+</section>
+<section>
+<h2 id="what-is-free">What is free</h2>
+<div class="table named">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Free each day</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Database reads</td>
+<td>50,000</td>
+</tr>
+<tr>
+<td>Database writes</td>
+<td>20,000</td>
+</tr>
+<tr>
+<td>Notifications sent through Cloudflare</td>
+<td>100,000 changes</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The database holds 1 GiB in total. Bill photos are kept in it too, in a place of
+their own and shrunk to at most 400 KB each, because Firebase's separate file
+storage <a href="https://firebase.google.com/docs/storage/faqs-storage-changes-announced-sept-2024">needs a billing account</a>.
+If you move to that later, only <code>lib/<wbr>data/<wbr>photos.dart</code> changes.</p>
+<p>Limits can change: <a href="https://firebase.google.com/docs/firestore/quotas">Firestore</a>,
+<a href="https://developers.cloudflare.com/workers/platform/limits">Cloudflare Workers</a>.</p>
+</section>
+<section>
+<h2 id="if-something-doesnt-work">If something doesn't work</h2>
+<div class="table">
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&quot;Google sign-in isn't set up for this app yet&quot;</td>
+<td>Run step 3 again, then build again. If you signed the app with a different key, put that key's SHA-1 in <code>android/<wbr>fingerprints.json</code> first.</td>
+</tr>
+<tr>
+<td>&quot;This web address isn't allowed to sign in yet&quot;</td>
+<td>In Firebase, open <strong>Authentication &gt; Settings &gt; Authorized domains</strong> and add the address.</td>
+</tr>
+<tr>
+<td>An invite link opens the browser instead of the app</td>
+<td>Put the web app online first (step 5), then reinstall the Android app. It checks the website when it's installed.</td>
+</tr>
+<tr>
+<td>No notifications</td>
+<td>In the app, open <strong>Settings &gt; Notifications</strong>. On the phone, allow notifications for Splitlr.</td>
+</tr>
+<tr>
+<td>Android says the developer isn't verified</td>
+<td>See <a href="#keep-it-installable-in-2027">Keep it installable in 2027</a>.</td>
+</tr>
+<tr>
+<td>Android won't install an update</td>
+<td>It was signed with a different key. Back up in <strong>Settings &gt; Back up</strong> before you remove the old one.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section>
+<h2 id="doing-it-by-hand">Doing it by hand</h2>
+<p>Use this only if the script in step 3 doesn't work.</p>
+<ol>
+<li>
+<p>In the project's <strong>Settings &gt; General &gt; Your apps</strong>, add an Android app with
+the package name <code>app.splitlr.mobile</code>. Under it, add the SHA-1 from
+<code>android/<wbr>fingerprints.json</code>. Then add a web app with Hosting turned on.</p>
+</li>
+<li>
+<p>In <strong>Databases &amp; Storage &gt; Firestore</strong>, create a database called <code>(default)</code>
+in <code>asia-south1</code>, in production mode.</p>
+</li>
+<li>
+<p>Publish the rules:</p>
+<pre><code class="language-bash">npx firebase-tools@16.0.1 deploy --only firestore --project your-project-id
+</code></pre>
+</li>
+<li>
+<p>Copy <code>splitlr.config.example.json</code> to <code>splitlr.config.json</code> and fill it in:</p>
+<div class="table">
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Where it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FIREBASE_PROJECT_ID</code></td>
+<td>Settings &gt; General</td>
+</tr>
+<tr>
+<td><code>FIREBASE_SENDER_ID</code></td>
+<td><code>messagingSenderId</code> in the web app's settings</td>
+</tr>
+<tr>
+<td><code>FIREBASE_WEB_API_KEY</code></td>
+<td><code>apiKey</code> in the web app's settings</td>
+</tr>
+<tr>
+<td><code>FIREBASE_WEB_APP_ID</code></td>
+<td><code>appId</code> in the web app's settings</td>
+</tr>
+<tr>
+<td><code>FIREBASE_ANDROID_API_KEY</code></td>
+<td><code>current_key</code> in the Android app's <code>google-services.json</code></td>
+</tr>
+<tr>
+<td><code>FIREBASE_ANDROID_APP_ID</code></td>
+<td><code>mobilesdk_app_id</code> in the same file</td>
+</tr>
+<tr>
+<td><code>GOOGLE_WEB_CLIENT_ID</code></td>
+<td>Authentication &gt; Sign-in method &gt; Google &gt; Web SDK configuration</td>
+</tr>
+<tr>
+<td><code>WEB_ORIGIN</code></td>
+<td><code>https:/<wbr>/<wbr>your-project-id.web.app</code></td>
+</tr>
+<tr>
+<td><code>PUSH_URL</code></td>
+<td>The address from step 6, or leave it empty</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+</ol>
+</section>
+<footer>
+<a href="../changes/"><small>Before</small> Changes</a>
+<a href="../steps/"><small>Next</small> Steps</a>
+</footer>
+</main>
+<script>
+// On a small window the list starts closed.
+if (matchMedia('(max-width: 959px)').matches) document.querySelector('nav details').open = false;
+</script>
+</body>
+</html>

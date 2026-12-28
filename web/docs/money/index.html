@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<!-- Made from docs/money.md by tool/docs/build.dart. Change it there. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Splitlr docs: Money</title>
+<meta name="description" content="How Splitlr works out who owes what. These rules are what people trust it with, so a change here needs a test that fails without it. The code is in lib&#47;&lt;wbr&gt;core, and none of it knows anything about pages. lib&#47;&lt;wbr&gt;data&#47;&lt;wbr&gt;books.dart puts it together for a group or a friend.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EDEDED" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141211" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="../../icons/mark.svg">
+<link rel="preload" href="../fonts/wide-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<header>
+<a class="brand" href="../"><i role="img" aria-label="Splitlr"></i><b>Docs</b></a>
+<a class="open" href="../../"><span>Open Splitlr</span></a>
+</header>
+<nav aria-label="Docs">
+<details open>
+<summary>All pages</summary>
+<ul>
+<li><a href="../">Start</a></li>
+<li><a href="../features/">Features</a></li>
+<li><a href="../pages/">Pages</a></li>
+<li><a href="../design/">Design</a></li>
+<li><a href="../money/" aria-current="page">Money</a>
+<ol><li><a href="#whole-paise">Whole paise</a></li><li><a href="#splits">Splits</a></li><li><a href="#balances">Balances</a></li><li><a href="#currencies">Currencies</a></li><li><a href="#interest">Interest</a></li><li><a href="#personal-debts">Personal debts</a></li><li><a href="#repeating-bills">Repeating bills</a></li><li><a href="#how-its-tested">How it&#39;s tested</a></li></ol></li>
+<li><a href="../data/">Data</a></li>
+<li><a href="../code/">Code</a></li>
+<li><a href="../changes/">Changes</a></li>
+<li><a href="../setup/">Setup</a></li>
+<li><a href="../steps/">Steps</a></li>
+</ul>
+</details>
+</nav>
+<main id="text">
+<div class="lead">
+<h1 id="money">Money</h1>
+<p>How Splitlr works out who owes what. These rules are what people trust it with, so a change here needs a test that fails without it. The code is in <code>lib/<wbr>core</code>, and none of it knows anything about pages. <code>lib/<wbr>data/<wbr>books.dart</code> puts it together for a group or a friend.</p>
+</div>
+<section>
+<h2 id="whole-paise">Whole paise</h2>
+<ul>
+<li>Every amount that is saved or shown is a whole number of the smallest unit: paise, cents, fils, or yen. Splits, rates and interest can give parts of a paisa on the way, and those are rounded before anything is saved.</li>
+<li><strong>The parts always add up to the bill.</strong> ₹100 between three is ₹33.34, ₹33.33 and ₹33.33. Who gets the odd paisa depends on what the bill is called, so it isn't always the same person.</li>
+<li>Amounts can be typed as a sum, such as <code>120+80</code> or <code>1200/<wbr>3</code>.</li>
+</ul>
+</section>
+<section>
+<h2 id="splits">Splits</h2>
+<div class="table rows">
+<table>
+<thead>
+<tr>
+<th>Way</th>
+<th>What is saved</th>
+<th>How it's worked out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Equally</td>
+<td data-th="What is saved">
+<div>Who takes part</div>
+</td>
+<td data-th="How it's worked out">
+<div>The same for each, and the odd paise shared out</div>
+</td>
+</tr>
+<tr>
+<td>Exact amounts</td>
+<td data-th="What is saved">
+<div>An amount for each</div>
+</td>
+<td data-th="How it's worked out">
+<div>Has to add up to the bill before it can be saved</div>
+</td>
+</tr>
+<tr>
+<td>Percentages</td>
+<td data-th="What is saved">
+<div>A percentage for each</div>
+</td>
+<td data-th="How it's worked out">
+<div>Has to add up to 100</div>
+</td>
+</tr>
+<tr>
+<td>Shares</td>
+<td data-th="What is saved">
+<div>A number for each</div>
+</td>
+<td data-th="How it's worked out">
+<div>In proportion, 2 is twice as much as 1</div>
+</td>
+</tr>
+<tr>
+<td>Adjustments</td>
+<td data-th="What is saved">
+<div>What someone had more or less</div>
+</td>
+<td data-th="How it's worked out">
+<div>That first, then the rest equally. Nobody can end up below zero</div>
+</td>
+</tr>
+<tr>
+<td>By item</td>
+<td data-th="What is saved">
+<div>Items with their price, quantity and who had them</div>
+</td>
+<td data-th="How it's worked out">
+<div>Each item goes to whoever had it. Tax, charges and tip less the discount are shared in proportion to what everybody had</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>With <em>By item</em>, an item nobody had is pointed out, and items that don't add up to the bill are too.</p>
+<p>The amount of each person is saved as well. So a change in how a split is worked out never touches old bills.</p>
+</section>
+<section>
+<h2 id="balances">Balances</h2>
+<ul>
+<li>What somebody paid less what they had is their balance in a group. All balances of a group together are always zero.</li>
+<li><strong>Payments</strong> are saved like bills: one person paid, the other one &quot;had&quot; it. There is no second way to count.</li>
+<li><strong>Fewest payments</strong> looks for the smallest number of payments that settles everybody. Up to 14 people with an open balance it finds the true minimum, beyond that it pairs the largest amounts and is at most a few off. When it's turned off, people pay whoever really paid for them.</li>
+<li><strong>Trip pool.</strong> The pot counts like a member of the group. What is left in it is owed by whoever holds it.</li>
+<li>A group is <strong>settled</strong> when nobody owes anybody, and no interest is open that you have to pay or get.</li>
+</ul>
+</section>
+<section>
+<h2 id="currencies">Currencies</h2>
+<ul>
+<li>A group has one currency. A bill in another one is converted at that day's rate from frankfurter.dev, or at a rate somebody typed. Without a connection it takes the last rate this device has seen. The rate is saved with the bill, so it doesn't change by itself afterwards.</li>
+<li>What you owe a friend in several currencies is shown in each on their page. Lists and totals add it up in your own, at the newest rate.</li>
+<li>A currency without a known rate is left out of a total, and Home says so.</li>
+</ul>
+</section>
+<section>
+<h2 id="interest">Interest</h2>
+<p>Off unless somebody sets it. A bill is free until a day, and costs something after that.</p>
+<ul>
+<li><strong>It stands next to what someone owes and never goes into the balance by itself.</strong> A balance only moves when a person writes something down. A payment covers the bills first, and what is on top of those is the interest.</li>
+<li><strong>The last free day is still free.</strong> A month later it is exactly the rate, on what is still open, however long that month was.</li>
+<li><strong>Never interest on interest.</strong> In a group it's also never more than what that person had to pay for the bill. It's counted in whole rupees, and in cents where a unit is worth more, such as dollars.</li>
+<li><strong>Each person is on their own.</strong> Only their shares and what they paid count. Money goes to the bill whose free time ends first.</li>
+<li><strong>Nobody pays for a day before they could know.</strong> The free time of a bill that is written down late counts from the day it was written down. Whoever is added to an old bill gets a week at least.</li>
+<li><strong>What the trip pool paid for is free</strong>, because nobody is out of pocket for it.</li>
+<li><strong>Interest nobody asks for goes away.</strong> A month after somebody has paid all their bills in a group, what is left of it is let go.</li>
+<li><strong>In groups it is 5% a month at most</strong>, or 60% a year. The database refuses more. In personal debts it's 10% a month or 100% a year, because only you see those.</li>
+<li>Whoever paid the bill can give more time or remove it on the bill's page, and everybody in the group can in <em>Edit</em>. Once it has started, the rate can only go down, unless the bill gets new free time.</li>
+<li>When one of the two writes down a payment, they say whether the interest was in it. If not, it stays open, or whoever gets the money lets it go.</li>
+</ul>
+<p>For <strong>personal debts</strong> interest is part of the sum, and money covers it first, as with somebody who pays the interest every month and the loan at the end. There it isn't limited by what was lent.</p>
+</section>
+<section>
+<h2 id="personal-debts">Personal debts</h2>
+<ul>
+<li>Money that comes back covers what costs interest first, then the oldest debt.</li>
+<li>Paying back too much counts for the next time.</li>
+<li>What is written off doesn't count as paid back, so it doesn't change how long a friend usually takes.</li>
+<li>Once the two of you are even, everything before that is done with.</li>
+<li><strong>Made public</strong>, an entry becomes a shared bill with its own date and leaves the private list in the same step. Interest starts anew there: a week free at least, and the lower limit of shared bills.</li>
+</ul>
+</section>
+<section>
+<h2 id="repeating-bills">Repeating bills</h2>
+<p>Every week, every two weeks, every month or every year, always counted from the first one: a bill of the 31st comes on the last day of a shorter month and goes back to the 31st after it. No server does this. Whoever opens the app first adds what has come due, and each one has a fixed ID made from its date, so two phones can't add it twice. Changing one of them doesn't change those that follow. For that, stop it and add a new one.</p>
+</section>
+<section>
+<h2 id="how-its-tested">How it's tested</h2>
+<ul>
+<li>Thousands of random splits have to add up to the last paisa.</li>
+<li>Random groups are settled the way the app suggests, and everybody has to be at zero.</li>
+<li>Interest is worked out a second time in another way, and both have to agree.</li>
+</ul>
+</section>
+<footer>
+<a href="../design/"><small>Before</small> Design</a>
+<a href="../data/"><small>Next</small> Data</a>
+</footer>
+</main>
+<script>
+// On a small window the list starts closed.
+if (matchMedia('(max-width: 959px)').matches) document.querySelector('nav details').open = false;
+</script>
+</body>
+</html>

@@ -27,8 +27,8 @@ jobs:
       - uses: ./.github/actions/flutter
       - name: Written tidily, without warnings
         run: |
-          dart format -l 120 --output=none --set-exit-if-changed lib test
-          dart analyze --fatal-infos lib test
+          dart format -l 120 --output=none --set-exit-if-changed lib test tool/docs
+          dart analyze --fatal-infos lib test tool/docs
       - name: Names that a Mac can tell apart
         run: |
           same=$(git ls-files | tr '[:upper:]' '[:lower:]' | sort | uniq -d)

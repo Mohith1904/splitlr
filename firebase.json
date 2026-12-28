@@ -22,7 +22,7 @@
         "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
       },
       {
-        "regex": "^/([^.]*|[^./]+\\.[a-z]+|(icons|canvaskit|\\.well-known)/.*|main\\.dart\\.[a-z]+|assets/[^.]*\\.[a-z][a-z0-9]{1,6})$",
+        "regex": "^/([^.]*|[^./]+\\.[a-z]+|(icons|canvaskit|docs|\\.well-known)/.*|main\\.dart\\.[a-z]+|assets/[^.]*\\.[a-z][a-z0-9]{1,6})$",
         "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
       },
       {

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<!-- Made from docs/data.md by tool/docs/build.dart. Change it there. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Splitlr docs: Data</title>
+<meta name="description" content="What Splitlr saves, where it is, and who can see it.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EDEDED" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141211" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="../../icons/mark.svg">
+<link rel="preload" href="../fonts/wide-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<header>
+<a class="brand" href="../"><i role="img" aria-label="Splitlr"></i><b>Docs</b></a>
+<a class="open" href="../../"><span>Open Splitlr</span></a>
+</header>
+<nav aria-label="Docs">
+<details open>
+<summary>All pages</summary>
+<ul>
+<li><a href="../">Start</a></li>
+<li><a href="../features/">Features</a></li>
+<li><a href="../pages/">Pages</a></li>
+<li><a href="../design/">Design</a></li>
+<li><a href="../money/">Money</a></li>
+<li><a href="../data/" aria-current="page">Data</a>
+<ol><li><a href="#where-it-is">Where it is</a></li><li><a href="#who-can-see-what">Who can see what</a></li><li><a href="#what-is-in-the-database">What is in the database</a></li><li><a href="#finding-friends-by-number">Finding friends by number</a></li><li><a href="#photos">Photos</a></li><li><a href="#what-leaves-the-device">What leaves the device</a></li><li><a href="#only-on-this-device">Only on this device</a></li><li><a href="#backups">Backups</a></li><li><a href="#staying-in-the-free-plan">Staying in the free plan</a></li></ol></li>
+<li><a href="../code/">Code</a></li>
+<li><a href="../changes/">Changes</a></li>
+<li><a href="../setup/">Setup</a></li>
+<li><a href="../steps/">Steps</a></li>
+</ul>
+</details>
+</nav>
+<main id="text">
+<div class="lead">
+<h1 id="data">Data</h1>
+<p>What Splitlr saves, where it is, and who can see it.</p>
+</div>
+<section>
+<h2 id="where-it-is">Where it is</h2>
+<div class="table">
+<table>
+<thead>
+<tr>
+<th>You use it</th>
+<th>Your data is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Without an account</td>
+<td>Only on this device: in a file on a phone, in the browser's storage on the website. If Google's phone backup is on, Android puts a copy of that file into it</td>
+</tr>
+<tr>
+<td>Signed in</td>
+<td>In the database of the app's Firebase project (Cloud Firestore, in Mumbai), with a copy on each of your devices, so it works without a signal</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Signing in for the first time moves everything from the device into the account. Doing it twice does no harm, because every record keeps its ID. Signing out takes the account's records and the PIN off the device, and the app warns if something hasn't been sent yet.</p>
+<p>The app reads and writes through one small set of functions (<code>lib/<wbr>data/<wbr>doc_store.dart</code>) with two versions behind it, one for the device and one for Firestore. A different database later means writing one new class.</p>
+</section>
+<section>
+<h2 id="who-can-see-what">Who can see what</h2>
+<div class="table rows named">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>You</th>
+<th>Friends in the same group</th>
+<th>Anybody else</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Personal debts, your contacts, your own spending and their photos</td>
+<td data-th="You">
+<div>Yes</div>
+</td>
+<td data-th="Friends in the same group">
+<div>No</div>
+</td>
+<td data-th="Anybody else">
+<div>No</div>
+</td>
+</tr>
+<tr>
+<td>A group's bills, payments, comments and photos</td>
+<td data-th="You">
+<div>Yes</div>
+</td>
+<td data-th="Friends in the same group">
+<div>Yes</div>
+</td>
+<td data-th="Anybody else">
+<div>No</div>
+</td>
+</tr>
+<tr>
+<td>Your name and picture</td>
+<td data-th="You">
+<div>Yes</div>
+</td>
+<td data-th="Friends in the same group">
+<div>Yes</div>
+</td>
+<td data-th="Anybody else">
+<div>Whoever has an invite link to one of your groups or knows your number, and the people of a group you ask to join</div>
+</td>
+</tr>
+<tr>
+<td>Your UPI ID</td>
+<td data-th="You">
+<div>Yes</div>
+</td>
+<td data-th="Friends in the same group">
+<div>Yes, so they can pay you</div>
+</td>
+<td data-th="Anybody else">
+<div>Whoever has an invite link to one of your groups</div>
+</td>
+</tr>
+<tr>
+<td>Your mobile number</td>
+<td data-th="You">
+<div>Yes</div>
+</td>
+<td data-th="Friends in the same group">
+<div>No</div>
+</td>
+<td data-th="Anybody else">
+<div>No</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>When you add a contact to a group, their name and the UPI ID you saved for them go into it. Their number stays with you.</p>
+<p>This isn't only what the app shows: <code>firestore.rules</code> checks every read and write in the database itself. Some of what it makes sure of:</p>
+<ul>
+<li>Nobody but you can read anything under your account. Not even that a personal debt exists.</li>
+<li>Only you can change the UPI ID saved for your account. For a name without an account, everybody in the group can enter one, so look at it before you pay somebody who hasn't joined.</li>
+<li>Everybody in a group can change its bills, payments, people and settings. History and comments can only be added to, and carry the account that wrote them. The exception is a group in which nobody else has an account yet, so that moving in and restoring work.</li>
+<li>Nobody can erase a group or a bill. They're marked as deleted, so they can come back.</li>
+<li>An invite link only works with its secret, and only for somebody who has signed in. Before joining they can read the group's own record: its name and settings, and everybody's name, picture and UPI ID. Not the bills, payments, comments or photos. Nobody has to allow it when they join, and then they see everything. So the link is a key: it's only for people who belong to the group, and <em>New link</em> ends the old one.</li>
+<li>Whoever knows a group's ID sees its name and can ask to join. Nothing else opens until somebody inside says yes.</li>
+</ul>
+<p><code>tool/<wbr>rules.test.js</code> tries to get around these rules one by one. Whoever runs the Firebase project can look into its database, as with any service of this kind.</p>
+</section>
+<section>
+<h2 id="what-is-in-the-database">What is in the database</h2>
+<pre><code class="language-text">users/{account}                       your profile and settings that go with you
+users/{account}/people/{id}           your contacts
+users/{account}/loans/{id}            personal debts
+users/{account}/spends/{id}           what you bought alone
+users/{account}/photos/{id}           photos for those
+users/{account}/devices/{id}          phones that get notifications
+users/{account}/hellos/{account}      somebody with a friend's number says hello
+
+groups/{gid}                          name, people, settings of a group
+groups/{gid}/entries/{id}             bills and payments
+groups/{gid}/recurring/{id}           repeating bills
+groups/{gid}/activity/{id}            what happened
+groups/{gid}/comments/{id}            comments on bills
+groups/{gid}/photos/{id}              photos of bills, and the group's own photo
+groups/{gid}/secrets/invite           the secret in the invite link
+groups/{gid}/joins/{account}          who has shown the right secret
+groups/{gid}/requests/{account}       who asks to be let in
+codes/{code}                          which group has this ID, and its name
+
+numbers/{code}/owners/{account}       who says this number is theirs
+numbers/{code}/waiting/{account}      who shares bills with somebody of this number
+</code></pre>
+<ul>
+<li>Every record has an <code>updatedAt</code> with the server's time. Phones use it to ask only for what is new.</li>
+<li>Days are saved as text like <code>2026-12-24</code>, so a bill stays on its day in every time zone.</li>
+<li>Amounts are whole numbers in the smallest unit.</li>
+</ul>
+<h3 id="the-main-records">The main records</h3>
+<div class="table">
+<table>
+<thead>
+<tr>
+<th>Record</th>
+<th>What is in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A group</td>
+<td><code>name</code>, <code>kind</code>, <code>currency</code>, <code>members</code>, <code>uids</code> (the accounts in it), <code>upi</code> (where to pay each account), <code>simplify</code> (fewest payments), <code>defaultSplit</code>, <code>interest</code>, <code>poolOn</code>, <code>poolHolder</code>, <code>code</code>, <code>cover</code>, <code>createdBy</code>, <code>deleted</code></td>
+</tr>
+<tr>
+<td>A member</td>
+<td><code>name</code>, <code>uid</code> once an account has taken the name, <code>photoUrl</code>, <code>upiId</code> (only counts while nobody has taken the name), <code>contact</code> (which of somebody's contacts this is), <code>left</code></td>
+</tr>
+<tr>
+<td>A bill or a payment</td>
+<td><code>kind</code> (expense, payment, poolIn, poolOut), <code>title</code>, <code>amount</code>, <code>currency</code>, <code>rate</code>, <code>date</code>, <code>paid</code> and <code>owed</code> (an amount for each member), <code>split</code> (to open it again as it was), <code>category</code>, <code>pic</code>, <code>interest</code> (<code>freeUntil</code>, <code>rate</code>, <code>per</code>, <code>later</code>), <code>note</code>, <code>photoId</code>, <code>method</code>, <code>paidInterest</code>, <code>letGo</code>, <code>recurringId</code>, <code>createdBy</code>, <code>deleted</code></td>
+</tr>
+<tr>
+<td>A personal debt</td>
+<td><code>personId</code>, <code>kind</code> (lent, borrowed, gotBack, paidBack, forgiven, moved), <code>amount</code>, <code>currency</code>, <code>date</code>, <code>due</code>, <code>interest</code>, <code>side</code> (whose debt a write-off was taken off), <code>note</code>, <code>photoId</code>, <code>deleted</code>, <code>shownIn</code> once it was made public. Old ones have <code>yearlyRate</code></td>
+</tr>
+<tr>
+<td>A contact</td>
+<td><code>name</code>, <code>phone</code>, <code>upiId</code>, <code>uid</code> once their account is known, <code>waits</code> (the code they're waited for at), <code>open</code> (whether new entries are shown to them), <code>deleted</code></td>
+</tr>
+<tr>
+<td>Something you bought alone</td>
+<td><code>title</code>, <code>amount</code>, <code>currency</code>, <code>date</code>, <code>category</code>, <code>pic</code>, <code>note</code>, <code>photoId</code>, <code>deleted</code></td>
+</tr>
+<tr>
+<td>Your profile</td>
+<td><code>name</code>, <code>upiId</code>, <code>phone</code>, <code>phoneKey</code> (the code friends find you by), <code>phoneLater</code> (<em>Not now</em>), <code>greeted</code>, <code>currency</code>, <code>budgets</code>, <code>figures</code> (which wooden figure is whose), <code>pictures</code> (what you picked by hand), <code>seenActivity</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Bills point at a member of the group and not at an account. That's what lets a friend start as a plain name and take it over later without touching a single bill.</p>
+<p>These names are a promise: old records and old phones use them. A field can be added. Renaming one or changing what it means breaks people's data. A group can have 200 people at most.</p>
+</section>
+<section>
+<h2 id="finding-friends-by-number">Finding friends by number</h2>
+<p>In the database, a number can only be read in your own records. What the shared part gets is a code made from it (SHA-256, <code>lib/<wbr>core/<wbr>numbers.dart</code>), the same for everybody who has the number.</p>
+<ul>
+<li><code>owners</code> says who has it, by their own word, with a name and a Google picture. You need to know the number to look, and nobody can list them all.</li>
+<li><code>waiting</code> says who shares bills with somebody of that number. The owner of the number gets the account IDs of those who wait, without a name or a reason, and the app only says how many there are. Somebody who already shares a group with one of them could recognise the ID.</li>
+<li><code>hellos</code> is the question you get: &quot;Is this your Rohan?&quot; Until you say yes, that's all they learn.</li>
+<li><strong>People you only noted down a personal debt about are left out of all this</strong>, so they can't even find out that somebody waits.</li>
+</ul>
+<p>The question stands in for a code by SMS, which costs money. Anyone can type a number, but only you know whether it's them. A code made from a number hides it from a glance, not from somebody who can read the database and tries out every number there is.</p>
+</section>
+<section>
+<h2 id="photos">Photos</h2>
+<p>Firebase's file storage needs a billing account, so photos are records of their own in the database. They're shrunk to 400 KB at most, covers to half of that. The photo of a bill is only loaded when somebody opens it, a cover whenever it's shown. Moving to real storage later changes <code>lib/<wbr>data/<wbr>photos.dart</code>, and <code>lib/<wbr>data/<wbr>transfer.dart</code> for backups.</p>
+</section>
+<section>
+<h2 id="what-leaves-the-device">What leaves the device</h2>
+<div class="table rows">
+<table>
+<thead>
+<tr>
+<th>Where to</th>
+<th>What</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google (Firebase)</td>
+<td data-th="What">
+<div>Signing in, and everything you save</div>
+</td>
+<td data-th="When">
+<div>Only with an account. But Firebase starts together with the app, and the website itself comes from there</div>
+</td>
+</tr>
+<tr>
+<td>Google</td>
+<td data-th="What">
+<div>Asks for the profile pictures of friends, and for a font if a name is in letters the app doesn't have, such as Hindi</div>
+</td>
+<td data-th="When">
+<div>When they're shown. The font only on the website</div>
+</td>
+</tr>
+<tr>
+<td>Google's phone backup, if it's on</td>
+<td data-th="What">
+<div>What is saved without an account, and the app's settings</div>
+</td>
+<td data-th="When">
+<div>When Android makes it</div>
+</td>
+</tr>
+<tr>
+<td>frankfurter.dev</td>
+<td data-th="What">
+<div>Two currency codes and a date</div>
+</td>
+<td data-th="When">
+<div>When a rate is needed</div>
+</td>
+</tr>
+<tr>
+<td>The notification service, if there is one</td>
+<td data-th="What">
+<div>The ID of a change, or of a group you ask to join, with your sign-in</div>
+</td>
+<td data-th="When">
+<div>After that. It reads the change with your own sign-in, so nobody can announce what they may not see. To find your friends' phones it has a key of its own, which could read the whole database. The message travels through Google</div>
+</td>
+</tr>
+<tr>
+<td>WhatsApp or another app</td>
+<td data-th="What">
+<div>The message, and your friend's number if you saved one</div>
+</td>
+<td data-th="When">
+<div>When you press <em>Open WhatsApp</em>, before you send it</div>
+</td>
+</tr>
+<tr>
+<td>Google (ML Kit, only on Android)</td>
+<td data-th="What">
+<div><a href="https://developers.google.com/ml-kit/android-data-disclosure">What kind of phone it is and how well it worked</a>, never the photo or its words</div>
+</td>
+<td data-th="When">
+<div>When a paper bill is read</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Quick add, choosing pictures and reading bills all happen on the device. Splitlr itself has no analytics and no ads.</p>
+</section>
+<section>
+<h2 id="only-on-this-device">Only on this device</h2>
+<p>The PIN (as a salted hash), what it locks, whether personal debts are hidden, how the app looks, whether the film plays and was seen, reminders, exchange rates, and the payment app used last. So a lock on the phone doesn't lock the website. None of that goes to the account or into a Splitlr backup, but Android's own backup takes it along.</p>
+<p>The lock keeps people out of the app. It doesn't encrypt what is saved.</p>
+</section>
+<section>
+<h2 id="backups">Backups</h2>
+<p>One file with everything you can see: your own records and your groups. Restoring brings back what is missing and never overwrites anything newer. A group you're still in stays as it is, and one you've lost comes back as a copy with only you in it. The file isn't encrypted, so it belongs somewhere safe.</p>
+</section>
+<section>
+<h2 id="staying-in-the-free-plan">Staying in the free plan</h2>
+<p>Firebase's free plan allows <a href="https://firebase.google.com/docs/firestore/quotas">50,000 reads and 20,000 writes a day</a>. A plain listener would read a whole group again each time the app opens. This one shows what is on the device and asks only for records that changed since, so opening a group with 500 bills costs a read or two (<code>lib/<wbr>data/<wbr>firestore_store.dart</code>).</p>
+</section>
+<footer>
+<a href="../money/"><small>Before</small> Money</a>
+<a href="../code/"><small>Next</small> Code</a>
+</footer>
+</main>
+<script>
+// On a small window the list starts closed.
+if (matchMedia('(max-width: 959px)').matches) document.querySelector('nav details').open = false;
+</script>
+</body>
+</html>

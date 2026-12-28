@@ -52,6 +52,7 @@ void main() {
       final gid = idUnder('groups/', (g) => g['name'] == 'Goa trip');
       final eid = idUnder('groups/$gid/entries/');
       final loan = idUnder('users/local/loans/');
+      final spend = idUnder('users/local/spends/');
       final ravi = idUnder('users/local/people/', (p) => p['name'] == 'Ravi Kumar');
 
       final router = GoRouter.of(tester.element(find.byType(Shell)));
@@ -68,14 +69,18 @@ void main() {
         '/groups/$gid/settle',
         '/groups/$gid/e/$eid',
         '/groups/$gid/e/$eid/edit',
+        '/groups/$gid/deleted',
         '/add',
         '/private/add',
         '/private/loan/$loan',
         '/private/$ravi',
         '/private/$ravi/show',
+        '/private/deleted',
+        '/spending/$spend',
         '/people/p-$ravi',
         '/search',
         '/settings',
+        '/settings/deleted',
         '/import',
         '/join',
       ]) {

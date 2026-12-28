@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<!-- Made from docs/design.md by tool/docs/build.dart. Change it there. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Splitlr docs: Design</title>
+<meta name="description" content="How Splitlr looks and moves, and the rules that keep it looking like one thing. The look was chosen step by step from many samples, so what is written here is decided, not only how it happens to be.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EDEDED" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141211" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="../../icons/mark.svg">
+<link rel="preload" href="../fonts/wide-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<header>
+<a class="brand" href="../"><i role="img" aria-label="Splitlr"></i><b>Docs</b></a>
+<a class="open" href="../../"><span>Open Splitlr</span></a>
+</header>
+<nav aria-label="Docs">
+<details open>
+<summary>All pages</summary>
+<ul>
+<li><a href="../">Start</a></li>
+<li><a href="../features/">Features</a></li>
+<li><a href="../pages/">Pages</a></li>
+<li><a href="../design/" aria-current="page">Design</a>
+<ol><li><a href="#the-idea">The idea</a></li><li><a href="#colours">Colours</a></li><li><a href="#letters">Letters</a></li><li><a href="#shapes">Shapes</a></li><li><a href="#movement">Movement</a></li><li><a href="#pointing-pressing-and-keys">Pointing, pressing and keys</a></li><li><a href="#words">Words</a></li><li><a href="#pictures">Pictures</a></li><li><a href="#the-logo">The logo</a></li><li><a href="#the-opening">The opening</a></li><li><a href="#when-to-celebrate">When to celebrate</a></li><li><a href="#for-everyone">For everyone</a></li><li><a href="#tried-and-turned-down">Tried and turned down</a></li></ol></li>
+<li><a href="../money/">Money</a></li>
+<li><a href="../data/">Data</a></li>
+<li><a href="../code/">Code</a></li>
+<li><a href="../changes/">Changes</a></li>
+<li><a href="../setup/">Setup</a></li>
+<li><a href="../steps/">Steps</a></li>
+</ul>
+</details>
+</nav>
+<main id="text">
+<div class="lead">
+<h1 id="design">Design</h1>
+<p>How Splitlr looks and moves, and the rules that keep it looking like one thing. The look was chosen step by step from many samples, so what is written here is decided, not only how it happens to be.</p>
+<div class="shots">
+<figure class="wide"><a href="../pictures/web-home.webp"><img src="../pictures/web-home.webp" alt="Home on the website" width="1920" height="1290" loading="lazy" decoding="async" /></a>
+<figcaption>Light</figcaption>
+</figure>
+<figure class="wide"><a href="../pictures/web-home-dark.webp"><img src="../pictures/web-home-dark.webp" alt="Home on the website in dark mode" width="1920" height="1290" loading="lazy" decoding="async" /></a>
+<figcaption>Dark</figcaption>
+</figure>
+</div>
+</div>
+<section>
+<h2 id="the-idea">The idea</h2>
+<p>A photo studio. Quiet grey walls, white tiles, warm light, and friends made of wood around a stone that is cut like a cake: everyone gets their slice. The page itself stays calm, so that the amounts and the people speak.</p>
+<p>Home is where people decide whether they like the app, so it gets the big picture and the movement. Every other page is there to get something done: light, quick, and with little on it.</p>
+</section>
+<section>
+<h2 id="colours">Colours</h2>
+<p>About 60% of a page is grey and white, 30% is warm brown, and 10% is black. Colours are used by their name in <code>lib/<wbr>ui/<wbr>theme.dart</code>, never as a number in a page, so light and dark both work. Only what lies on a picture has colours of its own, because it looks the same in both.</p>
+<div class="table rows">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Light</th>
+<th>Dark</th>
+<th>What it's for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>canvas</code></td>
+<td data-th="Light">
+<div><code class="gfm-color_chip">#EDEDED<span style="background-color:#EDEDED;"></span></code></div>
+</td>
+<td data-th="Dark">
+<div><code class="gfm-color_chip">#141211<span style="background-color:#141211;"></span></code></div>
+</td>
+<td data-th="What it's for">
+<div>The page itself</div>
+</td>
+</tr>
+<tr>
+<td><code>surface</code></td>
+<td data-th="Light">
+<div><code class="gfm-color_chip">#FFFFFF<span style="background-color:#FFFFFF;"></span></code></div>
+</td>
+<td data-th="Dark">
+<div><code class="gfm-color_chip">#211E1C<span style="background-color:#211E1C;"></span></code></div>
+</td>
+<td data-th="What it's for">
+<div>Tiles, sheets and bars</div>
+</td>
+</tr>
+<tr>
+<td><code>sunken</code></td>
+<td data-th="Light">
+<div><code class="gfm-color_chip">#F3EFEB<span style="background-color:#F3EFEB;"></span></code></div>
+</td>
+<td data-th="Dark">
+<div><code class="gfm-color_chip">#2D2926<span style="background-color:#2D2926;"></span></code></div>
+</td>
+<td data-th="What it's for">
+<div>Boxes and choices on a tile</div>
+</td>
+</tr>
+<tr>
+<td><code>line</code></td>
+<td data-th="Light">
+<div><code class="gfm-color_chip">#ECE7E2<span style="background-color:#ECE7E2;"></span></code></div>
+</td>
+<td data-th="Dark">
+<div><code class="gfm-color_chip">#37322E<span style="background-color:#37322E;"></span></code></div>
+</td>
+<td data-th="What it's for">
+<div>Fine lines around boxes, and between two parts of a tile</div>
+</td>
+</tr>
+<tr>
+<td><code>ink</code></td>
+<td data-th="Light">
+<div><code class="gfm-color_chip">#141213<span style="background-color:#141213;"></span></code></div>
+</td>
+<td data-th="Dark">
+<div><code class="gfm-color_chip">#F5F1ED<span style="background-color:#F5F1ED;"></span></code></div>
+</td>
+<td data-th="What it's for">
+<div>Words, and the one thing to press</div>
+</td>
+</tr>
+<tr>
+<td><code>onInk</code></td>
+<td data-th="Light">
+<div><code class="gfm-color_chip">#FFFFFF<span style="background-color:#FFFFFF;"></span></code></div>
+</td>
+<td data-th="Dark">
+<div><code class="gfm-color_chip">#141211<span style="background-color:#141211;"></span></code></div>
+</td>
+<td data-th="What it's for">
+<div>Words on that button</div>
+</td>
+</tr>
+<tr>
+<td><code>muted</code></td>
+<td data-th="Light">
+<div><code class="gfm-color_chip">#6A6058<span style="background-color:#6A6058;"></span></code></div>
+</td>
+<td data-th="Dark">
+<div><code class="gfm-color_chip">#BBB1A8<span style="background-color:#BBB1A8;"></span></code></div>
+</td>
+<td data-th="What it's for">
+<div>Words that matter less</div>
+</td>
+</tr>
+<tr>
+<td><code>faint</code></td>
+<td data-th="Light">
+<div><code class="gfm-color_chip">#6F655D<span style="background-color:#6F655D;"></span></code></div>
+</td>
+<td data-th="Dark">
+<div><code class="gfm-color_chip">#A1978E<span style="background-color:#A1978E;"></span></code></div>
+</td>
+<td data-th="What it's for">
+<div>Examples in empty boxes</div>
+</td>
+</tr>
+<tr>
+<td><code>jade</code></td>
+<td data-th="Light">
+<div><code class="gfm-color_chip">#2A6B45<span style="background-color:#2A6B45;"></span></code></div>
+</td>
+<td data-th="Dark">
+<div><code class="gfm-color_chip">#83CB9F<span style="background-color:#83CB9F;"></span></code></div>
+</td>
+<td data-th="What it's for">
+<div>Money that comes to you</div>
+</td>
+</tr>
+<tr>
+<td><code>jadeSoft</code></td>
+<td data-th="Light">
+<div><code class="gfm-color_chip">#DFEDE4<span style="background-color:#DFEDE4;"></span></code></div>
+</td>
+<td data-th="Dark">
+<div><code class="gfm-color_chip">#203629<span style="background-color:#203629;"></span></code></div>
+</td>
+<td data-th="What it's for">
+<div>Behind it</div>
+</td>
+</tr>
+<tr>
+<td><code>orange</code></td>
+<td data-th="Light">
+<div><code class="gfm-color_chip">#B4431C<span style="background-color:#B4431C;"></span></code></div>
+</td>
+<td data-th="Dark">
+<div><code class="gfm-color_chip">#F39C77<span style="background-color:#F39C77;"></span></code></div>
+</td>
+<td data-th="What it's for">
+<div>Money you owe. Also what is wrong, late, or deletes something</div>
+</td>
+</tr>
+<tr>
+<td><code>orangeSoft</code></td>
+<td data-th="Light">
+<div><code class="gfm-color_chip">#F8E3D9<span style="background-color:#F8E3D9;"></span></code></div>
+</td>
+<td data-th="Dark">
+<div><code class="gfm-color_chip">#44281C<span style="background-color:#44281C;"></span></code></div>
+</td>
+<td data-th="What it's for">
+<div>Behind it</div>
+</td>
+</tr>
+<tr>
+<td><code>own</code></td>
+<td data-th="Light">
+<div><code class="gfm-color_chip">#6E4A30<span style="background-color:#6E4A30;"></span></code></div>
+</td>
+<td data-th="Dark">
+<div><code class="gfm-color_chip">#DDBE9F<span style="background-color:#DDBE9F;"></span></code></div>
+</td>
+<td data-th="What it's for">
+<div>What only you see, together with a lock</div>
+</td>
+</tr>
+<tr>
+<td><code>ownSoft</code></td>
+<td data-th="Light">
+<div><code class="gfm-color_chip">#F3EFEB<span style="background-color:#F3EFEB;"></span></code></div>
+</td>
+<td data-th="Dark">
+<div><code class="gfm-color_chip">#2D2926<span style="background-color:#2D2926;"></span></code></div>
+</td>
+<td data-th="What it's for">
+<div>Behind it</div>
+</td>
+</tr>
+<tr>
+<td><code>chart</code></td>
+<td data-th="Light">
+<div><code class="gfm-color_chip">#3D3530<span style="background-color:#3D3530;"></span></code></div>
+</td>
+<td data-th="Dark">
+<div><code class="gfm-color_chip">#D8CEC5<span style="background-color:#D8CEC5;"></span></code></div>
+</td>
+<td data-th="What it's for">
+<div>Bars in charts, because green and rust mean something else</div>
+</td>
+</tr>
+<tr>
+<td><code>chartSoft</code></td>
+<td data-th="Light">
+<div><code class="gfm-color_chip">#DAD3CC<span style="background-color:#DAD3CC;"></span></code></div>
+</td>
+<td data-th="Dark">
+<div><code class="gfm-color_chip">#4A433D<span style="background-color:#4A433D;"></span></code></div>
+</td>
+<td data-th="What it's for">
+<div>Bars that are in the background</div>
+</td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td data-th="Light">
+<div><code class="gfm-color_chip">#E6DBCE<span style="background-color:#E6DBCE;"></span></code></div>
+</td>
+<td data-th="Dark">
+<div><code class="gfm-color_chip">#574A3F<span style="background-color:#574A3F;"></span></code></div>
+</td>
+<td data-th="What it's for">
+<div>Behind the figures in round pictures</div>
+</td>
+</tr>
+<tr>
+<td><code>pick</code></td>
+<td data-th="Light">
+<div><code class="gfm-color_chip">#F1ECE7<span style="background-color:#F1ECE7;"></span></code></div>
+</td>
+<td data-th="Dark">
+<div><code class="gfm-color_chip">#3B3531<span style="background-color:#3B3531;"></span></code></div>
+</td>
+<td data-th="What it's for">
+<div>The tab you're on</div>
+</td>
+</tr>
+<tr>
+<td><code>lift</code></td>
+<td data-th="Light">
+<div><code class="gfm-color_chip">#FFFFFF<span style="background-color:#FFFFFF;"></span></code></div>
+</td>
+<td data-th="Dark">
+<div><code class="gfm-color_chip">#4A433D<span style="background-color:#4A433D;"></span></code></div>
+</td>
+<td data-th="What it's for">
+<div>The choice that is on, in a groove</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>Black is for the thing to press</strong>, and for messages, ticks and switches that are on. In the dark it's cream. There is one black button on most pages. The tab you're on is light brown and a choice that is on gets an outline, both on purpose.</li>
+<li><strong>Green comes to you or is done, rust is yours to pay or needs a look.</strong> Nothing is ever green or rust just to look nice.</li>
+<li>The wall in the big picture and behind the logo is <code class="gfm-color_chip">#54453A<span style="background-color:#54453A;"></span></code>, the logo on it <code class="gfm-color_chip">#F5F1ED<span style="background-color:#F5F1ED;"></span></code>. Both are the same in light and dark.</li>
+<li>Words reach a contrast of at least 4.5 to 1 on the page, on tiles and in boxes.</li>
+</ul>
+</section>
+<section>
+<h2 id="letters">Letters</h2>
+<p>Phones and the website have different fonts, because each looks best with its own. Headings and large amounts have a heading font, everything else a plain one.</p><div class="show letters">
+<div>
+<small>On a phone: Eczar and Hanken Grotesk</small>
+<p class="phone head" style="font-size:46px">₹14,488.09</p>
+<p class="phone head" style="font-size:28px">Groups</p>
+<p class="phone" style="font-weight:500">Ravi Kumar</p>
+<p class="phone" style="font-size:13.5px">3 days late</p>
+</div>
+<div>
+<small>On the website: Archivo, wide for headings</small>
+<p class="big" style="font-size:40px">₹14,488.09</p>
+<p class="big" style="font-size:26px">Groups</p>
+<p style="font-weight:500">Ravi Kumar</p>
+<p style="font-size:14px">3 days late</p>
+</div>
+</div>
+<div class="table rows">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Phone</th>
+<th>Website</th>
+<th>What it's for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>huge</code></td>
+<td data-th="Phone">
+<div>46</div>
+</td>
+<td data-th="Website">
+<div>40</div>
+</td>
+<td data-th="What it's for">
+<div>The amount a page is about</div>
+</td>
+</tr>
+<tr>
+<td><code>headline</code></td>
+<td data-th="Phone">
+<div>26</div>
+</td>
+<td data-th="Website">
+<div>40</div>
+</td>
+<td data-th="What it's for">
+<div>The sentence on Home</div>
+</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td data-th="Phone">
+<div>28</div>
+</td>
+<td data-th="Website">
+<div>26</div>
+</td>
+<td data-th="What it's for">
+<div>The name of a main page</div>
+</td>
+</tr>
+<tr>
+<td><code>amountBig</code></td>
+<td data-th="Phone">
+<div>22</div>
+</td>
+<td data-th="Website">
+<div>20</div>
+</td>
+<td data-th="What it's for">
+<div>The sum above a list</div>
+</td>
+</tr>
+<tr>
+<td><code>heading</code></td>
+<td data-th="Phone">
+<div>21</div>
+</td>
+<td data-th="Website">
+<div>19</div>
+</td>
+<td data-th="What it's for">
+<div>The title of a page or a sheet</div>
+</td>
+</tr>
+<tr>
+<td><code>amount</code></td>
+<td data-th="Phone">
+<div>17</div>
+</td>
+<td data-th="Website">
+<div>17</div>
+</td>
+<td data-th="What it's for">
+<div>Amounts in lists</div>
+</td>
+</tr>
+<tr>
+<td><code>button</code></td>
+<td data-th="Phone">
+<div>16</div>
+</td>
+<td data-th="Website">
+<div>16</div>
+</td>
+<td data-th="What it's for">
+<div>Buttons</div>
+</td>
+</tr>
+<tr>
+<td><code>strong</code></td>
+<td data-th="Phone">
+<div>16</div>
+</td>
+<td data-th="Website">
+<div>16</div>
+</td>
+<td data-th="What it's for">
+<div>Names, and what someone looks for</div>
+</td>
+</tr>
+<tr>
+<td><code>body</code></td>
+<td data-th="Phone">
+<div>16</div>
+</td>
+<td data-th="Website">
+<div>16</div>
+</td>
+<td data-th="What it's for">
+<div>Everything that is read</div>
+</td>
+</tr>
+<tr>
+<td><code>smallStrong</code></td>
+<td data-th="Phone">
+<div>14</div>
+</td>
+<td data-th="Website">
+<div>14</div>
+</td>
+<td data-th="What it's for">
+<div>Choices and messages</div>
+</td>
+</tr>
+<tr>
+<td><code>small</code></td>
+<td data-th="Phone">
+<div>13.5</div>
+</td>
+<td data-th="Website">
+<div>14</div>
+</td>
+<td data-th="What it's for">
+<div>The second line</div>
+</td>
+</tr>
+<tr>
+<td><code>tiny</code></td>
+<td data-th="Phone">
+<div>12.5</div>
+</td>
+<td data-th="Website">
+<div>12.5</div>
+</td>
+<td data-th="What it's for">
+<div>Marks in charts</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>The first five are in the heading font, medium weight. Headings aren't bold.</li>
+<li>Amounts, buttons, tabs, choices and messages are semi-bold (600), names medium (500), the rest regular (400). Nothing is heavier than that.</li>
+<li><strong>Large letters are for amounts.</strong> <em>All settled</em> is small, because there is no amount.</li>
+<li>In the plain font all digits have the same width, so amounts in lists line up.</li>
+</ul>
+</section>
+<section>
+<h2 id="shapes">Shapes</h2>
+<ul>
+<li><strong>Everything is round.</strong> Tiles have corners of 28, smaller things inside them 18, boxes to type in 24, and sheets 34. Buttons, choices and tabs are pills. Pictures of people are circles.</li>
+<li><strong>A page is made of tiles.</strong> What belongs together is on one tile, not on one tile each. Its rows need no lines. A fine line only parts two different things on it.</li>
+<li>A tile is as tall as what is in it, and one with nothing to say isn't there.</li>
+<li><strong>Nothing gets a shape behind it that wasn't there before</strong>, neither words nor icons, whether it's pointed at, chosen or new.</li>
+<li>Only what floats or can be moved has a shadow, such as the bar on a phone, menus, and round buttons on a photo.</li>
+</ul>
+<h3 id="the-cut">The cut</h3>
+<p>The logo is a coin with a cut through it. That cut is the one thing that isn't round, so it's kept for the one thing to press.</p><div class="show cut">
+<div>
+<svg viewBox="0 0 300 54" width="300" height="54" role="img" aria-label="A black button that says Save, with a slanted cut near its end"><path d="M27 0H262.02L237.98 54H27A27 27 0 0 1 27 0ZM267.02 0H273A27 27 0 0 1 273 54H242.98Z"/><text x="125" y="33">Save</text></svg>
+<small>The main button of a page</small>
+</div>
+<div>
+<svg viewBox="0 0 326 56" width="326" height="56" role="img" aria-label="A message in two pieces: Dinner added, and Tell Ravi"><path d="M26 0H222.47L197.53 56H26A26 26 0 0 1 0 30V26A26 26 0 0 1 26 0ZM227.47 0H300A26 26 0 0 1 326 26V30A26 26 0 0 1 300 56H202.53Z"/><text x="24" y="34" style="text-anchor:start">Dinner added</text><text x="268" y="34">Tell Ravi</text></svg>
+<small>A message with something to press</small>
+</div>
+<div>
+<img src="../pictures/phone-home.webp" alt="The name Splitlr with the big picture beside it, which begins with a slanted edge" width="588" height="1278" loading="lazy">
+<small>Beside the name on a phone</small>
+</div>
+</div>
+<div class="table">
+<table>
+<thead>
+<tr>
+<th>It's there</th>
+<th>It isn't</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In the main button of a page</td>
+<td>In a button beside another one, such as <em>Not yet</em> and <em>Yes, paid</em></td>
+</tr>
+<tr>
+<td>In a message with something to press: <em>Dinner added / Tell Ravi</em></td>
+<td>In a message that only says something</td>
+</tr>
+<tr>
+<td>Beside the name on a phone's Home, where the picture begins</td>
+<td>On other pictures and tiles</td>
+</tr>
+<tr>
+<td>In front of the arrow of <em>Settle up</em> on the website</td>
+<td>In outlined buttons, choices, tabs and round buttons</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>It leans 24 degrees like the one in the logo, is 5 pixels wide, and shows whatever is behind it. No word ever touches it, however large the letters are. It's drawn in <code>lib/<wbr>ui/<wbr>cut.dart</code>. <code>test/<wbr>cut_test.dart</code> checks its shape, and <code>test/<wbr>screens_test.dart</code> that no word gets near it.</p>
+</section>
+<section>
+<h2 id="movement">Movement</h2><div class="show move">
+<label><input type="checkbox"><span>Press me</span></label>
+<div class="grown"><b>It comes out of the button</b><small>0.27 seconds to come, 0.16 to go back</small></div>
+</div>
+<ul>
+<li><strong>0.27 seconds to come, 0.16 to go</strong>, and never at the same speed all the way: quick to start and soft to stop (<code>cubic-bezier(0.16, 1, 0.3, 1)</code>).</li>
+<li><strong>It says where it comes from.</strong> Dates, questions and menus grow out of what was pressed and go back into it. On a phone, sheets come up from the bottom and pages from the side.</li>
+<li><strong>It says something.</strong> Digits turn over one by one, a wrong PIN shakes, a payment gets a tick, the coin flies to whoever has the money, a photo travels from its tile to the top of its page. Movement that only decorates stays away, except on Home.</li>
+<li><strong>Nobody waits for it.</strong> The page can be used while things move, and any tap ends the opening.</li>
+<li>Whoever asked their device for less movement gets the result without the show.</li>
+</ul>
+<h3 id="home-on-the-website">Home on the website</h3>
+<p>The only page with an opening: in 3.4 seconds the slices of the seat come together, the friends arrive, the amounts count up and the latest bills print like a receipt. All of it happens at the same time, not one after the other, and once in each visit. If a computer is too slow for it, the page is simply there.</p>
+</section>
+<section>
+<h2 id="pointing-pressing-and-keys">Pointing, pressing and keys</h2>
+<ul>
+<li>Tiles, pills and rows light up inside the shape they have, a row from edge to edge.</li>
+<li>Bare words get a line under them. Icons make a small move that says what they do. Pictures come a little closer.</li>
+<li>With the keyboard, a line shows where you are, and only while the keys are used.</li>
+<li>What there is to press is large enough for a thumb: 44 pixels and more, apart from a few small things inside a row.</li>
+</ul>
+</section>
+<section>
+<h2 id="words">Words</h2>
+<p>Few, plain and friendly, in English that is easy for people who learned it as a second language.</p>
+<div class="table">
+<table>
+<thead>
+<tr>
+<th>Not this</th>
+<th>This</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>You paid ₹213</td>
+<td>You ₹213</td>
+</tr>
+<tr>
+<td>You lent ₹1,706.25</td>
+<td>₹1,706.25 in green</td>
+</tr>
+<tr>
+<td>Settle up, in a group</td>
+<td>Settle</td>
+</tr>
+<tr>
+<td>Your expense was added successfully!</td>
+<td>Dinner added</td>
+</tr>
+<tr>
+<td>Something went wrong. Please try again later.</td>
+<td>You're offline. Connect and try again.</td>
+</tr>
+<tr>
+<td>Are you sure you want to delete this?</td>
+<td>Delete Goa trip? You can bring it back in Settings.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><strong>A colour, a coin or a picture first.</strong> Words only for what those can't say.</li>
+<li><strong>Screen readers hear the whole sentence</strong>, such as &quot;Ravi owes you ₹500&quot;, where the eye only gets an amount in green.</li>
+<li><strong>Buttons say what happens:</strong> Save, Pay, Show Ravi. Not OK or Submit.</li>
+<li><strong>What went wrong comes with what to do.</strong></li>
+<li>They're called <em>personal</em> debts, not private or secret ones. And it's <em>bills</em>, not expenses or transactions.</li>
+<li>Nobody is a he or a she. Everyone is <em>they</em>, because a name doesn't tell.</li>
+<li>Amounts look the way people write them: ₹1,20,000 with Indian commas, no decimals when they're zero, and a real minus sign.</li>
+<li>Days are <em>Today</em>, <em>Yesterday</em> or <em>21 Dec</em>. The year is only there when it's another one.</li>
+<li>Only the first word of a title starts with a capital.</li>
+</ul>
+</section>
+<section>
+<h2 id="pictures">Pictures</h2>
+<ul>
+<li><strong>Friends made of wood.</strong> 20 figures, made for Splitlr. Everyone without a photo gets one, and friends get different ones. Their own photo always comes first. The letter Google draws for people without a photo doesn't count as one.</li>
+<li><strong>Bills</strong> have a small 3D picture that fits what they're called. The same kind of bill doesn't always get the same one, so a list doesn't look like a form. They are Microsoft's Fluent Emoji.</li>
+<li><strong>Groups</strong> have a photo. 13 come with the app, from Unsplash.</li>
+<li><strong>Icons</strong> are the thin ones of Lucide.</li>
+<li>No drawn people, no animals for people, no made-up mascots.</li>
+</ul>
+</section>
+<section>
+<h2 id="the-logo">The logo</h2>
+<p>One coin, cut in two, the halves slid along the cut until they make an S. The name stands beside it. Both are drawn, not typed, so they're the same everywhere.</p>
+<ul>
+<li>Black on a light page, cream on a dark one, and cream on the brown wall as the app's icon.</li>
+<li>No other colours, no shades, no outline, nothing around it.</li>
+<li>The same outline is in <code>lib/<wbr>ui/<wbr>art.dart</code>, <code>web/<wbr>index.html</code>, <code>web/<wbr>film.js</code>, <code>web/<wbr>icons/<wbr>mark.svg</code>, <code>web/<wbr>docs/<wbr>logo.svg</code> and Android's <code>drawable</code> folder. <code>test/<wbr>logo_test.dart</code> compares them.</li>
+</ul>
+</section>
+<section>
+<h2 id="the-opening">The opening</h2><div class="show film">
+<video controls muted playsinline preload="none" poster="../pictures/film.webp" aria-label="The opening film: six wooden friends tangled in threads, who end up on a coin that becomes the logo">
+<source src="../../film/wide.c883f293.webm" type="video/webm">
+<source src="../../film/wide.c883f293.mp4" type="video/mp4">
+</video>
+</div>
+<p>The film tells what the app does: six friends owe each other eleven times, it comes down to one payment, and the last two hop on a coin that is cut into the logo. Then the page is cut open along it, and the app is there.</p>
+<div class="table">
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>What plays</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The first time, also after the browser's or the app's data was cleared</td>
+<td>All of it</td>
+</tr>
+<tr>
+<td>Nobody has signed in here or started without an account, and it wasn't seen for three days</td>
+<td>All of it</td>
+</tr>
+<tr>
+<td>The app takes long to get ready, once a day at most</td>
+<td>The film, until the app is there</td>
+</tr>
+<tr>
+<td>Every other time</td>
+<td>Only the logo and the name. On the website the coin falls first</td>
+</tr>
+<tr>
+<td>A link to one place, such as an invite</td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td>The device asks for less movement, a browser for less data, or the film is turned off in Settings</td>
+<td>Nothing</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>The app gets ready behind it. The first time the film plays to its end unless somebody taps, because it says what Splitlr is.</li>
+<li>A tap, a click or a key skips it. On the website, a click on the logo on Home plays the short one again.</li>
+<li>Once the app is there, nothing in front keeps anybody out for longer than 12 seconds.</li>
+</ul>
+</section>
+<section>
+<h2 id="when-to-celebrate">When to celebrate</h2>
+<p>Paper rains when the last payment settles a whole group, or when nothing is open between you and anybody any more. Not for adding a bill, paying one friend, signing in or pressing a button. That's what keeps it worth something.</p>
+</section>
+<section>
+<h2 id="for-everyone">For everyone</h2>
+<ul>
+<li>Letters can be twice as large, and windows as narrow as 320 pixels. A test opens almost every page in seven sizes.</li>
+<li>Everything works with the keyboard alone, and with a screen reader.</li>
+<li>Nothing is said by a colour alone: the place, a sign or the spoken words say it too.</li>
+</ul>
+</section>
+<section>
+<h2 id="tried-and-turned-down">Tried and turned down</h2>
+<p>So that nobody has to try them again:</p>
+<ul>
+<li>Trains and tickets, sky blue with red, and other themes that are about something else than sharing</li>
+<li>Drawn people, animals, snacks and monsters as friends</li>
+<li>A tile of its own for each number, dark headers that change from page to page, and bars that show progress, except for the budget</li>
+<li>Black tabs, a brown page, and round blobs behind words</li>
+<li>A film or paper rain for everything that is done</li>
+<li>Thin lines like on paper in place of round tiles. The round ones won, with the cut added</li>
+</ul>
+</section>
+<footer>
+<a href="../pages/"><small>Before</small> Pages</a>
+<a href="../money/"><small>Next</small> Money</a>
+</footer>
+</main>
+<script>
+// On a small window the list starts closed.
+if (matchMedia('(max-width: 959px)').matches) document.querySelector('nav details').open = false;
+</script>
+</body>
+</html>
